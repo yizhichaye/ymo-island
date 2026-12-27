@@ -45,20 +45,25 @@ button.pbtn.sm{font-size:var(--fz-s);min-height:48px;padding:8px 12px}
 button:focus-visible,input:focus-visible{outline:4px solid var(--coral);outline-offset:2px}
 /* 像素图的尺寸一律由 spr() 按整数倍给出，样式里不要再改它们的大小（一改就不是整数倍了） */
 img.px{image-rendering:crisp-edges;image-rendering:pixelated;display:inline-block;vertical-align:middle;flex:none;max-width:none}
-/* ---------- 页头：标题、小狐狸的话、家长角齿轮 ---------- */
+/* ---------- 页头：标题、小狐头像＋账号名（点它进家长角）、小狐狸的话 ---------- */
 header{max-width:1100px;margin:0 auto;padding:20px 20px 6px;position:relative}
 .logo{display:flex;align-items:center;gap:14px}
 .logo h1{margin:0;font-size:var(--fz-l);font-weight:400;color:#ffffff;text-shadow:4px 4px 0 var(--ink);letter-spacing:1px}
 .say{display:flex;align-items:flex-start;gap:14px;margin-top:16px;max-width:820px}
-.say .face{flex:none;width:80px;height:80px;background:var(--paper);border:4px solid var(--line);box-shadow:0 6px 0 var(--ink);display:flex;align-items:center;justify-content:center}
+.say .face{flex:none;padding:4px;background:var(--paper);border:4px solid var(--line);box-shadow:0 6px 0 var(--ink);display:flex;align-items:center;justify-content:center}
+.accbtn{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;padding:0;font:inherit;color:var(--text);cursor:pointer;line-height:1.2;-webkit-tap-highlight-color:transparent}
+.accbtn .accname{font-weight:400;font-size:var(--fz-s);line-height:1.4;padding:2px 10px;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:var(--paper);color:var(--text);border:3px solid var(--line);box-shadow:0 3px 0 var(--ink)}
+.accbtn:active .face,.accbtn:active .accname{transform:translateY(3px)}
 .say .bubble{position:relative;flex:1;min-height:68px;display:flex;align-items:center;padding:12px 16px;background:var(--paper);border:4px solid var(--line);box-shadow:0 6px 0 var(--ink);color:var(--text)}
 .say .bubble::before{content:"";position:absolute;left:-20px;top:24px;width:12px;height:12px;background:var(--paper);border-left:4px solid var(--line);border-bottom:4px solid var(--line)}
-#btn-gear{position:absolute;right:20px;top:18px;min-width:64px;padding:10px}
-#btn-gear.on{background:var(--mint)}
 main{max-width:1100px;margin:0 auto;padding:12px 20px 60px}
 .mapbar{display:flex;gap:12px;flex-wrap:wrap;align-items:stretch;margin:16px 0 18px}
-#btn-go{flex:2 1 320px;font-size:var(--fz-l);min-height:76px}
-#btn-review{flex:1 1 260px}
+#btn-go{flex:3 1 230px;font-size:var(--fz);white-space:nowrap;min-height:76px}
+#btn-review{flex:3 1 200px}
+#btn-album{flex:2 1 150px}
+#btn-wb{flex:2 1 150px}
+.wbstat{margin:8px 0 2px;font-size:var(--fz-s);color:var(--muted)}
+.wbstat b{font-weight:400;color:var(--accent)}
 /* ---------- 地图：一关一个小岛卡 ---------- */
 .map{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,47%),1fr));gap:18px 16px}
 .island{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:20px 10px 14px;background:var(--paper);border:4px solid var(--line);box-shadow:0 8px 0 var(--ink);color:var(--text);font:inherit;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;-webkit-touch-callout:none}
@@ -67,19 +72,24 @@ main{max-width:1100px;margin:0 auto;padding:12px 20px 60px}
 /* 只有「接着练」那一个岛轻轻地一跳一跳：地图上没有要读的题，动它是为了告诉孩子点哪里 */
 .island.next{animation:bob 1.2s steps(1) infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-.island .ico{height:72px;margin-bottom:4px}
+.island .ico{margin-bottom:4px;line-height:0}
 .island .num{font-size:var(--fz-s);color:var(--accent)}
 .island h3{margin:0;font-size:var(--fz);font-weight:400;line-height:1.3}
-.island .stars{display:flex;gap:6px;margin-top:6px;min-height:33px}
+.island .stars{display:flex;gap:6px;margin-top:6px}
 /* 已掌握的关复习答错了：星星蒙灰（不消失），复习一次就擦亮 */
 .island .stars img.dim{opacity:.4;filter:grayscale(1)}
 .badge{position:absolute;top:-14px;right:-8px;font-size:var(--fz-s);line-height:1;padding:6px 10px;background:var(--coral);color:#4a1a08;border:3px solid var(--line)}
 .badge.next{background:var(--mint);color:#0c3d2c}
 .badge.ok{right:auto;left:-8px;background:var(--sky);color:#0b2246}
+/* 岛卡上的一行小宝箱倒计时：宝箱明天／N 天后漂来；到日子就是「宝箱漂来啦」 */
+.island .duehint{font-size:var(--fz-s);line-height:1.3;color:var(--accent)}
+.island .duehint.now{background:var(--coral);color:#4a1a08;padding:2px 6px;border:2px solid var(--line)}
 /* ---------- 闯关面板 ---------- */
 /* 答题时把地图的页头整块收起：题、答案屏、键盘要在 iPad 竖屏的一屏里 */
 body.inquest header,body.inquest .mapbar{display:none}
+body.inpanel header,body.inpanel .mapbar{display:none}
 body.inquest main{padding-top:14px}
+body.inpanel main{padding-top:14px}
 .panel{max-width:820px;margin:0 auto;padding:14px 16px 16px}
 .qtop{display:flex;justify-content:space-between;align-items:center;gap:6px 12px;flex-wrap:wrap;margin-bottom:6px}
 .qtop .step{margin-bottom:0}
@@ -88,10 +98,10 @@ body.inquest main{padding-top:14px}
 .step span.on{background:var(--gold);color:var(--btn-ink)}
 #quest-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 #quest-head h2{margin:0;font-size:var(--fz);font-weight:400;line-height:1.3}
-#quest-head .hico{height:36px;line-height:0}
+#quest-head .hico{line-height:0}
 /* 小狐狸：答题时一动不动；答对跳一下、答错歪一下头，都是一次性的小动画 */
-.mascot{display:flex;gap:10px;align-items:center;margin:8px 0;min-height:54px}
-#mascot-face{flex:none;width:54px;height:54px;line-height:0}
+.mascot{display:flex;gap:10px;align-items:center;margin:8px 0}
+#mascot-face{flex:none;line-height:0}
 #mascot-face.jump{animation:jump .48s steps(4)}
 @keyframes jump{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
 #mascot-face.tilt{animation:tilt .5s steps(2)}
@@ -125,10 +135,6 @@ button.exfold{width:100%;justify-content:flex-start;text-align:left}
 .keys .wide{grid-column:span 2}
 .keys .wide3{grid-column:span 3}
 .keys .tall{grid-row:span 2;white-space:nowrap;font-size:var(--fz)}
-/* 答案只有两个选项的章（奇偶判断）：两个大按钮 */
-.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 12px}
-.choices button{min-height:84px}
-.choices button.sel{background:var(--mint);color:#0c3d2c}
 .feedback{margin-top:14px;padding:12px 16px;border:4px solid var(--line);background:var(--paper2);line-height:1.7;font-size:var(--fz);color:var(--text)}
 .feedback.good{background:var(--good);color:var(--good-ink)}
 /* 答错用暖黄色，不用红色：提示卡的出现本身就是反馈，不需要再吓一下 */
@@ -137,15 +143,21 @@ button.exfold{width:100%;justify-content:flex-start;text-align:left}
 .small{font-size:var(--fz-s);color:var(--muted);line-height:1.6}
 /* ---------- 过关页 ---------- */
 .result{text-align:center;padding:8px 0 4px}
-.result-icon{height:108px;margin:8px 0;line-height:0}
+.result-icon{margin:8px 0;line-height:0}
 .result h2{font-size:var(--fz-l);font-weight:400;margin:10px 0;line-height:1.3}
 .result .big{font-size:var(--fz);color:var(--text);line-height:1.7;max-width:560px;margin:8px auto}
-.stars-big{display:flex;justify-content:center;gap:10px;margin:10px 0;min-height:66px}
+/* 过关页上的宝箱预告：几天后会漂来一个宝箱，答对 1 道题就能打开 */
+.chestline{display:inline-block;margin:8px auto;padding:6px 12px;background:var(--amber);color:var(--amber-ink);border:3px solid var(--line);font-size:var(--fz);line-height:1.5}
+.stars-big{display:flex;justify-content:center;gap:10px;margin:10px 0}
 .pop{animation:pop .4s steps(4)}
 @keyframes pop{from{transform:scale(.6)}to{transform:scale(1)}}
 /* ---------- 家长角：给大人看的数字和开关都收在这里，孩子的首屏上看不到 ---------- */
 #parent{max-width:820px;margin:0 auto 16px;padding:16px 18px}
-#parent h2{margin:0 0 8px;font-size:var(--fz);font-weight:400}
+/* 设置页顶栏：左上「返回地图」，右上 X 关闭；滚到下面也一直在顶上 */
+#parent .setbar{display:flex;align-items:center;gap:8px;margin:-4px 0 10px;padding:4px 0 10px;border-bottom:3px solid var(--line);position:sticky;top:0;background:var(--paper);z-index:5}
+#parent .setbar h2{flex:1;margin:0;font-size:var(--fz-l);font-weight:400;text-align:center;line-height:1.2}
+#parent .setbar .pbtn{min-height:48px;flex:none}
+button.pbtn.iconbtn{min-width:52px;padding:6px 10px}
 .stats{display:flex;gap:4px 18px;flex-wrap:wrap;font-size:var(--fz-s);color:var(--muted)}
 .stats b{font-weight:400;color:var(--accent)}
 .diffbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
@@ -154,12 +166,113 @@ button.exfold{width:100%;justify-content:flex-start;text-align:left}
 .diffbar button.on{background:var(--gold)}
 .prow{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
 .tip{background:var(--card);border:4px solid var(--line);padding:10px 12px;font-size:var(--fz);line-height:1.6;color:var(--text)}
+/* ---------- 账号管理（家长角里）：同一台设备几个孩子各玩各的 ---------- */
+.accbox{margin:12px 0}
+.acc{padding:10px 12px;background:var(--card);border:4px solid var(--line)}
+.acc h3{margin:0 0 4px;font-size:var(--fz);font-weight:400}
+.acc .acc-note{margin:0 0 6px}
+.acc-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0;border-top:2px dashed var(--line)}
+.acc-row:first-of-type{border-top:0}
+.acc-who{flex:1 1 160px;font-size:var(--fz);line-height:1.35}
+.acc-who small{display:block;font-size:var(--fz-s);color:var(--muted)}
+.acc-row .pbtn{min-height:48px;min-width:72px}
+.acc-on{background:var(--mint);color:#0c3d2c;border:3px solid var(--line);padding:4px 8px;font-size:var(--fz-s)}
+.acc-form{display:flex;gap:8px;flex-wrap:wrap;align-items:center;width:100%}
+.acc-form input,.acc-form select{font:inherit;font-size:var(--fz);min-height:52px;padding:6px 10px;background:var(--paper);color:var(--text);border:3px solid var(--line);border-radius:0}
+.acc-form input{flex:1 1 140px;min-width:0}
+.acc-confirm{margin-top:6px;padding:8px 10px;background:var(--amber);color:var(--amber-ink);border:3px solid var(--line);font-size:var(--fz-s);line-height:1.6;width:100%}
+.acc-confirm .prow{margin:6px 0 0}
+/* ---------- 新手说明（第一次打开游戏时弹出来，家长角里也能再打开） ---------- */
+.guide{position:fixed;inset:0;z-index:120;background:rgba(10,18,30,.66);display:flex;align-items:center;justify-content:center;padding:16px}
+.guide-card{width:100%;max-width:600px;max-height:calc(100vh - 32px);overflow:auto;padding:16px 18px;background:var(--paper);color:var(--text);line-height:1.7}
+.guide-card .g-head{display:flex;align-items:center;gap:12px;line-height:0}
+.guide-card .g-head b{font-weight:400;font-size:var(--fz-l);line-height:1.3}
+.guide-card h3{margin:8px 0 4px;font-size:var(--fz-l);font-weight:400;line-height:1.3}
+.guide-card p{margin:6px 0;font-size:var(--fz)}
+.guide-card .step{display:block;margin:6px 0;padding:6px 10px;background:var(--card);border:3px solid var(--line);font-size:var(--fz);line-height:1.6}
+.guide-card .step b{font-weight:400;color:var(--accent)}
+.guide-card .g-page{margin-left:auto;font-size:var(--fz-s);color:var(--muted);line-height:1.4}
+.guide-card .g-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.guide-card .g-btns .pbtn{flex:1 1 180px}
 /* ---------- 草稿纸 ---------- */
 .pad-wrap{margin-top:12px;background:var(--card);border:4px solid var(--line);padding:8px}
-#pad{width:100%;height:150px;display:block;touch-action:none;cursor:crosshair;background:#ffffff}
+#pad{width:100%;height:600px;display:block;touch-action:none;cursor:crosshair;background:#ffffff}
 #pad-clear{margin-top:8px}
+/* ---------- 宝物图鉴 ---------- */
+.panelbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;padding-bottom:8px;border-bottom:3px solid var(--line)}
+.panelbar h2{margin:0;font-size:var(--fz-l);font-weight:400;line-height:1.3}
+.panelbar .pbtn{min-width:52px;min-height:48px;padding:6px 10px;flex:none}
+.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,45%),1fr));gap:12px}
+.card{background:var(--card);border:4px solid var(--line);border-top:10px solid var(--sky);padding:10px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--text)}
+.card.gold{border-top-color:var(--gold)}
+.card.violet{border-top-color:var(--l)}
+.card b{font-weight:400;font-size:var(--fz)}
+.card i{font-style:normal;font-size:var(--fz-s);color:var(--accent)}
+.card>span{font-size:var(--fz-s);color:var(--muted);line-height:1.5}
+.card.unknown img.px{filter:brightness(0) opacity(.4)}
+.card.unknown b{color:var(--muted)}
+/* ---------- 错题本：做错的题收在这里，重做对了就划掉 ---------- */
+.wb-list{display:flex;flex-direction:column;gap:12px}
+.wb-item{background:var(--card);border:4px solid var(--line);padding:10px 12px;text-align:left}
+.wb-item .wb-meta{display:flex;gap:4px 12px;align-items:center;flex-wrap:wrap;font-size:var(--fz-s);color:var(--accent);line-height:1.5}
+.wb-item .wb-q{font-size:var(--fz);color:var(--text);line-height:1.6;margin:6px 0;word-break:break-word}
+.wb-item .wb-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
+.wb-item .wb-foot .small{flex:1 1 140px}
+.wb-item .pbtn{min-height:48px}
+.wb-empty{padding:16px;background:var(--card);border:4px solid var(--line);font-size:var(--fz);line-height:1.8;color:var(--text)}
+/* 答对宝箱后弹出的那张卡 */
+.cardgot{margin-top:10px;background:var(--card);border:4px solid var(--line);border-top:10px solid var(--sky);padding:8px 12px;display:flex;gap:12px;align-items:center;color:var(--text)}
+.cardgot.gold{border-top-color:var(--gold)}
+.cardgot.violet{border-top-color:var(--l)}
+.cardgot .ctext b{font-weight:400}
+.cardgot .ctext i{font-style:normal;display:block;font-size:var(--fz-s);color:var(--accent)}
+.cardgot .ctext .small{color:var(--muted)}
+/* 同伴：地图上和小狐并排站在同一个框里（带名字、阶段名、进度数字、5 格成长条），答题时缩成小小一只挨着小狐、下面跟着进度数字。
+   框的颜色随阶段变：幼年灰 → 成长绿 → 少年金 → 成年金框加粗加外圈 → 传说紫框带光晕；个头逐阶变大（2/3/4/5/6 倍） */
+.mate{display:flex;flex-direction:column;align-items:center;margin-left:6px;line-height:0;padding:4px;border:4px solid #8fa7ad;background:var(--paper)}
+.mate.s1{border-color:#2f9e63}
+.mate.s2{border-color:#d9a021;box-shadow:0 0 0 3px var(--gold)}
+.mate.s3{border-color:#c9861f;box-shadow:0 0 0 3px var(--gold),0 0 0 6px #fbe6a8}
+.mate.s4{border-color:#7d68b8;box-shadow:0 0 0 3px #b9a7e8,0 0 16px #b9a7e8}
+.mate i{font-style:normal;font-size:12px;line-height:1.4;padding:4px 2px 0;color:var(--text)}
+.mate em{font-style:normal;font-size:12px;line-height:1.3;color:var(--accent)}
+/* 6/8 这样的晋级数字：还有多少题到下一阶，挂在小金牌上 */
+.mate .gnum{display:inline-block;font-weight:400;font-size:12px;line-height:1.5;padding:0 4px;margin-top:2px;background:var(--gold);color:var(--btn-ink);border:2px solid var(--line)}
+.mate .pips{display:flex;gap:3px;padding:4px 2px 0}
+.mate .pips u{display:block;width:8px;height:8px;background:var(--paper2);border:2px solid var(--line)}
+.mate .pips u.on{background:var(--gold)}
+.mate.mini{margin-left:4px;padding:0;border:0;box-shadow:none;background:none}
+.mate.mini .gnum{margin-top:1px;padding:0 3px;font-size:12px;line-height:1.3}
+/* 图鉴里伙伴卡上的成长轴：五个节点，走到哪亮到哪，当前那颗是珊瑚色 */
+.axis{display:flex;justify-content:space-between;align-items:flex-start;width:100%;margin-top:8px;padding-top:8px;border-top:3px solid var(--line)}
+.axis .node{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;color:var(--muted);flex:1;line-height:1.3}
+.axis .node i{display:block;width:12px;height:12px;background:var(--paper2);border:2px solid var(--line)}
+.axis .node.on i{background:var(--gold)}
+.axis .node.cur i{background:var(--coral)}
+.axis .node.cur{color:var(--text)}
+.axis-note{width:100%;text-align:center;margin-top:6px}
+.matebtn{margin-top:6px;min-height:44px}
+.matebtn.on{background:var(--mint);color:#0c3d2c}
+/* 换同伴前的确认卡（盖在图鉴上面）：换新伙伴会不会把攒的题带过去，先说清楚 */
+.matedlg{position:fixed;inset:0;z-index:110;background:rgba(10,18,30,.62);display:flex;align-items:center;justify-content:center;padding:16px}
+.matedlg-card{width:100%;max-width:560px;max-height:calc(100vh - 32px);overflow:auto;padding:16px 18px;background:var(--paper);color:var(--text);line-height:1.6;text-align:left}
+.matedlg-card h2{margin:8px 0 6px;font-size:var(--fz-l);font-weight:400;line-height:1.3;text-align:center}
+.matedlg-card p{margin:6px 0;font-size:var(--fz)}
+.matedlg-card .warn{background:var(--amber);color:var(--amber-ink);border:3px solid var(--line);padding:8px 10px}
+.matedlg-card b{font-weight:400;color:var(--accent)}
+.matedlg-sprites{display:flex;align-items:center;justify-content:center;gap:14px;line-height:0}
+.matedlg-arrow{font-size:var(--fz);line-height:1;color:var(--muted)}
+.matedlg-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;justify-content:center}
+.matedlg-btns .pbtn{flex:1 1 170px}
+/* 长大一阶时的横幅（在屏幕顶端闪一下，不挡点按）：旧样子 → 新样子，再告诉下一阶还差几题 */
+.growup{position:fixed;left:0;right:0;top:10px;z-index:101;display:flex;justify-content:center;pointer-events:none;padding:0 12px}
+.growup-card{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 20px 12px;background:var(--amber);color:var(--amber-ink);border-color:var(--line);animation:pop .36s steps(4)}
+.growup-card b{font-weight:400;font-size:var(--fz-l);line-height:1.2}
+.growup-row{display:flex;align-items:center;gap:12px;line-height:0}
+.growup-arrow{font-size:var(--fz);line-height:1;color:var(--amber-ink)}
+.growup-txt{font-size:var(--fz-s);line-height:1.5;text-align:center}
 /* ---------- 提示条、彩带（方块彩带）、页脚 ---------- */
-.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#ffffff;border:4px solid var(--line);padding:12px 18px;font-size:var(--fz);z-index:100;max-width:calc(100% - 32px);text-align:center}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#ffffff;border:4px solid var(--line);padding:12px 18px;font-size:var(--fz);z-index:100;max-width:calc(100% - 32px);text-align:center;pointer-events:none}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:99;overflow:hidden}
 .confetti span{position:absolute;top:-16px;width:8px;height:8px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(106vh);opacity:.9}}
@@ -168,7 +281,7 @@ button.exfold{width:100%;justify-content:flex-start;text-align:left}
 html[data-theme="dark"] #pad{background:#0b1824}
 /* ---------- 屏幕适配：iPad 横屏和电脑上左右排；手机上字小一档（仍用 12 的整倍、半倍） ---------- */
 @media(min-width:900px){.practice{grid-template-columns:minmax(0,1fr) 340px}}
-@media(max-width:600px){:root{--fz:18px;--fz-s:12px;--fz-l:24px;--fz-xl:36px;--fz-q:24px}.panel{padding:14px}header{padding-top:14px}#btn-gear{position:static;margin-top:10px}.map{gap:14px 12px}.island{padding:14px 8px 10px}}
+@media(max-width:600px){:root{--fz:18px;--fz-s:12px;--fz-l:24px;--fz-xl:36px;--fz-q:24px}.panel{padding:14px}header{padding-top:14px}.map{gap:14px 12px}.island{padding:14px 8px 10px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -177,17 +290,23 @@ html[data-theme="dark"] #pad{background:#0b1824}
 <header id="hdr">
   <div class="logo"><span id="logo-fox" aria-hidden="true"></span><h1>YMO 数学冒险岛</h1></div>
   <div class="say">
-    <span class="face" id="map-face" aria-hidden="true"></span>
+    <button id="btn-acc" class="accbtn" type="button" aria-label="账号与家长角">
+      <span class="face" id="map-face" aria-hidden="true"></span>
+      <b class="accname" id="acc-name-show">小玩家</b>
+    </button>
     <span class="bubble" id="map-msg" aria-live="polite">我是小狐！点「出发」，我们去第 1 关。</span>
   </div>
-  <button id="btn-gear" class="pbtn ghost" type="button" aria-label="家长角" aria-expanded="false"></button>
 </header>
 <main>
-  <!-- 家长角：给大人看的数字和开关都收在这里，孩子的首屏上看不到 -->
+  <!-- 家长角：给大人看的数字和开关都收在这里，孩子的首屏上看不到；点小狐下面的账号名字才打开 -->
   <section id="parent" class="pxbox hidden" aria-label="家长角">
-    <h2>家长角</h2>
+    <div class="setbar">
+      <button id="btn-parent-back" class="pbtn ghost sm" type="button" aria-label="返回地图"></button>
+      <h2>家长角</h2>
+      <button id="btn-close" class="pbtn ghost sm iconbtn" type="button" aria-label="关闭家长角"></button>
+    </div>
     <div class="stats">
-      <span>已掌握 <b id="s-master">0</b>/24</span>
+      <span>已掌握 <b id="s-master">0</b>/<span id="s-total">24</span></span>
       <span>在学 <b id="s-learn">0</b></span>
       <span>待复习 <b id="s-due">0</b></span>
       <span>本周玩了 <b id="s-streak">0</b> 天</span>
@@ -199,20 +318,30 @@ html[data-theme="dark"] #pad{background:#0b1824}
       <button class="pbtn ghost sm" data-lvl="3">挑战</button>
       <span class="desc" id="diff-desc"></span>
     </div>
+    <div class="diffbar" id="denbar">
+      <span class="lab">像素密度</span>
+      <button class="pbtn ghost sm" data-den="coarse">粗</button>
+      <button class="pbtn ghost sm" data-den="medium">中</button>
+      <button class="pbtn ghost sm" data-den="fine">细</button>
+      <span class="desc" id="den-desc"></span>
+    </div>
     <div class="prow">
-      <button id="btn-map" class="pbtn ghost sm">返回地图</button>
       <button id="btn-reset" class="pbtn ghost sm">重置当前难度</button>
+      <button id="btn-guide" class="pbtn ghost sm" type="button">怎么玩（规则）</button>
       <button id="btn-theme" class="pbtn ghost sm" type="button">切到暗色</button>
       <button id="btn-sound" class="pbtn ghost sm" type="button">声音：开</button>
-      <button id="btn-close" class="pbtn ghost sm" type="button">收起</button>
     </div>
+    <div id="account-box" class="accbox"></div>
+    <div class="wbstat" id="wb-stat"></div>
     <div class="tip" id="parent-tip"></div>
-    <p class="small">三年级 24 个知识点（课本为主，含 6 个浅奥专题）。星星只给「不看例题、不要提示、没有答错」的一次全对，一天最多一颗；三个不同日子各拿一颗才算「已掌握」。</p>
+    <p class="small" id="parent-note">三年级 24 个知识点（课本为主，含 6 个浅奥专题）。星星只给「不看例题、不要提示、没有答错」的一次全对，一天最多一颗；三个不同日子各拿一颗才算「已掌握」。宝箱：练过的关到了复习日就漂来一个宝箱，每个宝箱只答 1 道题，答对就开；哪天漂来会写在地图每一关上。</p>
   </section>
 
-  <div class="mapbar">
+    <div class="mapbar">
     <button id="btn-go" class="pbtn" type="button">出发 ▶</button>
     <button id="btn-review" class="pbtn coral" type="button"></button>
+    <button id="btn-album" class="pbtn ghost" type="button"></button>
+    <button id="btn-wb" class="pbtn ghost" type="button"></button>
   </div>
 
   <section id="map" class="map" aria-label="关卡地图"></section>
@@ -234,12 +363,29 @@ html[data-theme="dark"] #pad{background:#0b1824}
       <button id="btn-back" class="pbtn ghost">返回地图</button>
     </div>
     <div id="pad-wrap" class="pad-wrap hidden">
-      <canvas id="pad" height="150"></canvas>
+      <canvas id="pad" height="600"></canvas>
       <button id="pad-clear" class="pbtn ghost sm" type="button">擦干净</button>
+    </div>
+  </section>
+
+  <section id="album" class="panel pxbox hidden" aria-label="宝物图鉴">
+    <div id="album-head"></div>
+    <div id="mate-dialog" class="matedlg hidden"></div>
+    <div id="album-grid" class="album"></div>
+  </section>
+
+  <section id="wbook" class="panel pxbox hidden" aria-label="错题本">
+    <div id="wb-head"></div>
+    <div id="wb-list" class="wb-list"></div>
+    <div class="actions">
+      <button id="btn-wb-all" class="pbtn mint" type="button">开始订正</button>
+      <button id="btn-wb-close" class="pbtn ghost" type="button">收起错题本</button>
     </div>
   </section>
 </main>
 <div class="toast hidden" id="toast" role="status"></div>
+<div id="growup" class="growup hidden" aria-live="polite"></div>
+<div id="guide" class="guide hidden" role="dialog" aria-modal="true" aria-label="怎么玩"></div>
 <div class="footer"><span id="selftest"></span></div>
 
 <script>
@@ -280,9 +426,9 @@ const CH=[
  {name:'找规律',kp:'相邻两数的差相同',icon:'🔢',why:'后一个数减前一个数，差都一样，接着按这个差写',no:['相邻两个数的和都一样','每次都乘 2','随便写一个数'],
   demo(){return{q:'3，7，11，15，（ ）',steps:['后一个数减前一个数：7 − 3 = 4，11 − 7 = 4，差都是 4','15 + 4 = 19']}},
   F:[
-   (r,lv)=>{const s=K(r,lv,[2,9],[10,40],[80,150]),d=K(r,lv,[2,9],[3,9],[4,12]);if(lv===3)return{q:`${s}，${s+d}，${s+2*d}，${s+3*d}，… 第 8 个数是多少？`,a:s+7*d};return{q:`${s}，${s+d}，${s+2*d}，${s+3*d}，（ ）里填多少？`,a:s+4*d}},
-   (r,lv)=>{const s=K(r,lv,[2,9],[10,40],[80,150]),d=K(r,lv,[2,9],[3,9],[4,12]),n=lv===3?9:6;return{q:`一个数列：第 1 个数是 ${s}，以后每个数都比前一个多 ${d}。第 ${n} 个数是多少？`,a:s+(n-1)*d}},
-   (r,lv)=>{const s=K(r,lv,[2,9],[10,40],[80,150]),d=K(r,lv,[2,9],[3,9],[4,12]);return{q:`小猴每天摘桃子，第一天摘了 ${s} 个，以后每天比前一天多摘 ${d} 个。第 5 天摘多少个？`,a:s+4*d}}
+   (r,lv)=>{const s=K(r,lv,[2,15],[10,40],[80,150]),d=K(r,lv,[2,9],[3,9],[4,12]);if(lv===3)return{q:`${s}，${s+d}，${s+2*d}，${s+3*d}，… 第 8 个数是多少？`,a:s+7*d};return{q:`${s}，${s+d}，${s+2*d}，${s+3*d}，（ ）里填多少？`,a:s+4*d}},
+   (r,lv)=>{const s=K(r,lv,[2,15],[10,40],[80,150]),d=K(r,lv,[2,9],[3,9],[4,12]),n=lv===3?9:6;return{q:`一个数列：第 1 个数是 ${s}，以后每个数都比前一个多 ${d}。第 ${n} 个数是多少？`,a:s+(n-1)*d}},
+   (r,lv)=>{const s=K(r,lv,[2,15],[10,40],[80,150]),d=K(r,lv,[2,9],[3,9],[4,12]);return{q:`小猴每天摘桃子，第一天摘了 ${s} 个，以后每天比前一天多摘 ${d} 个。第 5 天摘多少个？`,a:s+4*d}}
   ]},
 
  {name:'乘法计算',kp:'多位数乘一位数',icon:'✖️',why:'把多位数拆成整百、整十和个位，分别乘再相加',no:['把一位数加上去','只乘最高位','把两个数都拆成个位'],
@@ -304,9 +450,9 @@ const CH=[
  {name:'倍的认识',kp:'求一个数是另一个数的几倍',icon:'🎈',why:'求几倍用除法：大数÷小数；求一个数的几倍用乘法',no:['求几倍要用加法','求几倍用大数减小数','几倍就是多几个'],
   demo(){return{q:'12 是 3 的几倍？',steps:['求几倍用除法：大数 ÷ 小数','12 ÷ 3 = 4，所以 12 是 3 的 4 倍']}},
   F:[
-   (r,lv)=>{const b=K(r,lv,[2,9],[3,12],[4,15]),k=r.i(2,9);return{q:`${b*k} 是 ${b} 的几倍？`,a:k}},
-   (r,lv)=>{const b=K(r,lv,[2,9],[3,12],[4,15]),k=r.i(2,9);return{q:`${b} 的 ${k} 倍是多少？`,a:b*k}},
-   (r,lv)=>{const b=K(r,lv,[2,9],[3,12],[4,15]),k=r.i(2,9);return{q:`小明有 ${b*k} 朵花，是小红的 ${k} 倍，小红有多少朵花？`,a:b}}
+   (r,lv)=>{const b=K(r,lv,[2,12],[3,15],[4,16]),k=K(r,lv,[2,9],[2,12],[3,12]);return{q:`${b*k} 是 ${b} 的几倍？`,a:k}},
+   (r,lv)=>{const b=K(r,lv,[2,12],[3,15],[4,16]),k=K(r,lv,[2,9],[2,12],[3,12]);return{q:`${b} 的 ${k} 倍是多少？`,a:b*k}},
+   (r,lv)=>{const b=K(r,lv,[2,12],[3,15],[4,16]),k=K(r,lv,[2,9],[2,12],[3,12]);return{q:`小明有 ${b*k} 朵花，是小红的 ${k} 倍，小红有多少朵花？`,a:b}}
   ]},
 
  {name:'一位数除法',kp:'除数是一位数的除法',icon:'🍎',why:'从最高位除起，不够除就把前两位合起来除',no:['从个位开始除','每一位都要单独除','除完不用看余数'],
@@ -328,48 +474,48 @@ const CH=[
  {name:'周长',kp:'长方形周长=(长+宽)×2',icon:'📐',why:'长方形有两条长和两条宽，先相加再乘 2',no:['周长是长乘宽','周长只算一条长加一条宽','周长是长乘 2'],
   demo(){return{q:'长 8 厘米、宽 5 厘米的长方形',steps:['长方形有两条长、两条宽','(8 + 5) × 2 = 26（厘米）']}},
   F:[
-   (r,lv)=>{let w=K(r,lv,[4,12],[10,25],[20,40]),h=K(r,lv,[3,9],[6,18],[10,25]);if(w<h)[w,h]=[h,w];return{q:`长 ${w} 厘米、宽 ${h} 厘米的长方形，周长是多少厘米？`,a:2*(w+h)}},
-   (r,lv)=>{let w=K(r,lv,[4,12],[10,25],[20,40]),h=K(r,lv,[3,9],[6,18],[10,25]);if(w<h)[w,h]=[h,w];return{q:`长方形周长 ${2*(w+h)} 厘米，长 ${w} 厘米，宽是多少厘米？`,a:h}},
-   (r,lv)=>{let w=K(r,lv,[4,12],[10,25],[20,40]),h=K(r,lv,[3,9],[6,18],[10,25]);if(w<h)[w,h]=[h,w];return{q:`一块长方形菜地长 ${w} 米、宽 ${h} 米，四周围上篱笆，篱笆长多少米？`,a:2*(w+h)}}
+   (r,lv)=>{let w=K(r,lv,[3,14],[10,28],[20,45]),h=K(r,lv,[2,9],[5,18],[8,25]);if(w<h)[w,h]=[h,w];return{q:`长 ${w} 厘米、宽 ${h} 厘米的长方形，周长是多少厘米？`,a:2*(w+h)}},
+   (r,lv)=>{let w=K(r,lv,[3,14],[10,28],[20,45]),h=K(r,lv,[2,9],[5,18],[8,25]);if(w<h)[w,h]=[h,w];return{q:`长方形周长 ${2*(w+h)} 厘米，长 ${w} 厘米，宽是多少厘米？`,a:h}},
+   (r,lv)=>{let w=K(r,lv,[3,14],[10,28],[20,45]),h=K(r,lv,[2,9],[5,18],[8,25]);if(w<h)[w,h]=[h,w];return{q:`一块长方形菜地长 ${w} 米、宽 ${h} 米，四周围上篱笆，篱笆长多少米？`,a:2*(w+h)}}
   ]},
 
  {name:'面积',kp:'长方形面积=长×宽',icon:'🟦',why:'长方形面积等于长乘宽，单位是平方厘米',no:['面积是长加宽','面积是长加宽再乘 2','面积是长除以宽'],
   demo(){return{q:'长 8 厘米、宽 5 厘米的长方形',steps:['长方形面积 = 长 × 宽','8 × 5 = 40（平方厘米）']}},
   F:[
-   (r,lv)=>{let w=K(r,lv,[4,12],[10,25],[20,40]),h=K(r,lv,[3,9],[6,18],[10,25]);if(w<h)[w,h]=[h,w];return{q:`长 ${w} 厘米、宽 ${h} 厘米的长方形，面积是多少平方厘米？`,a:w*h}},
-   (r,lv)=>{let w=K(r,lv,[4,12],[10,25],[20,40]),h=K(r,lv,[3,9],[6,18],[10,25]);if(w<h)[w,h]=[h,w];return{q:`长方形面积 ${w*h} 平方厘米，长 ${w} 厘米，宽是多少厘米？`,a:h}},
-   (r,lv)=>{let w=K(r,lv,[4,12],[10,25],[20,40]),h=K(r,lv,[3,9],[6,18],[10,25]);if(w<h)[w,h]=[h,w];return{q:`教室长 ${w} 米、宽 ${h} 米，地面面积是多少平方米？`,a:w*h}}
+   (r,lv)=>{let w=K(r,lv,[3,14],[10,28],[20,45]),h=K(r,lv,[2,9],[5,18],[8,25]);if(w<h)[w,h]=[h,w];return{q:`长 ${w} 厘米、宽 ${h} 厘米的长方形，面积是多少平方厘米？`,a:w*h}},
+   (r,lv)=>{let w=K(r,lv,[3,14],[10,28],[20,45]),h=K(r,lv,[2,9],[5,18],[8,25]);if(w<h)[w,h]=[h,w];return{q:`长方形面积 ${w*h} 平方厘米，长 ${w} 厘米，宽是多少厘米？`,a:h}},
+   (r,lv)=>{let w=K(r,lv,[3,14],[10,28],[20,45]),h=K(r,lv,[2,9],[5,18],[8,25]);if(w<h)[w,h]=[h,w];return{q:`教室长 ${w} 米、宽 ${h} 米，地面面积是多少平方米？`,a:w*h}}
   ]},
 
  {name:'长度单位',kp:'1米=100厘米',icon:'📏',why:'1 米=100 厘米，1 厘米=10 毫米，大单位换小单位要乘进率',no:['1 米=10 厘米','1 千米=100 米','大单位换小单位用除法'],
   demo(){return{q:'3 米 = ？厘米',steps:['1 米 = 100 厘米','大单位换小单位用乘：3 × 100 = 300（厘米）']}},
   F:[
-   (r,lv)=>{if(lv===3){const k=r.i(2,15);return{q:`${k} 千米等于多少米？`,a:k*1000}}const m=K(r,lv,[2,25],[26,90],[2,25]);return{q:`${m} 米等于多少厘米？`,a:m*100}},
-   (r,lv)=>{if(lv===3){const k=r.i(2,15);return{q:`（ ）千米等于 ${k*1000} 米？`,a:k}}const m=K(r,lv,[2,25],[26,90],[2,25]);return{q:`（ ）米等于 ${m*100} 厘米？`,a:m}},
+   (r,lv)=>{if(lv===3){if(r.i(0,1)){const k=r.i(2,40);return{q:`${k} 千米等于多少米？`,a:k*1000}}const k=r.i(1,9),m=r.i(1,999);return{q:`${k} 千米 ${m} 米，一共是多少米？`,a:k*1000+m}}const m=K(r,lv,[2,40],[26,95],[2,40]);return{q:`${m} 米等于多少厘米？`,a:m*100}},
+   (r,lv)=>{if(lv===3){const k=r.i(2,40);return{q:`（ ）千米等于 ${k*1000} 米？`,a:k}}const m=K(r,lv,[2,40],[26,95],[2,40]);return{q:`（ ）米等于 ${m*100} 厘米？`,a:m}},
    (r,lv)=>{const m=K(r,lv,[1,12],[2,20],[5,40]),cm=r.i(1,99);return{q:`${m} 米 ${cm} 厘米，一共是多少厘米？`,a:m*100+cm}}
   ]},
 
  {name:'质量单位',kp:'1千克=1000克',icon:'⚖️',why:'1 千克=1000 克，1 吨=1000 千克',no:['1 千克=100 克','1 吨=100 千克','大单位换小单位用除法'],
   demo(){return{q:'4 千克 = ？克',steps:['1 千克 = 1000 克','4 × 1000 = 4000（克）']}},
   F:[
-   (r,lv)=>{if(lv===3){const t=r.i(2,15);return{q:`${t} 吨等于多少千克？`,a:t*1000}}const k=K(r,lv,[2,25],[26,90],[2,25]);return{q:`${k} 千克等于多少克？`,a:k*1000}},
-   (r,lv)=>{if(lv===3){const t=r.i(2,15);return{q:`（ ）吨等于 ${t*1000} 千克？`,a:t}}const k=K(r,lv,[2,25],[26,90],[2,25]);return{q:`（ ）千克等于 ${k*1000} 克？`,a:k}},
+   (r,lv)=>{if(lv===3){if(r.i(0,1)){const t=r.i(2,40);return{q:`${t} 吨等于多少千克？`,a:t*1000}}const t=r.i(1,9),k=r.i(1,999);return{q:`${t} 吨 ${k} 千克，一共是多少千克？`,a:t*1000+k}}const k=K(r,lv,[2,40],[26,95],[2,40]);return{q:`${k} 千克等于多少克？`,a:k*1000}},
+   (r,lv)=>{if(lv===3){const t=r.i(2,40);return{q:`（ ）吨等于 ${t*1000} 千克？`,a:t}}const k=K(r,lv,[2,40],[26,95],[2,40]);return{q:`（ ）千克等于 ${k*1000} 克？`,a:k}},
    (r,lv)=>{const k=K(r,lv,[1,12],[2,20],[5,40]),g=r.i(100,999);return{q:`${k} 千克 ${g} 克，一共是多少克？`,a:k*1000+g}}
   ]},
 
  {name:'时分秒',kp:'1时=60分，1分=60秒',icon:'⏰',why:'1 时=60 分，1 分=60 秒，不是满十进一',no:['1 时=100 分','1 分=100 秒','分钟满十就进一时'],
   demo(){return{q:'2 时 = ？分',steps:['1 时 = 60 分，不是 100 分','2 × 60 = 120（分）']}},
   F:[
-   (r,lv)=>{if(lv===1){const h=r.i(1,5);return{q:`${h} 时等于多少分？`,a:h*60}}if(lv===2){const m=r.i(2,9),s=r.i(5,55);return{q:`${m} 分 ${s} 秒，一共是多少秒？`,a:m*60+s}}const h=r.i(1,4),m=r.i(5,55);return{q:`${h} 时 ${m} 分，一共是多少分？`,a:h*60+m}},
-   (r,lv)=>{if(lv===1){const h=r.i(1,5);return{q:`（ ）时等于 ${h*60} 分？`,a:h}}const m=r.i(2,9);return{q:`（ ）分等于 ${m*60} 秒？`,a:m}},
-   (r,lv)=>{const h=r.i(1,3),m=r.i(5,55);return{q:`一部电影放映 ${h} 时 ${m} 分，一共放映多少分？`,a:h*60+m}}
+   (r,lv)=>{if(lv===1){const h=r.i(1,12);return{q:`${h} 时等于多少分？`,a:h*60}}if(lv===2){const m=r.i(2,20),s=r.i(5,55);return{q:`${m} 分 ${s} 秒，一共是多少秒？`,a:m*60+s}}const h=r.i(1,12),m=r.i(5,55);return{q:`${h} 时 ${m} 分，一共是多少分？`,a:h*60+m}},
+   (r,lv)=>{if(lv===1){const h=r.i(1,12);return{q:`（ ）时等于 ${h*60} 分？`,a:h}}const m=lv===2?r.i(2,20):r.i(2,40);return{q:`（ ）分等于 ${m*60} 秒？`,a:m}},
+   (r,lv)=>{const h=r.i(1,9),m=r.i(5,55);return{q:`一部电影放映 ${h} 时 ${m} 分，一共放映多少分？`,a:h*60+m}}
   ]},
 
  {name:'年月日',kp:'大月31天，小月30天',icon:'📅',why:'一三五七八十腊是 31 天，四六九冬是 30 天，二月 28 天',no:['每个月都是 30 天','二月有 31 天','单月都是 31 天'],
   demo(){return{q:'第 7 月有多少天？',steps:['一三五七八十腊，三十一天永不差','7 月是大月，有 31 天']}},
   F:[
-   (r,lv)=>{if(lv===1){const m=r.i(1,12);return{q:`第 ${m} 月一共有多少天？（按平年算）`,a:MDAYS[m-1]}}if(lv===2){const m=r.i(1,11);return{q:`第 ${m} 月和紧随其后的一个月，一共有多少天？（按平年算）`,a:MDAYS[m-1]+MDAYS[m]}}const q=r.i(1,4);return{q:`第 ${q} 季度一共有多少天？（按平年算）`,a:QDAYS[q-1]}},
-   (r,lv)=>{if(lv===1){return r.i(0,1)?{q:'一年中有 31 天的月份（大月）有几个？',a:7}:{q:'一年中有 30 天的月份（小月）有几个？',a:4}}if(lv===2){const q=r.i(1,4);return{q:`第 ${q} 季度一共有多少天？（按平年算）`,a:QDAYS[q-1]}}const m=r.i(1,10);return{q:`从 ${m} 月到 ${m+2} 月，这 3 个月一共有多少天？（按平年算）`,a:MDAYS[m-1]+MDAYS[m]+MDAYS[m+1]}},
+   (r,lv)=>{if(lv===1){if(r.i(0,2)===0){const m=r.i(1,12);return{q:`第 ${m} 月一共有多少天？（按平年算）`,a:MDAYS[m-1]}}if(r.i(0,4)===0){const B=[1,3,5,7,8,10,12],S=[4,6,9,11],big=B[r.i(0,B.length-1)],sml=S[r.i(0,S.length-1)];return{q:`平年：${big} 月有 31 天，${sml} 月有 30 天，${big} 月比 ${sml} 月多几天？`,a:1}}if(r.i(0,1)){const B=[1,3,5,7,8,10,12],big=B[r.i(0,B.length-1)];return{q:`平年：${big} 月有 31 天，2 月有 28 天，${big} 月比 2 月多几天？`,a:3}}const S=[4,6,9,11],sml=S[r.i(0,S.length-1)];return{q:`平年：${sml} 月有 30 天，2 月有 28 天，${sml} 月比 2 月多几天？`,a:2}}if(lv===2){const k=r.i(0,2);if(k===0){const m=r.i(1,11);return{q:`第 ${m} 月和紧随其后的一个月，一共有多少天？（按平年算）`,a:MDAYS[m-1]+MDAYS[m]}}if(k===1){const q=r.i(1,4);return{q:`第 ${q} 季度一共有多少天？（按平年算）`,a:QDAYS[q-1]}}const m=r.i(1,10);return{q:`从 ${m} 月到 ${m+2} 月，这 3 个月一共有多少天？（按平年算）`,a:MDAYS[m-1]+MDAYS[m]+MDAYS[m+1]}}if(r.i(0,1)){const m=r.i(9,12),n=r.i(1,m===9?2:3),ms=[];for(let x=m;x<=12;x++)ms.push(x);for(let x=1;x<=n;x++)ms.push(x);return{q:`从今年 ${m} 月到明年 ${n} 月，这 ${ms.length} 个月一共有多少天？（按平年算）`,a:ms.reduce((s,x)=>s+MDAYS[x-1],0)}}const m=r.i(2,12);let s=0;for(let x=1;x<m;x++)s+=MDAYS[x-1];return{q:`从 1 月 1 日到 ${m} 月 1 日，一共经过了多少天？（按平年算）`,a:s}},
+   (r,lv)=>{if(lv===1){const k=r.i(0,5);if(k===0)return{q:'一年中有 31 天的月份（大月）有几个？',a:7};if(k===1)return{q:'一年中有 30 天的月份（小月）有几个？',a:4};if(k===2)return{q:'一年中，大月比小月多几个？',a:3};if(k===3)return{q:'一年中，大月和小月一共有几个？',a:11};if(k===4)return{q:'平年的 2 月一共有多少天？',a:28};return{q:'平年一年（12 个月）一共有多少天？',a:365}}if(lv===2){if(r.i(0,1)===0){const m=r.i(2,12);let s=0;for(let x=1;x<m;x++)s+=MDAYS[x-1];return{q:`从 1 月 1 日到这一年的某月 1 日，一共经过了 ${s} 天（按平年算）。这是几月 1 日？`,a:m}}if(r.i(0,2)===0)return{q:'平年上半年（1 月到 6 月）一共有多少天？',a:181};if(r.i(0,1))return{q:'平年下半年（7 月到 12 月）一共有多少天？',a:184};return{q:'平年一年有 365 天，其中 2 月有 28 天，其余 11 个月一共有多少天？',a:337}}if(r.i(0,1)){const a=r.i(2,8),b=r.i(a+3,12);let s=0;for(let x=a;x<b;x++)s+=MDAYS[x-1];return{q:`从 ${a} 月 1 日到 ${b} 月 1 日，一共经过了多少天？（按平年算）`,a:s}}const w=r.i(1,7),m=r.i(2,12);let s=0;for(let x=1;x<m;x++)s+=MDAYS[x-1];return{q:`平年 1 月 1 日是星期 ${w}，这一年的 ${m} 月 1 日是星期几？（星期日填 7）`,a:((w-1+s)%7)+1}},
    (r,lv)=>{const m=r.i(1,12),w=r.i(1,7),d=MDAYS[m-1];return{q:`${m} 月 1 日是星期 ${w}，${m} 月有 ${d} 天，${m} 月最后一天是星期几？（星期一填 1，星期日填 7）`,a:((w-1+(d-1))%7)+1}}
   ]},
 
@@ -416,17 +562,17 @@ const CH=[
  {name:'鸡兔同笼',kp:'假设法',icon:'🐰',why:'假设全是鸡，多出的腿每 2 条对应一只兔；求鸡就用总数减兔',no:['假设全是兔，多出的腿还是兔','头数直接除以 4','腿数减头数就是兔'],
   demo(){return{q:'8 个头、22 条腿，鸡和兔各有多少只？',steps:['假设全是鸡：8 × 2 = 16 条腿','少了 22 − 16 = 6 条腿','每把一只鸡换成兔多 2 条腿：6 ÷ 2 = 3，兔有 3 只','鸡：8 − 3 = 5 只']}},
   F:[
-   (r,lv)=>{const c=K(r,lv,[2,8],[5,18],[8,30]),rab=K(r,lv,[2,8],[5,18],[8,30]),heads=c+rab,legs=2*c+4*rab;if(lv===3)return{q:`鸡兔同笼，共 ${heads} 个头、${legs} 条腿，鸡有多少只？`,a:c};return{q:`鸡兔同笼，共 ${heads} 个头、${legs} 条腿，兔有多少只？`,a:rab}},
-   (r,lv)=>{const c=K(r,lv,[2,8],[5,18],[8,30]),rab=K(r,lv,[2,8],[5,18],[8,30]),heads=c+rab,legs=2*c+4*rab;if(lv===3)return{q:`鸡兔同笼，共 ${heads} 个头、${legs} 条腿，兔有多少只？`,a:rab};return{q:`鸡兔同笼，共 ${heads} 个头、${legs} 条腿，鸡有多少只？`,a:c}},
-   (r,lv)=>{const bike=K(r,lv,[2,8],[5,18],[8,30]),tri=K(r,lv,[2,8],[5,18],[8,30]),heads=bike+tri,wheels=2*bike+3*tri;return{q:`停车场停着自行车（2 个轮子）和三轮车（3 个轮子），共 ${heads} 辆、${wheels} 个轮子，三轮车有多少辆？`,a:tri}}
+   (r,lv)=>{const c=K(r,lv,[2,10],[4,20],[8,30]),rab=K(r,lv,[2,10],[4,20],[8,30]),heads=c+rab,legs=2*c+4*rab;if(lv===3)return{q:`鸡兔同笼，共 ${heads} 个头、${legs} 条腿，鸡有多少只？`,a:c};return{q:`鸡兔同笼，共 ${heads} 个头、${legs} 条腿，兔有多少只？`,a:rab}},
+   (r,lv)=>{const c=K(r,lv,[2,10],[4,20],[8,30]),rab=K(r,lv,[2,10],[4,20],[8,30]),heads=c+rab,legs=2*c+4*rab;if(lv===3)return{q:`鸡兔同笼，共 ${heads} 个头、${legs} 条腿，兔有多少只？`,a:rab};return{q:`鸡兔同笼，共 ${heads} 个头、${legs} 条腿，鸡有多少只？`,a:c}},
+   (r,lv)=>{const bike=K(r,lv,[2,10],[4,20],[8,30]),tri=K(r,lv,[2,10],[4,20],[8,30]),heads=bike+tri,wheels=2*bike+3*tri;return{q:`停车场停着自行车（2 个轮子）和三轮车（3 个轮子），共 ${heads} 辆、${wheels} 个轮子，三轮车有多少辆？`,a:tri}}
   ]},
 
  {name:'植树问题',kp:'两端都种：棵数=间隔数+1',icon:'🌳',why:'两端都种树时，棵数比间隔数多 1；先求间隔数',no:['棵数等于间隔数','棵数比间隔数少 1','路长等于棵数乘间隔'],
   demo(){return{q:'一条 20 米的路，每隔 5 米种一棵，两端都种',steps:['先求间隔数：20 ÷ 5 = 4（个间隔）','两端都种，棵数比间隔数多 1：4 + 1 = 5（棵）']}},
   F:[
-   (r,lv)=>{const n=K(r,lv,[3,12],[8,20],[10,30]),g=K(r,lv,[2,5],[3,8],[4,10]);return{q:`一条路两端都种树，共 ${n+1} 棵，每两棵间隔 ${g} 米，路长多少米？`,a:n*g}},
-   (r,lv)=>{const n=K(r,lv,[3,12],[8,20],[10,30]),g=K(r,lv,[2,5],[3,8],[4,10]);return{q:`一条路长 ${n*g} 米，每隔 ${g} 米种一棵树，两端都种，一共种多少棵？`,a:n+1}},
-   (r,lv)=>{const n=K(r,lv,[3,12],[8,20],[10,30]),g=K(r,lv,[2,5],[3,8],[4,10]);return{q:`园林工人在一条 ${n*g} 米长的小路一侧种树，每隔 ${g} 米种一棵，两端都种，一共要种多少棵？`,a:n+1}}
+   (r,lv)=>{const n=K(r,lv,[3,16],[6,22],[10,30]),g=K(r,lv,[2,6],[2,8],[3,10]);return{q:`一条路两端都种树，共 ${n+1} 棵，每两棵间隔 ${g} 米，路长多少米？`,a:n*g}},
+   (r,lv)=>{const n=K(r,lv,[3,16],[6,22],[10,30]),g=K(r,lv,[2,6],[2,8],[3,10]);return{q:`一条路长 ${n*g} 米，每隔 ${g} 米种一棵树，两端都种，一共种多少棵？`,a:n+1}},
+   (r,lv)=>{const n=K(r,lv,[3,16],[6,22],[10,30]),g=K(r,lv,[2,6],[2,8],[3,10]);return{q:`园林工人在一条 ${n*g} 米长的小路一侧种树，每隔 ${g} 米种一棵，两端都种，一共要种多少棵？`,a:n+1}}
   ]},
 
  {name:'和差问题',kp:'大数=(和+差)÷2',icon:'🧩',why:'已知两数的和与差：大数=(和+差)÷2，小数=(和−差)÷2',no:['大数就是和','大数等于差','用和乘差'],
@@ -440,21 +586,403 @@ const CH=[
  {name:'周期问题',kp:'按周期分组看余数',icon:'🔴',why:'把总数按几个一组来分，看余下的是这一组里的第几个',no:['直接用总数去除以颜色数','看个位是几','每隔几个就换一次，不看余数'],
   demo(){return{q:'红、黄、蓝按顺序重复排，第 10 个是什么颜色？',steps:['按 3 个一组：10 ÷ 3 = 3（组）……余 1','余 1 就是这一组的第 1 个：红色，填 1']}},
   F:[
-   (r,lv)=>{const n=K(r,lv,[4,25],[10,40],[25,80]);return{q:`红、黄、蓝三种颜色按顺序重复排：红=1，黄=2，蓝=3。第 ${n} 个是哪种？填数字。`,a:(n-1)%3+1}},
-   (r,lv)=>{const n=K(r,lv,[6,30],[12,50],[30,90]);return{q:`红、黄、蓝、绿按顺序重复排：红=1，黄=2，蓝=3，绿=4。第 ${n} 个是哪种？填数字。`,a:(n-1)%4+1}},
-   (r,lv)=>{const k=K(r,lv,[3,3],[3,4],[4,6]),n=K(r,lv,[10,30],[20,60],[40,100]);return{q:`每 ${k} 个一组循环，第 1 个是红色。前 ${n} 个里红色出现了多少次？`,a:Math.floor((n-1)/k)+1}}
+   (r,lv)=>{const C=['红','黄','蓝'],V={'红':1,'黄':2,'蓝':3};const order=lv===1?C:shuf(C,r);const n=K(r,lv,[4,45],[10,90],[25,150]);return{q:`${order.join('、')}按这样的顺序重复排：红=1，黄=2，蓝=3。第 ${n} 个是哪种？填数字。`,a:V[order[(n-1)%3]]}},
+   (r,lv)=>{const C=['红','黄','蓝','绿'],V={'红':1,'黄':2,'蓝':3,'绿':4};const order=lv===1?C:shuf(C,r);const n=K(r,lv,[6,40],[12,80],[30,150]);return{q:`${order.join('、')}按这样的顺序重复排：红=1，黄=2，蓝=3，绿=4。第 ${n} 个是哪种？填数字。`,a:V[order[(n-1)%4]]}},
+   (r,lv)=>{const k=K(r,lv,[3,3],[3,5],[4,6]),n=K(r,lv,[10,40],[20,80],[40,120]);return{q:`每 ${k} 个一组循环，第 1 个是红色。前 ${n} 个里红色出现了多少次？`,a:Math.floor((n-1)/k)+1}}
   ]},
 
  {name:'搭配问题',kp:'分步搭配用乘法',icon:'👕',why:'先选第一种有几种，再选第二种有几种，把它们相乘',no:['把两种数量相加','用大的减小的','第一种的数量就是答案'],
   demo(){return{q:'3 件上衣配 4 条裤子，有几种搭配？',steps:['先选上衣：3 种','再选裤子：4 种','分步搭配用乘法：3 × 4 = 12（种）']}},
   F:[
-   (r,lv)=>{const a=K(r,lv,[2,5],[3,8],[4,9]),b=K(r,lv,[2,6],[3,8],[5,12]);return{q:`${a} 件上衣配 ${b} 条裤子，一共有多少种不同搭配？`,a:a*b}},
-   (r,lv)=>{const a=K(r,lv,[2,4],[3,5],[3,6]),b=K(r,lv,[2,4],[3,5],[3,6]),c=K(r,lv,[2,3],[2,4],[3,5]);return{q:`主食 ${a} 种、菜 ${b} 种、饮料 ${c} 种，各选一种，一共有多少种搭配？`,a:a*b*c}},
-   (r,lv)=>{const a=K(r,lv,[2,5],[3,8],[4,9]),b=K(r,lv,[2,6],[3,8],[5,12]);return{q:`一共有 ${a*b} 种搭配，上衣有 ${a} 件，裤子有多少条？`,a:b}}
+   (r,lv)=>{const a=K(r,lv,[2,6],[3,8],[4,10]),b=K(r,lv,[2,7],[4,10],[4,12]);if(r.i(0,1))return{q:`${a} 件上衣配 ${b} 条裤子，一共有多少种不同搭配？`,a:a*b};return{q:`${a} 顶帽子配 ${b} 条围巾，一共有多少种不同搭配？`,a:a*b}},
+   (r,lv)=>{const a=K(r,lv,[2,4],[2,5],[3,6]),b=K(r,lv,[2,4],[2,5],[2,5]),c=K(r,lv,[2,3],[2,4],[2,5]);if(r.i(0,1))return{q:`主食 ${a} 种、菜 ${b} 种、饮料 ${c} 种，各选一种，一共有多少种搭配？`,a:a*b*c};return{q:`上衣 ${a} 件、裤子 ${b} 条、鞋子 ${c} 双，各选一种，一共有多少种搭配？`,a:a*b*c}},
+   (r,lv)=>{const a=K(r,lv,[2,6],[3,8],[4,10]),b=K(r,lv,[2,7],[4,10],[4,12]);if(r.i(0,1))return{q:`一共有 ${a*b} 种搭配，上衣有 ${a} 件，裤子有多少条？`,a:b};return{q:`一共有 ${a*b} 种搭配，帽子有 ${a} 顶，围巾有多少条？`,a:b}}
   ]}
 ];
 
+/* ===== 1–6 年级题库（2026-12-27 WB 第五批）=====
+   按年级切换 CH / EX；三年级 24 章仍是默认、一字没动。新年级用「家族」规则出题：
+   每个家族 3 种问法 × 3 档，题目、分步讲解、独立验算都按同一套口径；全部在这一段（题目定义区）里。 */
+const G3=CH.slice();
+let G3EX=null,curGrade=3;
+const gN=q=>(q.match(/\d+(?:\.\d+)?/g)||[]).map(Number);
+const gT=q=>(q.match(/\d+(?:\.\d+)?/g)||[]).map(s=>s.indexOf('.')>=0?Math.round(parseFloat(s)*10):Number(s));
+const gF=q=>(q.match(/\d+\/\d+/g)||[]).map(s=>s.split('/').map(Number));
+const fmt1=x=>(x/10).toFixed(1);
+const pk=(r,a,lv)=>a[Math.min(lv,3)-1];
+function mkCh(o){
+  const ch={name:o.n,kp:o.kp,icon:o.ic||'✏',why:o.w,no:o.no,F:o.F,dec:!!o.dec,fam:o.fam||''};
+  ch.ex=function(it){return o.ex(it)};
+  ch.demo=function(){const it=ch.F[0](rng(12345),1);const e=ch.ex({q:it.q,a:it.a,form:0,lv:1,why:ch.why});return{q:it.q,steps:e.steps}};
+  return ch;
+}
+function fAddSub(c){
+  const sc=c.sc||1;
+  const gen1=(r,lv,op)=>{let a=1,b=1;for(let t=0;t<120;t++){a=r.i(pk(r,c.A,lv)[0],pk(r,c.A,lv)[1]);b=r.i(pk(r,c.B,lv)[0],pk(r,c.B,lv)[1]);if(op==='-'&&a<b){const z=a;a=b;b=z}if(!c.ok||c.ok(a,b,op))break}return [a*sc,b*sc]};
+  const opOf=(r,form)=>c.op!=='both'?c.op:(r.i(0,1)?'+':'-');
+  const F=[
+   (r,lv)=>{const op=opOf(r,0),[a,b]=gen1(r,lv,op);return{q:`${a} ${op==='+'?'+':'−'} ${b} = ?`,a:op==='+'?a+b:a-b}},
+   (r,lv)=>{const op=opOf(r,1),[a,b]=gen1(r,lv,op);return op==='+'?{q:`（ ） + ${b} = ${a+b}`,a}:{q:`${a} − （ ） = ${a-b}`,a:b}},
+   (r,lv)=>{const op=opOf(r,2),[a,b]=gen1(r,lv,op);return op==='+'?{q:`小明有 ${a} 颗糖，妈妈又给他 ${b} 颗，小明现在一共有多少颗糖？`,a:a+b}:{q:`树上有 ${a} 只小鸟，飞走了 ${b} 只，树上还剩多少只？`,a:a-b}}
+  ];
+  const ex=it=>{const q=it.q,n=gN(q),sub=/−|还剩/.test(q);
+    if(it.form===1){if(sub){const a=n[0],cc=n[1],b=a-cc;return{vid:'as',steps:[`减数 = 被减数 − 差`,`${a} − ${cc} = ${b}`],done:b}}const b=n[0],cc=n[1],a=cc-b;return{vid:'as',steps:[`一个加数 = 和 − 另一个加数`,`${cc} − ${b} = ${a}`],done:a}}
+    const a=n[0],b=n[1],ans=sub?a-b:a+b;return{vid:'as',steps:[sub?`从 ${a} 里去掉 ${b}，用减法`:`把 ${a} 和 ${b} 合起来，用加法`,`${a} ${sub?'−':'+'} ${b} = ${ans}`],done:ans}};
+  return mkCh({...c,fam:'addsub',F,ex});
+}
+function fChain(c){
+  const g=(r,lv)=>{let a=1,b=1,d=1;for(let t=0;t<100;t++){a=r.i(...pk(r,c.A,lv));b=r.i(...pk(r,c.B,lv));d=r.i(...pk(r,c.C,lv));if(a+b-d>0&&a+b-d<=(c.max||300))break}return [a,b,d]};
+  const F=[
+   (r,lv)=>{const [a,b,d]=g(r,lv);return{q:`${a} + ${b} − ${d} = ?`,a:a+b-d}},
+   (r,lv)=>{const [a,b,d]=g(r,lv);return{q:`${a} + ${b} − （ ） = ${a+b-d}`,a:d}},
+   (r,lv)=>{const [a,b,d]=g(r,lv);return{q:`停车场有 ${a} 辆车，开来了 ${b} 辆，又开走了 ${d} 辆，现在有多少辆？`,a:a+b-d}}
+  ];
+  const ex=it=>{const n=gN(it.q);if(it.form===1){const [a,b,res]=n,t=a+b,d=t-res;return{vid:'ch',steps:[`${a} + ${b} = ${t}`,`${t} − ${res} = ${d}`],done:d}}const [a,b,d]=n,t=a+b,ans=t-d;return{vid:'ch',steps:[`${a} + ${b} = ${t}`,`${t} − ${d} = ${ans}`],done:ans}};
+  return mkCh({...c,fam:'chain',F,ex});
+}
+function fMulDiv(c){
+  const F=[
+   (r,lv)=>{const op=c.op==='both'?(r.i(0,1)?'×':'÷'):c.op,x=r.i(...pk(r,c.A,lv)),y=r.i(...pk(r,c.B,lv)),p=x*y;return op==='×'?{q:`${x} × ${y} = ?`,a:p}:{q:`${p} ÷ ${y} = ?`,a:x}},
+   (r,lv)=>{const op=c.op==='both'?(r.i(0,1)?'×':'÷'):c.op,x=r.i(...pk(r,c.A,lv)),y=r.i(...pk(r,c.B,lv)),p=x*y;return op==='×'?{q:`（ ） × ${y} = ${p}`,a:x}:{q:`（ ） ÷ ${y} = ${x}`,a:p}},
+   (r,lv)=>{const op=c.op==='both'?(r.i(0,1)?'×':'÷'):c.op,x=r.i(...pk(r,c.A,lv)),y=r.i(...pk(r,c.B,lv)),p=x*y;return op==='×'?{q:`每盒有 ${x} 个苹果，${y} 盒一共有多少个苹果？`,a:p}:{q:`把 ${p} 个苹果平均分给 ${y} 个小朋友，每人分到几个？`,a:x}}
+  ];
+  const ex=it=>{const q=it.q,n=gN(q);
+    if(/（ ） ×/.test(q)){const y=n[0],p=n[1],ans=p/y;return{vid:'md',steps:[`${p} ÷ ${y} = ${ans}`],done:ans}}
+    if(/（ ） ÷/.test(q)){const y=n[0],x=n[1],ans=y*x;return{vid:'md',steps:[`${y} × ${x} = ${ans}`],done:ans}}
+    if(/×/.test(q)||/一共/.test(q)){const x=n[0],y=n[1],ans=x*y;return{vid:'md',steps:[`${x} × ${y} = ${ans}`],done:ans}}
+    const p=n[0],y=n[1],ans=p/y;return{vid:'md',steps:[`${p} ÷ ${y} = ${ans}`],done:ans}};
+  return mkCh({...c,fam:'muldiv',F,ex});
+}
+function fMulAdd(c){
+  return mkCh({...c,fam:'muladd',
+    F:[
+     (r,lv)=>{const a=r.i(...pk(r,c.A,lv)),b=r.i(...pk(r,c.B,lv)),d=r.i(...pk(r,c.C,lv));return{q:`${a} × ${b} + ${d} = ?`,a:a*b+d}},
+     (r,lv)=>{const a=r.i(...pk(r,c.A,lv)),b=r.i(...pk(r,c.B,lv)),d=r.i(...pk(r,c.C,lv));return{q:`（ ） × ${b} + ${d} = ${a*b+d}`,a}},
+     (r,lv)=>{const a=r.i(...pk(r,c.A,lv)),b=r.i(...pk(r,c.B,lv)),d=r.i(...pk(r,c.C,lv));return{q:`每盒有 ${a} 个苹果，买了 ${b} 盒，又送了 ${d} 个，一共多少个？`,a:a*b+d}}
+    ],
+    ex:it=>{const n=gN(it.q);if(it.form===1){const [b,d,tot]=n,p=tot-d,a=p/b;return{vid:'ma',steps:[`${tot} − ${d} = ${p}`,`${p} ÷ ${b} = ${a}`],done:a}}const [a,b,d]=n,p=a*b,ans=p+d;return{vid:'ma',steps:[`${a} × ${b} = ${p}`,`${p} + ${d} = ${ans}`],done:ans}}});
+}
+function fRemainder(c){
+  const g=(r,lv)=>{let q=2,b=2,rem=1;for(let t=0;t<60;t++){q=r.i(...pk(r,c.Q,lv));b=r.i(...pk(r,c.B,lv));rem=r.i(1,b-1);if(q>=2&&b>=2&&rem>0)break}return [q*b+rem,b,q,rem]};
+  return mkCh({...c,fam:'remainder',
+    F:[
+     (r,lv)=>{const [a,b,q,rem]=g(r,lv);return{q:`${a} ÷ ${b} 的余数是多少？`,a:rem}},
+     (r,lv)=>{const [a,b,q,rem]=g(r,lv);return{q:`一个数除以 ${b}，商是 ${q}，余数是 ${rem}，这个数是多少？`,a}},
+     (r,lv)=>{const [a,b,q,rem]=g(r,lv);return{q:`${a} 个小朋友去坐船，每条船最多坐 ${b} 人，坐满几条船后还剩几人？`,a:rem}}
+    ],
+    ex:it=>{const n=gN(it.q);if(it.form===1){const [b,q,rem]=n,p=q*b,a=p+rem;return{vid:'rem',steps:[`${q} × ${b} = ${p}`,`${p} + ${rem} = ${a}`],done:a}}const [a,b]=n,q=Math.floor(a/b),ans=a-q*b;return{vid:'rem',steps:[`${q} × ${b} = ${q*b}`,`${a} − ${q*b} = ${ans}`],done:ans}}});
+}
+function fUnit(c){
+  return mkCh({...c,fam:'unit',
+    F:[
+     (r,lv)=>{const a=r.i(...pk(r,c.A,lv));return{q:`${a} ${c.U} = ? ${c.V}`,a:a*c.f}},
+     (r,lv)=>{const a=r.i(...pk(r,c.A,lv)),cc=a*c.f;return{q:`（ ）${c.U} = ${cc} ${c.V}`,a}},
+     (r,lv)=>{const a=r.i(...pk(r,c.A,lv)),b=r.i(1,Math.min(c.f-1,c.bm||9999));return{q:`${a} ${c.U} ${b} ${c.V} = ? ${c.V}`,a:a*c.f+b}}
+    ],
+    ex:it=>{const n=gN(it.q);if(it.form===0){const a=n[0],ans=a*c.f;return{vid:'u',steps:[`1 ${c.U} = ${c.f} ${c.V}`,`${a} × ${c.f} = ${ans}`],done:ans}}if(it.form===1){const cc=n[0],a=cc/c.f;return{vid:'u',steps:[`1 ${c.U} = ${c.f} ${c.V}`,`${cc} ÷ ${c.f} = ${a}`],done:a}}const a=n[0],b=n[1],p=a*c.f,ans=p+b;return{vid:'u',steps:[`${a} × ${c.f} = ${p}`,`${p} + ${b} = ${ans}`],done:ans}}});
+}
+function fSeq(c){
+  const g=(r,lv)=>{const s=r.i(...pk(r,c.S,lv)),d=r.i(...pk(r,c.D,lv));return [s,d]};
+  return mkCh({...c,fam:'seq',
+    F:[
+     (r,lv)=>{const [s,d]=g(r,lv);return{q:`${s}，${s+d}，${s+2*d}，${s+3*d}，（ ）里填多少？`,a:s+4*d}},
+     (r,lv)=>{const [s,d]=g(r,lv),k=6+lv;return{q:`一个数列：第 1 个数是 ${s}，以后每个数都比前一个多 ${d}。第 ${k} 个数是多少？`,a:s+(k-1)*d}},
+     (r,lv)=>{const [s,d]=g(r,lv);return{q:`第一天摘了 ${s} 个桃子，以后每天比前一天多摘 ${d} 个。第 5 天摘多少个？`,a:s+4*d}}
+    ],
+    ex:it=>{const n=gN(it.q);if(it.form===0){const d=n[1]-n[0],ans=n[3]+d;return{vid:'seq',steps:[`后一个数比前一个多 ${d}`,`${n[3]} + ${d} = ${ans}`],done:ans}}if(it.form===1){const s=n[1],d=n[2],k=n[3],p=(k-1)*d,ans=s+p;return{vid:'seq',steps:[`从第 1 个数到第 ${k} 个数，要加 ${k-1} 次 ${d}`,`${k-1} × ${d} = ${p}`,`${s} + ${p} = ${ans}`],done:ans}}const s=n[0],d=n[1],days=n[2],m=days-1,p=m*d,ans=s+p;return{vid:'seq',steps:[`从第 1 天到第 ${days} 天，要加 ${m} 次 ${d}`,`${m} × ${d} = ${p}`,`${s} + ${p} = ${ans}`],done:ans}}});
+}
+function fBigNum(c){
+  return mkCh({...c,fam:'bignum',
+    F:[
+     (r,lv)=>{const a=r.i(...pk(r,c.A,lv));return{q:`${a} 万里有多少个千？`,a:a*10}},
+     (r,lv)=>{const a=r.i(...pk(r,c.A,lv)),cc=a*10000;return{q:`${cc} 改写成用「万」作单位的数，填数字。`,a}},
+     (r,lv)=>{const a=r.i(...pk(r,c.A2,lv)),b=r.i(1,9);return{q:`${a} 万 ${b} 千写作多少？`,a:a*10000+b*1000}}
+    ],
+    ex:it=>{const n=gN(it.q);if(it.form===0){const a=n[0],ans=a*10;return{vid:'bn',steps:[`1 万 = 10 千`,`${a} × 10 = ${ans}`],done:ans}}if(it.form===1){const cc=n[0],a=cc/10000;return{vid:'bn',steps:[`把整万的数去掉 4 个 0：${cc} ÷ 10000 = ${a}`],done:a}}const a=n[0],b=n[1],p=a*10000,q=b*1000,ans=p+q;return{vid:'bn',steps:[`${a} × 10000 = ${p}`,`${b} × 1000 = ${q}`,`${p} + ${q} = ${ans}`],done:ans}}});
+}
+function fDecAdd(c){
+  const g=(r,lv,op)=>{let x=11,y=11;for(let t=0;t<200;t++){x=r.i(...pk(r,c.T,lv));y=r.i(...pk(r,c.T,lv));if(op==='-'&&x<=y)continue;if(x+y>1999)continue;break}return [x,y]};
+  return mkCh({...c,dec:true,fam:'decadd',
+    F:[
+     (r,lv)=>{const op=c.op==='both'?(r.i(0,1)?'+':'-'):c.op,[x,y]=g(r,lv,op);return{q:`${fmt1(x)} ${op==='+'?'+':'−'} ${fmt1(y)} = ?`,a:op==='+'?x+y:x-y}},
+     (r,lv)=>{const op=c.op==='both'?(r.i(0,1)?'+':'-'):c.op,[x,y]=g(r,lv,op),res=op==='+'?x+y:x-y;return{q:`（ ） ${op==='+'?'+':'−'} ${fmt1(y)} = ${fmt1(res)}`,a:x}},
+     (r,lv)=>{const op=c.op==='both'?(r.i(0,1)?'+':'-'):c.op,[x,y]=g(r,lv,op);return op==='+'?{q:`一支铅笔 ${fmt1(x)} 元，一块橡皮 ${fmt1(y)} 元，一共多少元？`,a:x+y}:{q:`小明有 ${fmt1(x)} 元，买书花了 ${fmt1(y)} 元，还剩多少元？`,a:x-y}}
+    ],
+    ex:it=>{const n=gN(it.q),sub=/−|还剩/.test(it.q),t=n.map(v=>Math.round(v*10));
+    if(it.form===1){const y=t[0],res=t[1],x=sub?res+y:res-y;return{vid:'da',steps:[sub?'求被减数：差 + 减数':'求一个加数：和 − 另一个加数',`${fmt1(res)} ${sub?'+':'−'} ${fmt1(y)} = ${fmt1(x)}`],done:x}}
+    const x=t[0],y=t[1],ans=sub?x-y:x+y;return{vid:'da',steps:['小数点对齐，从十分位算起',`${fmt1(x)} ${sub?'−':'+'} ${fmt1(y)} = ${fmt1(ans)}`],done:ans}}});
+}
+function fDecMul(c){
+  const div=c.mode==='div';
+  const g=(r,lv)=>{let a=1,b=2;for(let t=0;t<200;t++){a=r.i(...pk(r,c.A,lv));b=r.i(...pk(r,c.B,lv));if(!div)break;if(a>=b&&a%b===0)break}if(div&&(a<b||a%b!==0))a=b*Math.max(2,Math.round(a/b));return [a,b]};
+  return mkCh({...c,dec:true,fam:div?'decdiv':'decmul',
+    F:[
+     (r,lv)=>{const [a,b]=g(r,lv);return div?{q:`${fmt1(a)} ÷ ${b} = ?`,a:a/b}:{q:`${fmt1(a)} × ${b} = ?`,a:a*b}},
+     (r,lv)=>{const [a,b]=g(r,lv);return div?{q:`（ ） ÷ ${b} = ${fmt1(a/b)}`,a}:{q:`（ ） × ${b} = ${fmt1(a*b)}`,a}},
+     (r,lv)=>{const [a,b]=g(r,lv);return div?{q:`把 ${fmt1(a)} 升果汁平均分给 ${b} 个小朋友，每人分多少升？`,a:a/b}:{q:`每千克苹果 ${fmt1(a)} 元，买 ${b} 千克需要多少元？`,a:a*b}}
+    ],
+    ex:it=>{const t=gT(it.q);
+    if(div){
+      if(it.form===1){const b=t[0],q=t[1],ans=b*q;return{vid:'dd',steps:[`${fmt1(q)} × ${b} = ${fmt1(ans)}`],done:ans}}
+      const a=t[0],b=t[1],ans=a/b;return{vid:'dd',steps:[`把 ${fmt1(a)} 看成 ${a} 个 0.1`,`${a} ÷ ${b} = ${ans}`,`${fmt1(a)} ÷ ${b} = ${fmt1(ans)}`],done:ans}}
+    if(it.form===1){const b=t[0],p=t[1],a=p/b;return{vid:'dm',steps:[`${fmt1(p)} ÷ ${b} = ${fmt1(a)}`],done:a}}
+    const a=t[0],b=t[1],ans=a*b;return{vid:'dm',steps:[`把 ${fmt1(a)} 看成 ${a} 个 0.1`,`${a} × ${b} = ${a*b}`,`${fmt1(a)} × ${b} = ${fmt1(ans)}`],done:ans}}});
+}
+function fDecPick(c){
+  return mkCh({...c,dec:true,fam:'decpick',
+    F:[
+     (r,lv)=>{let x=r.i(...pk(r,c.T,lv)),y=r.i(...pk(r,c.T,lv));for(let t=0;t<20&&x===y;t++)y=r.i(...pk(r,c.T,lv));if(x===y)y=x+1;return{q:`比一比：${fmt1(x)} 和 ${fmt1(y)} 哪个大？填较大的数。`,a:Math.max(x,y)}},
+     (r,lv)=>{const x=r.i(...pk(r,c.T,lv)),y=r.i(...pk(r,c.T,lv)),z=r.i(...pk(r,c.T,lv));return{q:`在 ${fmt1(x)}、${fmt1(y)}、${fmt1(z)} 中，最大的数是多少？`,a:Math.max(x,y,z)}},
+     (r,lv)=>{let x=r.i(...pk(r,c.T,lv)),y=r.i(...pk(r,c.T,lv));for(let t=0;t<20&&x===y;t++)y=r.i(...pk(r,c.T,lv));if(x===y)y=x+1;return{q:`小明跳远 ${fmt1(x)} 米，小红跳远 ${fmt1(y)} 米，谁跳得更远？填较远的米数。`,a:Math.max(x,y)}}
+    ],
+    ex:it=>{const n=gN(it.q).map(v=>Math.round(v*10)),ans=Math.max(...n);return{vid:'dp',steps:['先比整数部分，整数部分大的就大；整数部分相同再比小数部分'],done:ans}}});
+}
+function fTriangle(c){
+  return mkCh({...c,fam:'triangle',
+    F:[
+     (r,lv)=>{let a=20,b=20;for(let t=0;t<60;t++){a=r.i(pk(r,c.A,lv)[0],pk(r,c.A,lv)[1])*10;b=r.i(pk(r,c.A,lv)[0],pk(r,c.A,lv)[1])*10;if(a+b<170&&a!==b)break}return{q:`三角形中两个角分别是 ${a}° 和 ${b}°，第三个角是多少度？`,a:180-a-b}},
+     (r,lv)=>{let a=20;for(let t=0;t<60;t++){a=r.i(pk(r,c.A,lv)[0],pk(r,c.A,lv)[1])*10;if(a<170&&(180-a)%2===0)break}return{q:`等腰三角形的顶角是 ${a}°，一个底角是多少度？`,a:(180-a)/2}},
+     (r,lv)=>{const a=r.i(...pk(r,c.B,lv)),b=r.i(...pk(r,c.B,lv));return{q:`三角形两条边分别是 ${a} 厘米和 ${b} 厘米，第三条边是整厘米数，最长是多少厘米？`,a:a+b-1}}
+    ],
+    ex:it=>{const n=gN(it.q);
+    if(it.form===0){const a=n[0],b=n[1],s=a+b,ans=180-s;return{vid:'tri',steps:['三角形内角和是 180°',`${a} + ${b} = ${s}`,`180 − ${s} = ${ans}`],done:ans}}
+    if(it.form===1){const a=n[0],rest=180-a,ans=rest/2;return{vid:'tri',steps:['等腰三角形两个底角相等',`180 − ${a} = ${rest}`,`${rest} ÷ 2 = ${ans}`],done:ans}}
+    const a=n[0],b=n[1],s=a+b,ans=s-1;return{vid:'tri',steps:['三角形任意两边之和大于第三边',`${a} + ${b} = ${s}`,`第三边要小于 ${s}，整厘米最长是 ${ans}`],done:ans}}});
+}
+function fAverage(c){
+  const g=(r,lv)=>{let a=1,b=1,cc=1;for(let t=0;t<120;t++){const R=pk(r,c.A,lv);a=r.i(...R);b=r.i(...R);cc=r.i(...R);if((a+b+cc)%3===0&&a!==b)break}return [a,b,cc]};
+  return mkCh({...c,fam:'average',
+    F:[
+     (r,lv)=>{const [a,b,cc]=g(r,lv),s=a+b+cc;return{q:`${a}、${b}、${cc} 三个数的平均数是多少？`,a:s/3}},
+     (r,lv)=>{let m=10,a=5,b=5;for(let t=0;t<90;t++){m=r.i(...pk(r,c.M,lv));a=r.i(...pk(r,c.A,lv));b=r.i(...pk(r,c.A,lv));if(3*m-a-b>0)break}return{q:`三个数的平均数是 ${m}，其中两个数是 ${a} 和 ${b}，第三个数是多少？`,a:3*m-a-b}},
+     (r,lv)=>{const [a,b,cc]=g(r,lv),s=a+b+cc;return{q:`小明三次测验分别得 ${a} 分、${b} 分、${cc} 分，平均分是多少？`,a:s/3}}
+    ],
+    ex:it=>{const n=gN(it.q);if(it.form===1){const [m,a,b]=n,s=3*m,t=a+b,ans=s-t;return{vid:'avg',steps:[`${m} × 3 = ${s}`,`${a} + ${b} = ${t}`,`${s} − ${t} = ${ans}`],done:ans}}const [a,b,cc]=n,s=a+b+cc,ans=s/3;return{vid:'avg',steps:[`${a} + ${b} + ${cc} = ${s}`,`${s} ÷ 3 = ${ans}`],done:ans}}});
+}
+function fEquation(c){
+  return mkCh({...c,fam:'equation',
+    F:[
+     (r,lv)=>{const x=r.i(...pk(r,c.X,lv)),a=r.i(...pk(r,c.A,lv));return{q:`x + ${a} = ${x+a}，x 是多少？`,a:x}},
+     (r,lv)=>{const x=r.i(...pk(r,c.X,lv));let a=r.i(...pk(r,c.A,lv));if(a>=x)a=Math.max(1,x-1);return{q:`x − ${a} = ${x-a}，x 是多少？`,a:x}},
+     (r,lv)=>{const a=r.i(2,5),x=r.i(...pk(r,c.X,lv)),b=r.i(...pk(r,c.A,lv));return{q:`一个数的 ${a} 倍加上 ${b} 等于 ${a*x+b}，这个数是多少？`,a:x}}
+    ],
+    ex:it=>{const n=gN(it.q);if(/^x \+/.test(it.q)){const [a,b]=n,ans=b-a;return{vid:'eq',steps:['把 x 看成加数，用和减另一个加数',`${b} − ${a} = ${ans}`],done:ans}}if(/^x −/.test(it.q)){const [a,b]=n,ans=a+b;return{vid:'eq',steps:['把 x 看成被减数，差 + 减数 = 被减数',`${b} + ${a} = ${ans}`],done:ans}}const [a,b,cc]=n,d=cc-b,ans=d/a;return{vid:'eq',steps:[`${cc} − ${b} = ${d}`,`${d} ÷ ${a} = ${ans}`],done:ans}}});
+}
+function fPoly(c){
+  const sh=c.shape,R=c.R;
+  return mkCh({...c,fam:'area-'+sh,
+    F:[
+     (r,lv)=>{const R1=pk(r,R,lv);if(sh==='tri'){let a=r.i(...R1),h=r.i(...R1);if((a*h)%2)h+=1;return{q:`一个三角形的底是 ${a} 厘米，高是 ${h} 厘米，面积是多少平方厘米？`,a:a*h/2}}if(sh==='para'){const a=r.i(...R1),h=r.i(...R1);return{q:`一个平行四边形的底是 ${a} 厘米，高是 ${h} 厘米，面积是多少平方厘米？`,a:a*h}}let a=r.i(...R1),b=r.i(...R1),h=r.i(...R1);if(((a+b)*h)%2)h+=1;return{q:`一个梯形的上底是 ${a} 厘米，下底是 ${b} 厘米，高是 ${h} 厘米，面积是多少平方厘米？`,a:(a+b)*h/2}},
+     (r,lv)=>{const R1=pk(r,R,lv);if(sh==='tri'){let a=r.i(...R1),h=r.i(...R1);if((a*h)%2)h+=1;const S=a*h/2;return{q:`一个三角形的面积是 ${S} 平方厘米，底是 ${a} 厘米，高是多少厘米？`,a:h}}if(sh==='para'){const a=r.i(...R1),h=r.i(...R1);return{q:`一个平行四边形的面积是 ${a*h} 平方厘米，底是 ${a} 厘米，高是多少厘米？`,a:h}}let a=r.i(...R1),b=r.i(...R1),h=r.i(...R1);if(((a+b)*h)%2)h+=1;const S=(a+b)*h/2;return{q:`一个梯形的面积是 ${S} 平方厘米，上底是 ${a} 厘米，下底是 ${b} 厘米，高是多少厘米？`,a:h}},
+     (r,lv)=>{const R1=pk(r,R,lv);if(sh==='tri'){let a=r.i(...R1),h=r.i(...R1);if((a*h)%2)h+=1;return{q:`一块三角形菜地的底是 ${a} 米，高是 ${h} 米，面积是多少平方米？`,a:a*h/2}}if(sh==='para'){const a=r.i(...R1),h=r.i(...R1);return{q:`一块平行四边形花坛的底是 ${a} 米，高是 ${h} 米，面积是多少平方米？`,a:a*h}}let a=r.i(...R1),b=r.i(...R1),h=r.i(...R1);if(((a+b)*h)%2)h+=1;return{q:`一块梯形菜地的上底是 ${a} 米，下底是 ${b} 米，高是 ${h} 米，面积是多少平方米？`,a:(a+b)*h/2}}
+    ],
+    ex:it=>{const n=gN(it.q);
+      if(it.form===1){
+        if(sh==='tri'){const S=n[0],a=n[1],p=S*2,h=p/a;return{vid:'ar',steps:[`${S} × 2 = ${p}`,`${p} ÷ ${a} = ${h}`],done:h}}
+        if(sh==='para'){const S=n[0],a=n[1],h=S/a;return{vid:'ar',steps:[`${S} ÷ ${a} = ${h}`],done:h}}
+        const S=n[0],a=n[1],b=n[2],s=a+b,p=S*2,h=p/s;return{vid:'ar',steps:[`${a} + ${b} = ${s}`,`${S} × 2 = ${p}`,`${p} ÷ ${s} = ${h}`],done:h}}
+      if(sh==='tri'){const a=n[0],h=n[1],p=a*h,ans=p/2;return{vid:'ar',steps:[`${a} × ${h} = ${p}`,`${p} ÷ 2 = ${ans}`],done:ans}}
+      if(sh==='para'){const a=n[0],h=n[1],ans=a*h;return{vid:'ar',steps:[`${a} × ${h} = ${ans}`],done:ans}}
+      const a=n[0],b=n[1],h=n[2],s=a+b,p=s*h,ans=p/2;return{vid:'ar',steps:[`${a} + ${b} = ${s}`,`${s} × ${h} = ${p}`,`${p} ÷ 2 = ${ans}`],done:ans}}});
+}
+function fVolBox(c){
+  return mkCh({...c,fam:'volbox',
+    F:[
+     (r,lv)=>{const R=pk(r,c.R,lv),a=r.i(...R),b=r.i(...R),cc=r.i(...R);return{q:`长 ${a} 厘米、宽 ${b} 厘米、高 ${cc} 厘米的长方体，体积是多少立方厘米？`,a:a*b*cc}},
+     (r,lv)=>{const R=pk(r,c.R,lv),a=r.i(...R),b=r.i(...R),cc=r.i(...R);return{q:`长 ${a} 厘米、宽 ${b} 厘米、高 ${cc} 厘米的长方体，表面积是多少平方厘米？`,a:2*(a*b+a*cc+b*cc)}},
+     (r,lv)=>{const R=pk(r,c.R,lv),a=r.i(...R),b=r.i(...R),cc=r.i(...R);return{q:`长 ${a} 厘米、宽 ${b} 厘米、高 ${cc} 厘米的长方体，棱长总和是多少厘米？`,a:4*(a+b+cc)}}
+    ],
+    ex:it=>{const [a,b,cc]=gN(it.q);if(it.form===0){const ab=a*b,ans=ab*cc;return{vid:'vb',steps:[`${a} × ${b} = ${ab}`,`${ab} × ${cc} = ${ans}`],done:ans}}if(it.form===1){const ab=a*b,ac=a*cc,bc=b*cc,s=ab+ac+bc,ans=s*2;return{vid:'vb',steps:[`${a} × ${b} = ${ab}`,`${a} × ${cc} = ${ac}`,`${b} × ${cc} = ${bc}`,`${ab} + ${ac} + ${bc} = ${s}`,`${s} × 2 = ${ans}`],done:ans}}const s=a+b+cc,ans=s*4;return{vid:'vb',steps:[`${a} + ${b} + ${cc} = ${s}`,`${s} × 4 = ${ans}`],done:ans}}});
+}
+function fFactors(c){
+  const nd=n=>{let k=0;for(let i=1;i*i<=n;i++)if(n%i===0)k+=i*i===n?1:2;return k};
+  const gcd=(a,b)=>{while(b){const t=a%b;a=b;b=t}return a};
+  const lcm=(a,b)=>a/gcd(a,b)*b;
+  return mkCh({...c,fam:'factors',
+    F:[
+     (r,lv)=>{const a=r.i(...pk(r,c.N,lv));return{q:`数 ${a} 一共有多少个因数？`,a:nd(a)}},
+     (r,lv)=>{let a=r.i(...pk(r,c.P,lv)),b=r.i(...pk(r,c.P,lv));for(let t=0;t<10&&a===b;t++)b=r.i(...pk(r,c.P,lv));return{q:`求 ${a} 和 ${b} 的最大公因数。`,a:gcd(a,b)}},
+     (r,lv)=>{let a=r.i(...pk(r,c.P,lv)),b=r.i(...pk(r,c.P,lv));for(let t=0;t<10&&a===b;t++)b=r.i(...pk(r,c.P,lv));return{q:`求 ${a} 和 ${b} 的最小公倍数。`,a:lcm(a,b)}}
+    ],
+    ex:it=>{const n=gN(it.q);if(it.form===0){const a=n[0];return{vid:'fac',steps:[`把 ${a} 的因数一对一对找出来，再数一共有几对`],done:nd(a)}}const [a,b]=n;if(it.form===1)return{vid:'fac',steps:[`把 ${a} 和 ${b} 的因数分别列出来，公因数里最大的那个`],done:gcd(a,b)};return{vid:'fac',steps:[`先找 ${a} 和 ${b} 的最大公因数，再求最小公倍数`],done:lcm(a,b)}}});
+}
+function fFracCmp(c){
+  const g=(r,lv)=>{const d=r.i(...pk(r,c.D,lv));let a=r.i(1,d-1),b=r.i(1,d-1);for(let t=0;t<30&&a===b;t++)b=r.i(1,d-1);if(a===b)b=a===1?2:1;return [d,a,b]};
+  return mkCh({...c,fam:'fraccmp',
+    F:[
+     (r,lv)=>{const [d,a,b]=g(r,lv);return{q:`${a}/${d} 和 ${b}/${d} 哪个大？填较大分数的分子。`,a:Math.max(a,b)}},
+     (r,lv)=>{const [d,a,b]=g(r,lv);return{q:`${a}/${d} 和 ${b}/${d} 哪个小？填较小分数的分子。`,a:Math.min(a,b)}},
+     (r,lv)=>{const [d,a,b]=g(r,lv);return{q:`同一块蛋糕，哥哥吃了 ${a}/${d}，弟弟吃了 ${b}/${d}，谁吃得多？填吃得多的人的分子。`,a:Math.max(a,b)}}
+    ],
+    ex:it=>{const fr=gF(it.q),a=fr[0][0],b=fr[1][0],ans=it.form===1?Math.min(a,b):Math.max(a,b);return{vid:'fc',steps:['分母相同，比分子：分子大的分数就大'],done:ans}}});
+}
+function fFracAdd(c){
+  const g=(r,lv)=>{const d=r.i(...pk(r,c.D,lv));const a=r.i(1,d-2),b=r.i(1,d-2);return [d,a,b]};
+  return mkCh({...c,fam:'fracadd',
+    F:[
+     (r,lv)=>{const [d,a,b]=g(r,lv);return{q:`${a}/${d} + ${b}/${d} = （ ）/${d}，分子是多少？`,a:a+b}},
+     (r,lv)=>{const [d,a,b]=g(r,lv);return{q:`${a}/${d} + （ ）/${d} = ${a+b}/${d}，分子填多少？`,a:b}},
+     (r,lv)=>{const [d,a,b]=g(r,lv);return{q:`一根绳子，第一天用去 ${a}/${d}，第二天用去 ${b}/${d}，两天一共用去全长的几分之几？分母还是 ${d}，填分子。`,a:a+b}}
+    ],
+    ex:it=>{const fr=gF(it.q),a=fr[0][0],d=fr[0][1];if(it.form===1){const cc=fr[1][0],ans=cc-a;return{vid:'fa',steps:['分母不变，分子相减求括号里的数',`${cc} − ${a} = ${ans}`],done:ans}}const b=fr[1][0],ans=a+b;return{vid:'fa',steps:['分母不变，分子相加',`${a} + ${b} = ${ans}`],done:ans}}});
+}
+function fFracApply(c){
+  return mkCh({...c,fam:'fracapply',
+    F:[
+     (r,lv)=>{const d=r.i(...pk(r,c.D,lv)),b=r.i(1,d-1),u=r.i(...pk(r,c.K,lv)),whole=d*u;return{q:`${whole} 的 ${b}/${d} 是多少？`,a:b*u}},
+     (r,lv)=>{const d=r.i(...pk(r,c.D,lv)),b=r.i(1,d-1),u=r.i(...pk(r,c.K,lv)),whole=d*u;return{q:`一个数的 ${b}/${d} 是 ${b*u}，这个数是多少？`,a:whole}},
+     (r,lv)=>{const d=r.i(...pk(r,c.D,lv)),b=r.i(1,d-1),u=r.i(...pk(r,c.K,lv)),whole=d*u;return{q:`一本书有 ${whole} 页，小明读了它的 ${b}/${d}，读了多少页？`,a:b*u}}
+    ],
+    ex:it=>{const n=gN(it.q);if(it.form===1){const [b,d,part]=n,u=part/b,whole=u*d;return{vid:'fa2',steps:[`${part} ÷ ${b} = ${u}`,`${u} × ${d} = ${whole}`],done:whole}}const whole=n[0],b=n[1],d=n[2],u=whole/d,ans=u*b;return{vid:'fa2',steps:[`${whole} ÷ ${d} = ${u}`,`${u} × ${b} = ${ans}`],done:ans}}});
+}
+function fPercent(c){
+  const g=(r,lv)=>{const b=r.i(...pk(r,c.B,lv));let base=100;while(100%base)base--;const gcdp=(x,y)=>{while(y){const t=x%y;x=y;y=t}return x};base=100/gcdp(b,100);const k=r.i(...pk(r,c.K,lv));return [b,base*k]};
+  return mkCh({...c,fam:'percent',
+    F:[
+     (r,lv)=>{const [b,whole]=g(r,lv);return{q:`${whole} 的 ${b}% 是多少？`,a:whole*b/100}},
+     (r,lv)=>{const [b,whole]=g(r,lv);return{q:`一个数的 ${b}% 是 ${whole*b/100}，这个数是多少？`,a:whole}},
+     (r,lv)=>{const [b,whole]=g(r,lv);return{q:`六年级有 ${whole} 人，其中 ${b}% 是女生，女生有多少人？`,a:whole*b/100}}
+    ],
+    ex:it=>{const n=gN(it.q);if(it.form===1){const b=n[0],part=n[1],a=part*100/b;return{vid:'pct',steps:[`${part} × 100 = ${part*100}`,`${part*100} ÷ ${b} = ${a}`],done:a}}const whole=n[0],b=n[1],ans=whole*b/100;return{vid:'pct',steps:['先把百分数写成分母是 100 的分数，再乘',`${whole} × ${b} ÷ 100 = ${ans}`],done:ans}}});
+}
+function fRatio(c){
+  const g=(r,lv)=>{const r1=r.i(...pk(r,c.R,lv)),r2=r.i(...pk(r,c.R,lv)),u=r.i(...pk(r,c.K,lv));return [r1,r2,u]};
+  return mkCh({...c,fam:'ratio',
+    F:[
+     (r,lv)=>{const [r1,r2,u]=g(r,lv),T=(r1+r2)*u;return{q:`把 ${T} 按 ${r1}:${r2} 分给两个人，第一个人分到多少？`,a:r1*u}},
+     (r,lv)=>{let [r1,r2,u]=g(r,lv);if(r2<=r1){const t=r1;r1=r2;r2=t}const T=(r1+r2)*u;return{q:`把 ${T} 按 ${r1}:${r2} 分给两个人，第二个人比第一个人多多少？`,a:(r2-r1)*u}},
+     (r,lv)=>{const [r1,r2,u]=g(r,lv),T=(r1+r2)*u;return{q:`果园里有 ${T} 棵果树，苹果树与梨树的棵数比是 ${r1}:${r2}，苹果树有多少棵？`,a:r1*u}}
+    ],
+    ex:it=>{const [T,r1,r2]=gN(it.q),s=r1+r2,u=T/s;if(it.form===1){const d=r2-r1,ans=u*d;return{vid:'rt',steps:[`${r1} + ${r2} = ${s}`,`${T} ÷ ${s} = ${u}`,`${r2} − ${r1} = ${d}`,`${u} × ${d} = ${ans}`],done:ans}}const ans=u*r1;return{vid:'rt',steps:[`${r1} + ${r2} = ${s}`,`${T} ÷ ${s} = ${u}`,`${u} × ${r1} = ${ans}`],done:ans}}});
+}
+function fCircle(c){
+  const ar=c.mode==='area',R=c.R;
+  return mkCh({...c,fam:ar?'circle-a':'circle-c',
+    F: ar?[
+     (r,lv)=>{const x=r.i(...pk(r,R,lv));return{q:`一个圆的半径是 ${x} 厘米，π 取 3，面积是多少平方厘米？`,a:3*x*x}},
+     (r,lv)=>{const x=2*r.i(...pk(r,R,lv));return{q:`一个圆的直径是 ${x} 厘米，π 取 3，面积是多少平方厘米？`,a:3*(x/2)*(x/2)}},
+     (r,lv)=>{const x=r.i(...pk(r,R,lv));return{q:`一个圆形桌面的半径是 ${x} 分米，π 取 3，面积是多少平方分米？`,a:3*x*x}}
+    ]:[
+     (r,lv)=>{const x=r.i(...pk(r,R,lv));return{q:`一个圆的半径是 ${x} 厘米，π 取 3，周长是多少厘米？`,a:6*x}},
+     (r,lv)=>{const x=6*r.i(...pk(r,R,lv));return{q:`一个圆的周长是 ${x} 厘米，π 取 3，半径是多少厘米？`,a:x/6}},
+     (r,lv)=>{const x=2*r.i(...pk(r,R,lv));return{q:`一个圆形花坛的直径是 ${x} 厘米，π 取 3，周长是多少厘米？`,a:3*x}}
+    ],
+    ex:it=>{const q=it.q,x=gN(q)[0];
+      if(ar){if(it.form===1){const d=x,r=d/2,ans=3*r*r;return{vid:'ca',steps:[`${d} ÷ 2 = ${r}`,`3 × ${r} × ${r} = ${ans}`],done:ans}}const ans=3*x*x;return{vid:'ca',steps:['圆的面积 = 圆周率 × 半径 × 半径',`3 × ${x} × ${x} = ${ans}`],done:ans}}
+      if(it.form===1){const ans=x/6;return{vid:'cc',steps:['半径 = 周长 ÷ 圆周率 ÷ 2',`${x} ÷ 3 ÷ 2 = ${ans}`],done:ans}}
+      if(it.form===2){const ans=3*x;return{vid:'cc',steps:['圆的周长 = 圆周率 × 直径',`3 × ${x} = ${ans}`],done:ans}}
+      const ans=6*x;return{vid:'cc',steps:['圆的周长 = 2 × 圆周率 × 半径',`2 × 3 × ${x} = ${ans}`],done:ans}}});
+}
+function fVolume3(c){
+  const cone=c.shape==='cone',R=c.R;
+  return mkCh({...c,fam:cone?'vol-cone':'vol-cyl',
+    F:[
+     (r,lv)=>{const x=r.i(...pk(r,R,lv)),h=r.i(...pk(r,R,lv)),base=3*x*x,ans=cone?base*h/3:base*h;return cone?{q:`一个圆锥的底面半径是 ${x} 厘米，高是 ${h} 厘米，π 取 3，体积是多少立方厘米？`,a:ans}:{q:`一个圆柱的底面半径是 ${x} 厘米，高是 ${h} 厘米，π 取 3，体积是多少立方厘米？`,a:ans}},
+     (r,lv)=>{const x=r.i(...pk(r,R,lv)),h=r.i(...pk(r,R,lv)),S=3*x*x,ans=cone?S*h/3:S*h;return cone?{q:`一个圆锥的底面积是 ${S} 平方厘米，高是 ${h} 厘米，体积是多少立方厘米？`,a:ans}:{q:`一个圆柱的底面积是 ${S} 平方厘米，高是 ${h} 厘米，体积是多少立方厘米？`,a:ans}},
+     (r,lv)=>{const x=r.i(...pk(r,R,lv)),h=r.i(...pk(r,R,lv)),base=3*x*x,ans=cone?base*h/3:base*h;return cone?{q:`一个圆锥形沙堆，底面半径是 ${x} 米，高是 ${h} 米，π 取 3，体积是多少立方米？`,a:ans}:{q:`一个圆柱形水桶，底面半径是 ${x} 分米，高是 ${h} 分米，π 取 3，容积是多少立方分米？`,a:ans}}
+    ],
+    ex:it=>{const n=gN(it.q);if(it.form===1){const S=n[0],h=n[1];if(cone){const p=S*h,ans=p/3;return{vid:'v3',steps:[`${S} × ${h} = ${p}`,`${p} ÷ 3 = ${ans}`],done:ans}}const ans=S*h;return{vid:'v3',steps:[`${S} × ${h} = ${ans}`],done:ans}}const x=n[0],h=n[1],base=3*x*x;if(cone){const p=base*h,ans=p/3;return{vid:'v3',steps:[`3 × ${x} × ${x} = ${base}`,`${base} × ${h} = ${p}`,`${p} ÷ 3 = ${ans}`],done:ans}}const ans=base*h;return{vid:'v3',steps:[`3 × ${x} × ${x} = ${base}`,`${base} × ${h} = ${ans}`],done:ans}}});
+}
+function fScale(c){
+  const g=(r,lv,k)=>{const arr=pk(r,c.B,lv),b=arr[r.i(0,arr.length-1)],a=r.i(...pk(r,k,lv));return [a,b]};
+  return mkCh({...c,fam:'scale',
+    F:[
+     (r,lv)=>{const [a,b]=g(r,lv,c.KM),ans=a*b/100;return{q:`图上距离 ${a} 厘米，比例尺是 1:${b}，实际距离是多少米？`,a:ans}},
+     (r,lv)=>{const [k,b]=g(r,lv,c.KM),A=k*b/100,ans=k;return{q:`实际距离 ${A} 米，比例尺是 1:${b}，图上距离是多少厘米？`,a:ans}},
+     (r,lv)=>{const [a,b]=g(r,lv,c.KM),ans=a*b/100;return{q:`在比例尺是 1:${b} 的地图上，量得两地的距离是 ${a} 厘米，两地实际相距多少米？`,a:ans}}
+    ],
+    ex:it=>{const q=it.q,m1=q.match(/1:(\d+)/),b=m1?+m1[1]:100;
+      if(it.form===1){const A=+(q.match(/实际距离 (\d+) 米/)||[])[1],ans=A*100/b;return{vid:'sc',steps:[`${A} × 100 = ${A*100}`,`${A*100} ÷ ${b} = ${ans}`],done:ans}}
+      const a=+(q.match(/图上距离 (\d+) 厘米|距离是 (\d+) 厘米/)||[]).slice(1).find(Boolean),ans=a*b/100;return{vid:'sc',steps:[`${a} × ${b} = ${a*b}`,`${a*b} ÷ 100 = ${ans}`],done:ans}}});
+}
+function fNeg(c){
+  const g=(r,lv)=>{let x=r.i(...pk(r,c.A,lv)),y=r.i(...pk(r,c.A,lv));for(let t=0;t<30&&x===y;t++)y=r.i(...pk(r,c.A,lv));if(x===y)y=x+1;return r.i(0,1)?[x,y]:[x,y]};
+  return mkCh({...c,fam:'neg',
+    F:[
+     (r,lv)=>{const [x,y]=g(r,lv);return{q:`−${x} 和 −${y} 哪个大？填较大的那个数的绝对值。`,a:Math.min(x,y)}},
+     (r,lv)=>{const [x,y]=g(r,lv);return{q:`−${x} 和 −${y} 中，较大的那个数离 0 有多远？（填正数）`,a:Math.min(x,y)}},
+     (r,lv)=>{const [x,y]=g(r,lv);return{q:`甲地海拔是 −${x} 米，乙地海拔是 −${y} 米，海拔较高的是哪边？填较高海拔的绝对值。`,a:Math.min(x,y)}}
+    ],
+    ex:it=>{const n=gN(it.q),ans=Math.min(n[0],n[1]);return{vid:'neg',steps:['负数比大小：离 0 越近的负数越大',`${n[0]} 和 ${n[1]} 中，离 0 更近的是 ${ans}`],done:ans}}});
+}
+
+const P1=[
+ fAddSub({n:'10 以内加减法',kp:'合起来用加法，去掉用减法',ic:'➕',w:'把两个数合起来用加法，从总数里去掉用减法',no:['求一共用减法','求还剩用加法','看数字大就用加法'],op:'both',sc:1,A:[[1,5],[1,9],[2,9]],B:[[1,5],[1,9],[2,9]],ok:(a,b,op)=>op==='+'?a+b<=10:a>=b&&a<=10}),
+ fAddSub({n:'20 以内进位加法',kp:'满十进一',ic:'➕',w:'个位加起来满十，就向十位进一',no:['个位满十不进位','把进位的 1 忘掉','个位相加直接写十几'],op:'+',A:[[5,9],[6,9],[7,9]],B:[[5,9],[6,9],[7,9]],ok:(a,b)=>a+b>10&&a+b<=20}),
+ fAddSub({n:'20 以内退位减法',kp:'个位不够减，向十位借一',ic:'➖',w:'个位不够减，就从十位借一当十',no:['个位不够减直接用大数减小数','借一以后十位没少 1','个位相加当减法'],op:'-',A:[[11,15],[11,18],[12,18]],B:[[2,9],[3,9],[3,9]],ok:(a,b)=>a%10<b%10&&a>b}),
+ fAddSub({n:'整十数加减法',kp:'几个十和几个十相加减',ic:'🧮',w:'整十数相加减，先算几个十',no:['十位和十位算完忘记补 0','个位也拿来相加减','把整十数当一位数'],op:'both',sc:10,A:[[1,5],[2,9],[2,9]],B:[[1,5],[2,9],[2,9]],ok:(a,b,op)=>op==='+'?a+b<=10:a>=b}),
+ fAddSub({n:'100 以内加法',kp:'相同数位对齐，个位满十进一',ic:'➕',w:'相同数位对齐，从个位加起，满十进一',no:['十位和个位不对齐','个位满十忘记进位','从十位开始加'],op:'+',A:[[10,50],[20,70],[30,80]],B:[[5,40],[10,60],[10,70]],ok:(a,b)=>a+b<=100}),
+ fAddSub({n:'100 以内减法',kp:'相同数位对齐，个位不够减向十位借一',ic:'➖',w:'相同数位对齐，从个位减起，不够减就向十位借一',no:['十位和个位不对齐','借一后十位没减 1','总是用大数减小数'],op:'-',A:[[20,60],[40,90],[50,99]],B:[[5,20],[10,40],[10,50]],ok:(a,b)=>a>b}),
+ fChain({n:'连加连减',kp:'从左往右按顺序算',ic:'🔗',w:'连加连减从左往右一步一步算',no:['先算后面的减再算加','把三个数一起加','算错顺序结果就变了'],A:[[1,9],[2,15],[5,30]],B:[[1,9],[2,15],[5,30]],C:[[1,5],[2,10],[3,15]],max:100}),
+ fUnit({n:'认识人民币',kp:'1 元 = 10 角',ic:'💰',w:'元是大单位，角是小单位，大单位换小单位用乘法',no:['1 元 = 100 角','把元和角直接相加当换算','大单位换小单位用除法'],U:'元',V:'角',f:10,A:[[1,9],[2,9],[2,9]]}),
+ fUnit({n:'认识时间（时和分）',kp:'1 时 = 60 分',ic:'⏰',w:'时是大单位，分是小单位，大单位换小单位用乘法',no:['1 时 = 100 分','把时和分直接相加当换算','大单位换小单位用除法'],U:'时',V:'分',f:60,A:[[1,4],[1,8],[2,9]]}),
+ fSeq({n:'找规律（数列）',kp:'看相邻两个数相差几',ic:'🔍',w:'相邻两个数相差同样多，就按这个差接着往后写',no:['只看最后一个数乱猜','把差当成前一个数','不加差直接照抄'],S:[[1,9],[2,15],[5,30]],D:[[1,3],[2,4],[3,6]]})
+];
+const P2=[
+ fChain({n:'100 以内连加连减',kp:'从左往右按顺序算',ic:'🔗',w:'连加连减从左往右一步一步算',no:['先算后面的再算前面的','三个数一起算','顺序错了结果就错'],A:[[10,40],[20,60],[30,70]],B:[[5,30],[10,40],[10,40]],C:[[3,20],[5,30],[10,40]],max:100}),
+ fMulDiv({n:'表内乘法（2~9 的乘法口诀）',kp:'一句口诀两个乘法算式',ic:'✖',w:'几乘几用乘法口诀，想几个几相加',no:['把乘法当成加法','口诀背反了就把两个数相加','数字大就乘数字小'],op:'×',A:[[2,5],[2,9],[3,9]],B:[[2,5],[2,9],[3,9]]}),
+ fMulDiv({n:'表内除法',kp:'除法是乘法的逆运算',ic:'➗',w:'想乘法口诀：几乘几等于被除数',no:['用被除数减去除数','用被除数加除数','口诀想错商就错'],op:'÷',A:[[2,5],[2,9],[2,9]],B:[[2,5],[2,9],[3,9]]}),
+ fMulAdd({n:'乘加乘减',kp:'先算乘法，再算加减',ic:'✳',w:'有乘法又有加减，先算乘法',no:['先算加法再算乘法','从左往右不管顺序','把乘法当加法'],A:[[2,5],[2,9],[3,9]],B:[[2,5],[2,9],[3,9]],C:[[1,10],[2,20],[5,30]]}),
+ fRemainder({n:'有余数的除法',kp:'余数一定比除数小',ic:'➗',w:'被除数里最多能有几个除数，剩下的就是余数，余数比除数小',no:['余数能比除数大','商乘除数后不减','余数和商相加'],Q:[[2,5],[2,9],[3,9]],B:[[2,5],[2,9],[3,9]]}),
+ fAddSub({n:'万以内数的加减',kp:'相同数位对齐，从个位算起',ic:'➕',w:'相同数位对齐，从个位算起，哪一位满十就向前一位进一',no:['相同数位不对齐','进位或退位漏掉','从高位开始算'],op:'both',A:[[100,499],[200,699],[300,899]],B:[[50,300],[100,400],[100,500]],ok:(a,b,op)=>op==='+'?a+b<=2000:a>=b}),
+ fUnit({n:'长度单位（米和厘米）',kp:'1 米 = 100 厘米',ic:'📏',w:'米是大单位，厘米是小单位，大单位换小单位用乘法',no:['1 米 = 10 厘米','大单位换小单位用除法','米和厘米直接相加当换算'],U:'米',V:'厘米',f:100,A:[[1,9],[2,9],[2,9]]}),
+ fUnit({n:'质量单位（千克和克）',kp:'1 千克 = 1000 克',ic:'⚖',w:'千克是大单位，克是小单位，大单位换小单位用乘法',no:['1 千克 = 100 克','大单位换小单位用除法','千克和克直接相加当换算'],U:'千克',V:'克',f:1000,A:[[1,5],[1,9],[2,9]]}),
+ fSeq({n:'找规律（变大变小）',kp:'看相邻两个数相差几',ic:'🔍',w:'相邻两个数相差同样多，就按这个差接着往后写',no:['只看最后一个数乱猜','把差当成前一个数','不加差直接照抄'],S:[[10,40],[20,60],[50,90]],D:[[2,8],[3,9],[4,12]]}),
+ fMulDiv({n:'乘除法应用题',kp:'求几个几用乘法，平均分用除法',ic:'📦',w:'求几个几一共多少用乘法，平均分求每份多少用除法',no:['求一共用除法','平均分用乘法','只看数字大小选运算'],op:'both',A:[[2,6],[2,9],[3,9]],B:[[2,5],[2,9],[3,9]]})
+];
+const P4=[
+ fMulDiv({n:'三位数乘两位数',kp:'先用两位数个位乘，再用十位乘，最后相加',ic:'✖',w:'先用两位数个位上的数去乘，再用十位上的数去乘，最后把两次的积加起来',no:['十位乘完忘了末位对齐','只乘个位忘了十位','两次的积相减'],op:'×',A:[[100,300],[200,600],[300,900]],B:[[11,30],[20,60],[20,99]]}),
+ fMulDiv({n:'除数是两位数的除法',kp:'试商：看被除数的前两位',ic:'➗',w:'除数是两位数，先看被除数的前两位，不够再看前三位，试商后乘一乘、减一减',no:['只看前一位就试商','商乘除数后不减','余数比除数还大'],op:'÷',A:[[2,9],[3,20],[5,30]],B:[[11,30],[11,50],[20,99]]}),
+ fBigNum({n:'大数的认识（万和千）',kp:'10 个一千是一万',ic:'🔢',w:'10 个千是 1 万，整万的数改写成用万作单位就去掉末尾 4 个 0',no:['1 万 = 100 千','改写时去错 0 的个数','把万和千直接相加'],A:[[2,9],[10,20],[20,40]],A2:[[1,9],[10,15],[10,18]]}),
+ fDecAdd({n:'小数加减法',kp:'小数点对齐，相同数位相加减',ic:'➕',w:'小数点对齐就是相同数位对齐，从十分位算起，满十进一、不够减向前一位借一',no:['末尾对齐而不是小数点对齐','小数点不对齐直接加减','忘记点小数点'],dec:true,op:'both',T:[[11,49],[20,79],[30,99]]}),
+ fDecPick({n:'小数比大小',kp:'先比整数部分，再比十分位',ic:'⚖',w:'先比整数部分，整数部分大的数就大；整数部分相同再比小数部分',no:['只比小数部分','小数位数多的就大','不看整数部分'],dec:true,T:[[11,99],[12,99],[25,99]]}),
+ fUnit({n:'公顷和平方米',kp:'1 公顷 = 10000 平方米',ic:'🌳',w:'公顷是大单位，平方米是小单位，大单位换小单位用乘法',no:['1 公顷 = 100 平方米','大单位换小单位用除法','平方米换公顷用乘法'],U:'公顷',V:'平方米',f:10000,A:[[1,3],[2,6],[3,9]],bm:999}),
+ fTriangle({n:'三角形',kp:'内角和 180°，两边之和大于第三边',ic:'📐',w:'三角形三个内角加起来是 180 度，任意两边之和大于第三边',no:['内角和是 360 度','两边之和等于第三边','等腰三角形底角不相等'],A:[[2,7],[3,8],[4,8]],B:[[3,10],[5,15],[8,20]]}),
+ fAverage({n:'平均数',kp:'总数 ÷ 份数 = 平均数',ic:'📊',w:'先把几个数合起来求总数，再除以个数，就是平均数',no:['把平均数相加','用最大数减最小数','总数不除以个数'],A:[[10,40],[20,60],[30,90]],M:[[15,30],[20,50],[30,60]]}),
+ fMulAdd({n:'乘加乘减混合',kp:'先算乘法，再算加法',ic:'✳',w:'有乘法又有加法，先算乘法再算加法',no:['先算加法再算乘法','从左往右不管顺序','把乘法当加法'],A:[[10,40],[20,60],[30,90]],B:[[2,6],[3,9],[4,12]],C:[[5,40],[10,80],[20,120]]}),
+ fSeq({n:'找规律（数列）',kp:'看相邻两个数相差几',ic:'🔍',w:'相邻两个数相差同样多，就按这个差接着算',no:['只看最后一个数乱猜','把差当成前一个数','不加差直接照抄'],S:[[10,50],[20,80],[30,90]],D:[[3,9],[4,12],[6,15]]})
+];
+const P5=[
+ fDecMul({n:'小数乘法',kp:'先按整数乘，再看因数有几位小数',ic:'✖',w:'先按整数乘法算出积，因数有一位小数，积也有一位小数',no:['把小数点丢掉了','小数位数算错','先点小数点再乘'],dec:true,mode:'mul',A:[[2,9],[11,49],[12,99]],B:[[2,5],[2,9],[3,9]]}),
+ fDecMul({n:'小数除法',kp:'先按整数除法算，商的小数点要和被除数对齐',ic:'➗',w:'把被除数看成几个 0.1，先按整数除，商也写成一位小数',no:['商的小数点位置不对','把被除数当整数除忘记小数','用除数去除整数部分后就停'],dec:true,mode:'div',A:[[2,9],[11,49],[12,99]],B:[[2,5],[2,9],[3,9]]}),
+ fEquation({n:'简易方程',kp:'等式两边同时加、减、乘、除同一个数',ic:'⚖',w:'等式两边同时加、减、乘、除同一个数，等式仍然成立',no:['求加数用加法','求被减数用减法','两边只改一边'],X:[[2,20],[5,50],[10,80]],A:[[1,10],[2,30],[5,40]]}),
+ fPoly({n:'平行四边形的面积',kp:'面积 = 底 × 高',ic:'📐',w:'平行四边形的面积等于底乘高',no:['底加高','底乘高再除以 2','用两条边相乘'],shape:'para',R:[[4,12],[5,16],[6,20]]}),
+ fPoly({n:'三角形的面积',kp:'面积 = 底 × 高 ÷ 2',ic:'📐',w:'三角形的面积等于底乘高再除以二',no:['底乘高不加除以 2','底加高再除以 2','用两条边相乘'],shape:'tri',R:[[4,12],[5,16],[6,20]]}),
+ fPoly({n:'梯形的面积',kp:'面积 =（上底 + 下底）× 高 ÷ 2',ic:'📐',w:'梯形的面积等于上底加下底的和乘高再除以二',no:['上下底相乘','忘记除以 2','只乘上底和高'],shape:'trap',R:[[3,10],[4,14],[5,16]]}),
+ fVolBox({n:'长方体的体积和表面积',kp:'体积 = 长 × 宽 × 高',ic:'🧊',w:'长方体的体积等于长乘宽乘高；表面积是六个面的面积和',no:['体积 = 长 + 宽 + 高','表面积只算一个面','棱长总和乘 6'],R:[[2,6],[2,8],[3,10]]}),
+ fFactors({n:'因数和倍数',kp:'一个数最小的因数是 1，最大的因数是它自己',ic:'🔢',w:'一对一对地找因数；两个数公有因数里最大的是最大公因数，公有倍数里最小的是最小公倍数',no:['1 不是任何数的因数','最大公因数等于两个数相乘','最小公倍数就是两个数的积'],N:[[6,24],[8,36],[12,48]],P:[[4,16],[6,24],[8,30]]}),
+ fFracCmp({n:'分数比大小（同分母）',kp:'分母相同，分子大的分数大',ic:'🍰',w:'分母相同时，分子大的分数就大',no:['分母大分数就大','分子小分数大','看分子分母差多少'],D:[[5,9],[6,12],[8,15]]}),
+ fFracAdd({n:'同分母分数加减法',kp:'分母不变，分子相加减',ic:'🍰',w:'同分母分数相加减，分母不变，只把分子相加减',no:['分母也相加','分子分母都加','分子不变分母加'],D:[[5,9],[6,12],[8,15]]})
+];
+const P6=[
+ fFracApply({n:'分数应用题（几分之几）',kp:'求一个数的几分之几用乘法',ic:'🍰',w:'求一个数的几分之几，先把这个数平均分成若干份，再取几份',no:['把分母乘到总数上','只看分子不看分母','用总数除以分子'],D:[[2,6],[3,8],[4,9]],K:[[2,9],[3,12],[5,20]]}),
+ fPercent({n:'百分数',kp:'百分数就是分母是 100 的分数',ic:'％',w:'求一个数的百分之几，用这个数乘百分数再除以一百；已知百分之几是多少求整体，先用部分乘一百再除以百分数',no:['百分数除以 10','已知部分求整体用乘法','把百分号当单位'],B:[[10,20],[25,50],[10,40]],K:[[4,12],[3,12],[2,10]]}),
+ fRatio({n:'按比分配',kp:'先求总份数，再求每份是多少',ic:'🍏',w:'按比分配，先求总份数，再用总数除以总份数求一份，最后乘各自份数',no:['把比的两个数相加当答案','直接用总数乘比','只除以第一个份数'],R:[[1,5],[1,6],[2,8]],K:[[2,9],[3,12],[5,15]]}),
+ fCircle({n:'圆的周长',kp:'周长 = 2 × π × 半径',ic:'⚪',w:'圆的周长等于圆周率乘直径，也等于二乘圆周率乘半径',no:['周长 = π × 半径','周长 = 半径 × 半径','直径忘了乘圆周率'],mode:'circ',R:[[2,8],[3,10],[4,12]]}),
+ fCircle({n:'圆的面积',kp:'面积 = π × 半径 × 半径',ic:'⚪',w:'圆的面积等于圆周率乘半径再乘半径',no:['面积 = π × 直径','面积 = 半径 × 半径','把半径当直径'],mode:'area',R:[[2,8],[3,10],[4,12]]}),
+ fVolume3({n:'圆柱的体积',kp:'体积 = 底面积 × 高',ic:'🥫',w:'圆柱的体积等于底面积乘高，底面圆的面积是圆周率乘半径乘半径',no:['底面积乘高再除以 3','半径直接乘高','底面积等于周长'],shape:'cyl',R:[[2,6],[2,8],[3,9]]}),
+ fVolume3({n:'圆锥的体积',kp:'体积 = 底面积 × 高 ÷ 3',ic:'🍦',w:'圆锥的体积等于和它等底等高的圆柱体积的三分之一',no:['底面积乘高不减 3','底面积乘高再乘 2','半径乘高'],shape:'cone',R:[[2,6],[2,8],[3,9]]}),
+ fScale({n:'比例尺',kp:'图上距离 : 实际距离 = 比例尺',ic:'🗺',w:'图上距离比实际距离等于比例尺，图上距离乘比例尺的分母得实际厘米数，再换算成米',no:['实际距离 = 图上距离 ÷ 分母','忘了厘米换米要除以 100','比例尺 1:100 当成 1 比 100 米'],B:[[100,200],[200,500],[500,1000]],KM:[[2,6],[3,9],[5,12]]}),
+ fNeg({n:'负数的比较',kp:'负数比大小：离 0 越近的负数越大',ic:'🌡',w:'负数比大小，离零越近的负数反而越大',no:['数字大负数就大','负数没有大小','把负号去掉比大小'],A:[[2,9],[3,15],[5,20]]}),
+ fPercent({n:'百分数的应用',kp:'先找单位 1，再看谁占谁的百分之几',ic:'％',w:'求一个数的百分之几用乘法；已知百分之几是多少求整体用除法',no:['单位 1 找错','该乘的时候用除法','百分数相加减'],B:[[20,40],[40,75],[50,80]],K:[[3,10],[2,8],[2,6]]})
+];
+const GRADE_PACKS={1:P1,2:P2,3:G3,4:P4,5:P5,6:P6};
+function gradeSize(g){const p=GRADE_PACKS[g]||G3;return p.length}
+function applyGrade(g){
+  g=[1,2,3,4,5,6].indexOf(+g)>=0?+g:3;
+  if(!G3EX)G3EX=EX.slice();
+  curGrade=g;
+  const pack=GRADE_PACKS[g]||G3;
+  CH.length=0;pack.forEach(c=>CH.push(c));
+  CH.forEach((c,i)=>{c.ci=i});
+  EX.length=0;
+  if(g===3)G3EX.forEach(fn=>EX.push(fn));
+  else pack.forEach(c=>EX.push(c.ex));
+}
+
 /* ---------- 出题引擎 ---------- */
+/* 洗牌（周期问题变顺序用）：确定、可复现，配合 rng(seed) */
+const shuf=(arr,r)=>{const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=r.i(0,i),t=a[i];a[i]=a[j];a[j]=t}return a};
 function rng(seed){let s=seed>>>0;return{i(a,b){s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return a+Math.floor(((t^t>>>14)>>>0)/4294967296*(b-a+1))}}}
 CH.forEach((c,i)=>c.ci=i);
 function gen(ch,r,lv,form){const o=ch.F[form](r,lv);return{q:o.q,a:o.a,why:ch.why,no:ch.no,form:form,dec:!!ch.dec,lv:lv,ci:ch.ci}}
@@ -512,26 +1040,54 @@ function EX9(it){   // 面积
   return{vid:ps.length===1?'one':'split',steps:ps.length===1?[`长方形面积 = 长 × 宽：${w} × ${h} = ${w*h}`]:[`长方形面积 = 长 × 宽：${w} × ${h}`,`把 ${h} 拆成 ${ps.join(' 和 ')}：${ps.map((x,i)=>`${w} × ${x} = ${pr[i]}`).join('，')}`,`合起来：${pr.join(' + ')} = ${w*h}`],done:w*h}}
 function EX10(it){const N=nums(it),km=it.lv===3&&it.form!==2,u=km?'千米':'米',v=km?'米':'厘米',k=km?1000:100;   // 长度单位
   if(it.form===2)return{vid:'mix',steps:[`先把米换成厘米：${N[0]} × 100 = ${N[0]*100}`,`再加 ${N[1]} 厘米：${N[0]*100} + ${N[1]} = ${N[0]*100+N[1]}`],done:N[0]*100+N[1]};
+  if(it.lv===3&&it.form===0&&/千米 \d+ 米，一共是多少米/.test(it.q))return{vid:'kmm',steps:['1 千米 = 1000 米',`${N[0]} × 1000 = ${N[0]*1000}`,`${N[0]*1000} + ${N[1]} = ${N[0]*1000+N[1]}`],done:N[0]*1000+N[1]};
   return{vid:km?'km':'m',steps:[`1 ${u} = ${k} ${v}`,it.form===0?`${N[0]} × ${k} = ${N[0]*k}`:`${N[0]} ÷ ${k} = ${N[0]/k}`],done:it.form===0?N[0]*k:N[0]/k}}
 function EX11(it){const N=nums(it),t=it.lv===3&&it.form!==2,u=t?'吨':'千克',v=t?'千克':'克';   // 质量单位
   if(it.form===2)return{vid:'mix',steps:[`先把千克换成克：${N[0]} × 1000 = ${N[0]*1000}`,`再加 ${N[1]} 克：${N[0]*1000} + ${N[1]} = ${N[0]*1000+N[1]}`],done:N[0]*1000+N[1]};
+  if(it.lv===3&&it.form===0&&/吨 \d+ 千克，一共是多少千克/.test(it.q))return{vid:'tkg',steps:['1 吨 = 1000 千克',`${N[0]} × 1000 = ${N[0]*1000}`,`${N[0]*1000} + ${N[1]} = ${N[0]*1000+N[1]}`],done:N[0]*1000+N[1]};
   return{vid:t?'t':'kg',steps:[`1 ${u} = 1000 ${v}`,it.form===0?`${N[0]} × 1000 = ${N[0]*1000}`:`${N[0]} ÷ 1000 = ${N[0]/1000}`],done:it.form===0?N[0]*1000:N[0]/1000}}
 function EX12(it){const N=nums(it);   // 时、分、秒
   if(it.form===1)return{vid:'b',steps:[/时等于/.test(it.q)?'1 时 = 60 分':'1 分 = 60 秒',`${N[0]} ÷ 60 = ${N[0]/60}`],done:N[0]/60};
   if(N.length===1)return{vid:'h',steps:['1 时 = 60 分',`${N[0]} × 60 = ${N[0]*60}`],done:N[0]*60};
   const sec=/秒/.test(it.q);
   return{vid:sec?'ms':'hm',steps:[sec?'1 分 = 60 秒':'1 时 = 60 分',`${N[0]} × 60 = ${N[0]*60}`,`${N[0]*60} + ${N[1]} = ${N[0]*60+N[1]}`],done:N[0]*60+N[1]}}
-function EX13(it){   // 年、月、日
-  if(it.form===2){const m=it.q.match(/月 1 日是星期 (\d+)，\d+ 月有 (\d+) 天/),w=+m[1],d=+m[2],g=Math.floor((d-1)/7),r=(d-1)%7,ans=((w-1+(d-1))%7)+1;
+function EX13(it){   // 年、月、日（2026-12-27 WB 扩题：三问法各两套花样，三种难度各自有新变化）
+  const q=it.q,N=nums(it),sum=a=>a.reduce((x,y)=>x+y,0),listMs=(a,b)=>{const ms=[];for(let x=a;x<b;x++)ms.push(x);return ms},dsOf=ms=>ms.map(x=>MDAYS[x-1]);
+  if(it.form===2){const m=q.match(/月 1 日是星期 (\d+)，\d+ 月有 (\d+) 天/),w=+m[1],d=+m[2],g=Math.floor((d-1)/7),r=(d-1)%7,ans=((w-1+(d-1))%7)+1;
     return{vid:'week',steps:[`1 号是星期 ${w}，每过 7 天又回到星期 ${w}`,`从 1 号到 ${d} 号，过了 ${d} − 1 = ${d-1} 天`,`${d-1} ÷ 7，商 ${g} 余 ${r}`,r?`余 ${r}，就从星期 ${w} 往后数 ${r} 天`:`没有余数，还是星期 ${w}`,`最后一天是星期 ${ans}`],done:ans}}
-  if(/有 31 天的月份/.test(it.q))return{vid:'big',steps:['一三五七八十腊，三十一天永不差：1、3、5、7、8、10、12 月是 31 天','数一数，大月有 7 个'],done:7};
-  if(/有 30 天的月份/.test(it.q))return{vid:'small',steps:['四六九冬三十日：4、6、9、11 月是 30 天','数一数，小月有 4 个'],done:4};
-  const one=it.q.match(/^第 (\d+) 月一共有多少天/),two=it.q.match(/^第 (\d+) 月和紧随其后/),q=it.q.match(/第 (\d+) 季度/),from=it.q.match(/从 (\d+) 月到/);
-  const ms=one?[+one[1]]:two?[+two[1],+two[1]+1]:q?[[1,2,3],[4,5,6],[7,8,9],[10,11,12]][+q[1]-1]:[+from[1],+from[1]+1,+from[1]+2],ds=ms.map(x=>MDAYS[x-1]);
-  if(ds.length===1)return{vid:'d1',steps:['看这个月是大月还是小月：一三五七八十腊是 31 天，四六九冬是 30 天',`第 ${ms[0]} 月有 ${ds[0]} 天`],done:ds[0]};
-  const st=[ms.map((x,i)=>`第 ${x} 月有 ${ds[i]} 天`).join('，'),`${ds[0]} + ${ds[1]} = ${ds[0]+ds[1]}`];
-  if(ds.length===3)st.push(`${ds[0]+ds[1]} + ${ds[2]} = ${ds[0]+ds[1]+ds[2]}`);
-  return{vid:'d'+ds.length,steps:st,done:ds.reduce((x,y)=>x+y,0)}}
+  let m=q.match(/^平年：(\d+) 月有 (\d+) 天，(\d+) 月有 (\d+) 天/);
+  if(m){const x=+m[2],y=+m[4];return{vid:'cmp',steps:[`${m[1]} 月有 ${x} 天，${m[3]} 月有 ${y} 天`,`${x} − ${y} = ${x-y}`],done:x-y}}
+  m=q.match(/^从今年 (\d+) 月到明年 (\d+) 月/);
+  if(m){const ms=[];for(let x=+m[1];x<=12;x++)ms.push(x);for(let x=1;x<=+m[2];x++)ms.push(x);const ds=dsOf(ms);
+    return{vid:'wrap',steps:[ms.map((x,i)=>`${x} 月有 ${ds[i]} 天`).join('，'),`${ds.join(' + ')} = ${sum(ds)}（天）`],done:sum(ds)}}
+  m=q.match(/^从 1 月 1 日到 (\d+) 月 1 日/);
+  if(m){const ms=listMs(1,+m[1]),ds=dsOf(ms);
+    return{vid:'cum',steps:[`从 1 月 1 日到 ${m[1]} 月 1 日，要走过 ${ms.length} 个月：${ms.map((x,i)=>`${x} 月有 ${ds[i]} 天`).join('，')}`,`${ds.join(' + ')} = ${sum(ds)}（天）`],done:sum(ds)}}
+  m=q.match(/^从 (\d+) 月 1 日到 (\d+) 月 1 日/);
+  if(m){const ms=listMs(+m[1],+m[2]),ds=dsOf(ms);
+    return{vid:'span',steps:[`从 ${m[1]} 月 1 日到 ${m[2]} 月 1 日，要走过 ${ms.length} 个月：${ms.map((x,i)=>`${x} 月有 ${ds[i]} 天`).join('，')}`,`${ds.join(' + ')} = ${sum(ds)}（天）`],done:sum(ds)}}
+  m=q.match(/^平年 1 月 1 日是星期 (\d+)，这一年的 (\d+) 月 1 日/);
+  if(m){const w=+m[1],mm=+m[2],ms=listMs(1,mm),ds=dsOf(ms),s=sum(ds),g=Math.floor(s/7),r=s%7,ans=((w-1+s)%7)+1,wk=['一','二','三','四','五','六','日'][ans-1];
+    return{vid:'mweek',steps:[`从 1 月 1 日到 ${mm} 月 1 日要过 ${ms.length} 个月：${ds.join(' + ')} = ${s}（天）`,`${s} ÷ 7，商 ${g} 余 ${r}`,r?`余 ${r}，从星期 ${w} 往后数 ${r} 天（超过 7 就接着从 1 数）`:`没有余数，还是星期 ${w}`,`所以是星期 ${wk}，填 ${ans}`],done:ans}}
+  if(/的 2 月一共有多少天/.test(q))return{vid:'small',steps:['平年 2 月有 28 天'],done:28};
+  if(/^平年一年（12 个月）一共有多少天/.test(q))return{vid:'small',steps:['大月有 7 个、小月有 4 个、2 月 28 天','7 × 31 = 217，4 × 30 = 120，217 + 120 = 337，337 + 28 = 365'],done:365};
+  if(/^一年中有 31 天的月份/.test(q))return{vid:'big',steps:['一三五七八十腊，三十一天永不差：1、3、5、7、8、10、12 月是 31 天','数一数，大月有 7 个'],done:7};
+  if(/^一年中有 30 天的月份/.test(q))return{vid:'small',steps:['四六九冬三十日：4、6、9、11 月是 30 天','数一数，小月有 4 个'],done:4};
+  if(/^一年中，大月比小月多几个/.test(q))return{vid:'big',steps:['大月有 7 个，小月有 4 个','7 − 4 = 3'],done:3};
+  if(/^一年中，大月和小月一共有几个/.test(q))return{vid:'big',steps:['大月有 7 个，小月有 4 个','7 + 4 = 11'],done:11};
+  if(/^平年上半年/.test(q))return{vid:'half',steps:['上半年是 1 月到 6 月：31、28、31、30、31、30 天','31 + 28 + 31 + 30 + 31 + 30 = 181（天）'],done:181};
+  if(/^平年下半年/.test(q))return{vid:'half',steps:['下半年是 7 月到 12 月：31、31、30、31、30、31 天','31 + 31 + 30 + 31 + 30 + 31 = 184（天）'],done:184};
+  if(/^平年一年有 365 天/.test(q))return{vid:'half',steps:['平年一年有 365 天，去掉 2 月的 28 天','365 − 28 = 337（天）'],done:337};
+  const dm=q.match(/一共经过了 (\d+) 天（按平年算）。这是几月 1 日/);
+  if(dm){const X=+dm[1];let acc=0,mm=1;for(let x=1;x<12;x++){acc+=MDAYS[x-1];if(acc===X){mm=x+1;break}}const ms=listMs(1,mm),ds=dsOf(ms);
+    return{vid:'days',steps:[`一个月一个月数：${ms.map((x,i)=>`${x} 月有 ${ds[i]} 天`).join('，')}`,`${ds.join(' + ')} = ${X}（天），正好到 ${mm} 月 1 日，填 ${mm}`],done:mm}}
+  const one=q.match(/^第 (\d+) 月一共有多少天/),two=q.match(/^第 (\d+) 月和紧随其后/),qu=q.match(/第 (\d+) 季度/),three=q.match(/^从 (\d+) 月到 (\d+) 月/);
+  if(one)return{vid:'d1',steps:['看这个月是大月还是小月：一三五七八十腊是 31 天，四六九冬是 30 天，二月 28 天',`第 ${one[1]} 月有 ${MDAYS[+one[1]-1]} 天`],done:MDAYS[+one[1]-1]};
+  if(two){const m1=+two[1],ds=[MDAYS[m1-1],MDAYS[m1]];return{vid:'d2',steps:[`第 ${m1} 月有 ${ds[0]} 天，第 ${m1+1} 月有 ${ds[1]} 天`,`${ds[0]} + ${ds[1]} = ${ds[0]+ds[1]}`],done:ds[0]+ds[1]}}
+  let ms=[];
+  if(qu)ms=[[1,2,3],[4,5,6],[7,8,9],[10,11,12]][+qu[1]-1];else for(let x=+three[1];x<=+three[2];x++)ms.push(x);
+  const ds=dsOf(ms);
+  return{vid:'d3',steps:[ms.map((x,i)=>`第 ${x} 月有 ${ds[i]} 天`).join('，'),`${ds.join(' + ')} = ${sum(ds)}（天）`],done:sum(ds)}}
 function EX14(it){const m=it.q.match(/(下午|24 时计时法的) (\d+) 时(?: (\d+) 分)?/),h=+m[2],mi=m[3]===undefined?null:+m[3],to24=m[1]==='下午',H=to24?h+12:h-12,val=mi===null?H:H*100+mi;   // 24 时计时法
   const tail=mi===null?`写作 ${H} 时，填 ${H}`:`写作 ${H} 时 ${mi} 分（也写作 ${H}:${String(mi).padStart(2,'0')}），填 ${val}`;
   return{vid:mi===null?'h':'hm',steps:[to24?'下午的时刻要加 12':'24 时计时法里超过 12 的，减 12 就是下午几时',`${h} ${to24?'+':'−'} 12 = ${H}`,tail],done:val}}
@@ -565,16 +1121,19 @@ function EX20(it){const N=nums(it);   // 植树问题（两端都种）
   return{vid:'fwd',steps:[`先求间隔数：${N[0]} ÷ ${N[1]} = ${N[0]/N[1]}`,`两端都种，棵数比间隔数多 1：${N[0]/N[1]} + 1 = ${N[0]/N[1]+1}`],done:N[0]/N[1]+1}}
 function EX21(it){const N=nums(it),big=/较大|小明有多少/.test(it.q),v=big?N[0]+N[1]:N[0]-N[1];   // 和差问题
   return{vid:big?'big':'small',steps:[big?'大数 = (和 + 差) ÷ 2':'小数 = (和 − 差) ÷ 2',`${N[0]} ${big?'+':'−'} ${N[1]} = ${v}`,`${v} ÷ 2 = ${v/2}`],done:v/2}}
-function EX22(it){   // 周期问题
+function EX22(it){   // 周期问题（2026-12-27 WB 扩题：3 色/4 色可换顺序，n 范围放宽）
   const g=n=>Math.floor(n[0]/n[1]),r=n=>n[0]%n[1];
   if(it.form===2){const m=it.q.match(/每 (\d+) 个一组循环.*?前 (\d+) 个/),[k,n]=[+m[1],+m[2]],ans=g([n,k])+(r([n,k])?1:0);
     return{vid:'count',steps:[`按 ${k} 个一组：${n} ÷ ${k}，商 ${g([n,k])} 余 ${r([n,k])}`,`每组里有 1 个红色，${g([n,k])} 组有 ${g([n,k])} 个`,r([n,k])?`余下 ${r([n,k])} 个里第 1 个也是红色，再加 1 个：${g([n,k])} + 1 = ${ans}`:'没有余数，不用再加',`一共 ${ans} 个，填 ${ans}`],done:ans}}
-  const k=it.form===0?3:4,n=nums(it).pop(),names=it.form===0?['红','黄','蓝']:['红','黄','蓝','绿'],pos=r([n,k])||k;
-  return{vid:'c'+k,steps:[`按 ${k} 个一组：${n} ÷ ${k}，商 ${g([n,k])} 余 ${r([n,k])}`,r([n,k])?`余 ${r([n,k])}，就是这一组的第 ${r([n,k])} 个：${names[pos-1]}色`:`没有余数，就是这一组的最后一个：第 ${k} 个，${names[pos-1]}色`,`填 ${pos}`],done:pos}}
-function EX23(it){const N=nums(it);   // 搭配问题
-  if(it.form===0)return{vid:'two',steps:[`先选上衣，有 ${N[0]} 种；每件上衣可以配 ${N[1]} 条裤子`,`分步搭配用乘法：${N[0]} × ${N[1]} = ${N[0]*N[1]}`],done:N[0]*N[1]};
+  const m=it.q.match(/^(.+?)按这样的顺序重复排：(.+?)。第 (\d+) 个是哪种/),order=m[1].split('、'),map={};
+  m[2].split('，').forEach(p=>{const z=p.split('=');map[z[0]]=+z[1]});
+  const k=order.length,n=+m[3],pos=r([n,k])||k,col=order[pos-1],ans=map[col];
+  return{vid:'c'+k,steps:[`按 ${k} 个一组：${n} ÷ ${k}，商 ${g([n,k])} 余 ${r([n,k])}`,r([n,k])?`余 ${r([n,k])}，就是这一组的第 ${r([n,k])} 个：${col}`:`没有余数，就是这一组的最后一个：第 ${k} 个，${col}`,`数一数：${col}=${ans}，填 ${ans}`],done:ans}}
+function EX23(it){const N=nums(it),q=it.q,hat=/帽子/.test(q);   // 搭配问题（2026-12-27 WB 扩题：上衣/裤子、帽子/围巾、主食三样、三件套两套情境）
+  if(it.form===2){const tot=N[0],a=N[1],b=tot/a;
+    return{vid:'rev',steps:[hat?`帽子有 ${a} 顶，围巾数 = 搭配数 ÷ 帽子数`:`上衣有 ${a} 件，裤子数 = 搭配数 ÷ 上衣数`,`${tot} ÷ ${a} = ${b}`],done:b}}
   if(it.form===1)return{vid:'three',steps:['分步搭配用乘法',`${N[0]} × ${N[1]} = ${N[0]*N[1]}`,`${N[0]*N[1]} × ${N[2]} = ${N[0]*N[1]*N[2]}`],done:N[0]*N[1]*N[2]};
-  return{vid:'rev',steps:['裤子数 = 搭配数 ÷ 上衣数',`${N[0]} ÷ ${N[1]} = ${N[0]/N[1]}`],done:N[0]/N[1]}}
+  return{vid:'two',steps:hat?[`先选帽子，有 ${N[0]} 种；每顶帽子可以配 ${N[1]} 条围巾`,`分步搭配用乘法：${N[0]} × ${N[1]} = ${N[0]*N[1]}`]:[`先选上衣，有 ${N[0]} 种；每件上衣可以配 ${N[1]} 条裤子`,`分步搭配用乘法：${N[0]} × ${N[1]} = ${N[0]*N[1]}`],done:N[0]*N[1]}}
 const EX=[EX0,EX1,EX2,EX3,EX4,EX5,EX6,EX7,EX8,EX9,EX10,EX11,EX12,EX13,EX14,EX15,EX16,EX17,EX18,EX19,EX20,EX21,EX22,EX23];
 function explain(it){try{const e=EX[it.ci](it);return e&&e.steps&&e.steps.length?e:null}catch(err){return null}}
 /* 验算步骤里的算式：每个「数 运算 数 … = 数」都必须成立；带括号的先算括号，不带括号的从左往右连算 */
@@ -683,8 +1242,15 @@ const dueNow=c=>!!c&&c.seen>0&&(c.weak||c.due<=day());
 const mastered=c=>!!c&&c.stars>=3&&!c.weak;
 function dueList(){return CH.map((_,i)=>i+1).filter(i=>dueNow(cur().chapters[i]))}
 
-let state={view:'map',level:save.level,chapter:0,kind:'quest',step:0,learnSub:0,items:[],pos:0,mistakes:0,locked:true,reviewQueue:[],reviewPos:0,result:null,lesson:[],wrongOn:0,help:false,hn:0,swapped:false};
+let state={view:'map',level:save.level,chapter:0,kind:'quest',step:0,learnSub:0,items:[],pos:0,mistakes:0,locked:true,reviewQueue:[],reviewPos:0,result:null,lesson:[],wrongOn:0,help:false,hn:0,swapped:false,pendingMate:'',guidePage:0,accEdit:null,pendingDel:'',wbQueue:[],wbPos:0,wbFixed:0};
 const $=id=>document.getElementById(id);
+/* 存档补充（发动机的存档代码不动，这里接在后面补四个顶层字段，所有难度共用）：
+   cards 图鉴、pity 保底计数、companion 同伴、grow 每个伙伴的成长值。发动机的读取只认 levels，所以这些要自己从存档里再读一遍；
+   顺带把早期存进「每个难度」里的图鉴挪到顶层 */
+save.cards=save.cards||{};save.pity=save.pity||0;save.companion=save.companion||'';save.grow=save.grow||{};save.guide=save.guide||0;
+save.wb=Array.isArray(save.wb)?save.wb:[];save.seen=(save.seen&&typeof save.seen==='object')?save.seen:{};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s==='object'){if(s.cards&&typeof s.cards==='object')save.cards=s.cards;if(Number.isInteger(s.pity))save.pity=s.pity;if(typeof s.companion==='string')save.companion=s.companion;if(s.grow&&typeof s.grow==='object')save.grow=s.grow;if(s.guide)save.guide=s.guide;if(Array.isArray(s.wb))save.wb=s.wb;if(s.seen&&typeof s.seen==='object')save.seen=s.seen;if(s.gradeLevels&&typeof s.gradeLevels==='object')save.gradeLevels=s.gradeLevels;if(s.curG)save.curG=s.curG;if(s.cardsFix)save.cardsFix=1}}catch(e){}
+for(const l of [1,2,3]){const co=save.levels[l];if(co&&co.cards){for(const k in co.cards)if(!save.cards[k])save.cards[k]=co.cards[k];if(co.pity>(save.pity||0))save.pity=co.pity;delete co.cards}}
 
 /* =========================================================
    壳（界面）：像素画、地图、闯关页、键盘、小狐、音效、家长角。
@@ -702,13 +1268,14 @@ const SPR={
  star0:'....S....|...SSS...|...SSS...|SSSSSSSSS|.SSSSSSS.|..SSSSS..|.SSS.SSS.|.S.....S.|.........',
  chest:'................|..NNNNNNNNNNNN..|..NnnnnnnnnnnN..|..NnnnnnnnnnnN..|..gggggggggggg..|..NnnnnnnnnnnN..|..NnnnnGGnnnnN..|..NnnnnGGnnnnN..|..NnnnnnnnnnnN..|..NnnnnnnnnnnN..|..NnnnnnnnnnnN..|..NnnnnnnnnnnN..|..NNNNNNNNNNNN..|................|................|................',
  chestOpen:'..y...........y.|.....y....y.....|..NNNNNNNNNNNN..|..NnnnnnnnnnnN..|..NNNNNNNNNNNN..|..yyyyyyyyyyyy..|..gygygygygygg..|..yyyyyyyyyyyy..|..NnnnnnnnnnnN..|..NnnnnGGnnnnN..|..NnnnnGGnnnnN..|..NnnnnnnnnnnN..|..NnnnnnnnnnnN..|..NNNNNNNNNNNN..|................|................',
- gear:'................|......ss........|..s...ss...s....|..s..ssss..s....|..ssssssssss....|...ssSSSSss.....|...sS....Ss.....|..sss....sss....|..sS......Ss....|..sss....sss....|...sS....Ss.....|...ssSSSSss.....|..ssssssssss....|..s..ssss..s....|..s...ss...s....|......ss........',
+ close:'................|...RR......RR...|...RRR....RRR...|....RRR..RRR....|.....RRRRRR.....|......RRRR......|.......RR.......|.......RR.......|......RRRR......|.....RRRRRR.....|....RRR..RRR....|...RRR....RRR...|...RR......RR...|................|................|................',
  check:'................|....mmmmmmm.....|..mmmmmmmmmmm...|.mmmmmwwmmmmmm..|.mmmmwwwwmmmmm..|.mmmwwwwwwmmmm..|.mmmwwwwmmmmmm..|.mmmmwwwwmmmmm..|.mmmmmwwwwmmmm..|.mmmmmmwwwwmmm..|..mmmmmmmwwmm...|...mmmmmmmmmm...|.....mmmmmm.....|................|................|................',
  back:'................|................|................|......ss........|.....sss........|....ssss........|...sssssssssssss|...sssssssssssss|....ssss........|.....sss........|......ss........|................|................|................|................|................',
  del:'................|......wwwwww....|....wwwwwwwwww..|..wwwwwwwwwwwwww|.wwwwwwwwwwwwww.|wwwwkk....kkwwww|wwww.kk..kk.wwww|wwwwwwkkkkwwwwww|wwwwwwkkkkwwwwww|wwww.kk..kk.wwww|wwwwkk....kkwwww|.wwwwwwwwwwwwww.|..wwwwwwwwwwwwww|....wwwwwwwwww..|......wwwwww....|................',
  bulb:'................|.....yyyyyy.....|....yyyyyyyy....|...yyywwyyyyyy..|...yywwyyyyyyy..|...yywwyyyyyyy..|...yyyyyyyyyyy..|...yyyyyyyyyyy..|....yyyyyyyy....|.....yyyyyy.....|.....NNNNNN.....|.....NnnnnN.....|......NNNN......|................|................|................',
  pencil:'................|............yy..|...........yYYy.|..........yYYy..|.........yYYy...|........yYYy....|.......yYYy.....|......yYYy......|.....yYYy.......|....yYYy........|...nNNy.........|..nNNy..........|..NNn...........|..kn............|................|................',
  trophy:'................|..ggggggggggg...|.ggggggggggggg..|.gygggggggggyg..|.ggggggggggggg..|..ggggggggggg...|...ggggggggg....|....ggggggg.....|.....ggggg......|......ggg.......|.....ggggg......|....GGGGGGG.....|...GGGGGGGGG....|................|................|................',
+ book:'................|...kkkkkkkkkk...|..kWWWWWWWWWWk..|..kWwwwwwwwwWk..|..kWwkwwkwwkWk..|..kWwwwwwwwwWk..|..kWwkwwwkwwWk..|..kWwwwwwwwwWk..|..kWwkwwwwwwWk..|..kWwwwwwwwwWk..|..kWwkwwkwwwWk..|..kWwwwwwwwwWk..|..kWWWWWWWWWWk..|..krrrrrrrrrrk..|...kkkkkkkkkk...|................',
  i01:'................|.NNNNNNNNNNNNNN.|.NnnnnnnnnnnnnN.|.N............N.|.N.gg.gg.gg..N..|.NNNNNNNNNNNNNN.|.N............N.|.N.c.cc.c.c..N..|.NNNNNNNNNNNNNN.|.N............N.|.N.g.gg.g.g..N..|.NNNNNNNNNNNNNN.|.NnnnnnnnnnnnnN.|.NNNNNNNNNNNNNN.|................|................',
  i02:'................|................|................|................|................|................|..cccccccccccc..|..cCCCCCCCCCCCc.|..CCCCCCCCCCCC..|................|................|................|................|................|................|................',
  i03:'................|................|..............gg|..............gg|..............gg|..........mm..gg|..........mm..gg|..........mm..gg|......bb..mm..gg|......bb..mm..gg|......bb..mm..gg|..rr..bb..mm..gg|..rr..bb..mm..gg|..rr..bb..mm..gg|..RR..BB..MM..GG|................',
@@ -732,8 +1299,43 @@ const SPR={
  i21:'................|......dddd......|....dddddDDD....|...ddddddddDd...|..ddddDDdddddd..|..dddddddddddd..|..dDddddddDddd..|...dddddddddd...|....ddDDDDdd....|.......NN.......|.......NN.......|......NNNN......|....DDDDDDDDD...|................|................|................',
  i22:'................|................|..gggggggggggg..|..gggggggggggg..|..GGGGGGGGGGGG..|................|..ccccccc.......|..ccccccc.......|..CCCCCCC.......|................|................|................|................|................|................|................',
  i23:'................|................|................|.rrr...yyy...bbb|.rrr.k.yyy.k.bbb|.rrr...yyy...bbb|.rRr...yYy...bBb|................|....mmmmmmmmm...|..mmm......mmm..|..mm........mm..|..Mm........mM..|..MM........MM..|...M........M...|................|................',
- i24:'................|....bb......bb..|...bbbb....bbbb.|..bbbbbssbbbbb..|..bbbbssssbbbb..|..bbbssssssbbb..|...bssssssssb...|....ssssssss....|....ssssssss....|....ssssssss....|....ssssssss....|....ssssssss....|....ssssssss....|....ssssssss....|................|................'
+ i24:'................|....bb......bb..|...bbbb....bbbb.|..bbbbbssbbbbb..|..bbbbssssbbbb..|..bbbssssssbbb..|...bssssssssb...|....ssssssss....|....ssssssss....|....ssssssss....|....ssssssss....|....ssssssss....|....ssssssss....|....ssssssss....|................|................',
+ crab:'................|..cc......cc....|.cccc....cccc...|..cCccccccCc....|..cccccccccccc..|.cccccccccccccc.|.ccwkcccccckwcc.|.cccccccccccccc.|.cccccccccccccc.|..CCCCCCCCCCCC..|...CC..CC..CC...|..CC...CC...CC..|................|................|................|................',
+ gull:'................|................|....wwww........|...wwwwwwy......|...wWwwwwwyy....|...WWwwwwww.....|..wWWWwwwwww....|..wWWWwwww......|..wWWWwww.......|...wwwwwww......|....wwwwww......|.....wwww.......|......Ww........|......W.........|................|................',
+ turtle:'................|..........dd....|....ddddddd.d...|...dDDDDDdddd...|..dDDmmDDDdddd..|..dDmDDmDDddd...|..dDDDDDDddd....|..dDmDDmDDddd...|...dDDDDDdddd...|..ddddddddddd...|.dd..dd..dd.dd..|.d...dd..dd..d..|................|................|................|................',
+ coco:'................|.....pppppp.....|...pppppppppp...|..pppppppppppp..|..ppwkppppkwpp..|..pppppppppppp..|..PppppppppppP..|...PppppppppP...|....p.p..p.p....|....p..pp..p....|.....p.p..p.....|.....p..p..p....|......p..p......|......p...p.....|................|................',
+ starfish:'................|.......cc.......|......cccc......|......cccc......|.cc...cccc...cc.|.cccccccccccccc.|cccccccccccccccc|..cccccccccccc..|...cc.cccc.cc...|...cc..cc..cc...|..cc...cc...cc..|................|................|................|................|................',
+ light:'................|.....cccccc.....|...cccccccccc...|..cccccccccccc..|..ccwkccccwkcc..|..cccccccccccc..|..cccccccccccc..|..CCCCCCCCCCCC..|..cc.cc.cc.cc.cc|...c..c..c..c..c|..CC..CC..CC..CC|................|................|................|................|................',
+ clown:'................|...CCccccc......|..CCcccccccc....|.CCccwwccwkccc..|CCccwwcccccccc..|.CCccwwccccccc..|..CCccccccc.....|....cccccc......|................|................|................|................|................|................|................|................',
+ shell:'................|.............pp.|...........pppp.|..........ppppp.|.........ppkppp.|........pppppp..|.......pppppp...|..pp..ppppp.....|.ppppppppp......|..ppPpppppp.....|...ppppppp......|....ppppp.......|...pp..pp.......|..pp....p.......|................|................',
+ whale:'................|..........W.....|.........WWW....|..bbbbbbbbbb....|.bbbbbbbbbbbb...|bbbbbbbbbbbbbb..|bbwbbbbbbbbbbbb.|bbbbbbbbbbbbbbb.|.bbbbbbbbbbbb...|..bbbbbbbbbb....|...bbb....bbb...|................|................|................|................|................',
+ lantern:'................|..........bbb...|.........bbbb...|........bbkbb...|.......bbbbbb...|..bb..bbbbbbb...|.bbbbbbbbbbbbb..|..bbbbbbbbbbbb..|...bbbbbbbbbb...|....bbbbbbbbb...|....bbb...bbb...|...bb......bb...|..bb........bb..|................|................|................',
+ moonboat:'................|......yyyy......|.....yYYYYy.....|......yyyy......|.......B........|....bbbbbbbb....|..bbbbbbbbbbbb..|.bbwkbbbbbbbbbb.|.bbbbbbbbbbbbbb.|..BBBBBBBBBBBB..|...BB..BB..BB...|....b...b...b...|................|................|................|................',
+ seahorse:'................|........mmmm....|.......mmmmmm...|.......mmkmm....|.......mmmmm....|........mmmm....|........mMm.....|........mmm.....|........mMm.....|........mmm.....|........mMmm....|........mmmmM...|.........mmmm...|........mmmmm...|.........mmm....|................',
+ magnet:'................|................|..bb........bb..|.bbbb......bbbb.|bbbbbb....bbbbbb|.bbbbbbbbbbbbbb.|..bbbbbbbbbbbb..|...bbwwwwwwbb...|....bbwwwwbb....|.....bb..bb.....|......b..b......|.......bb.......|................|................|................|................',
+ scope:'................|..........gg....|.........gG.....|........gG......|.......gG.......|......gG........|....bbbbbbbb....|..bbbbbbbbbbbb..|.bbwbbbbbbbbbbb.|.bbbbbbbbbbbbbb.|..bbbbbbbbbbbb..|...BBBBBBBBBB...|....bb....bb....|................|................|................',
+ wishstar:'................|.....llllll.....|...llllllllll...|..llLllllllLll..|..llwwllllwwll..|..llwkllllkwll..|..llllllllllll..|...llllllllll...|..l.l.l..l.l.l..|..l.l.l..l.l.l..|...l.l....l.l...|...l.l....l.l...|....l......l....|................|................|................'
 };
+/* ---------- 宝物图鉴：答对宝箱里的题，就收一张像素小卡（不做金币，不做商店） ---------- */
+/* 宝物只能是动物：15 张卡全是海里的动物（8 常见 / 5 稀有 / 2 传说），id 沿用旧名只为不丢老存档 */
+const CARDS=[
+ ['crab','寄居蟹',0,'背着房子搬家的小家伙'],
+ ['gull','海鸥',0,'贴着海面飞，跟着渔船找吃的'],
+ ['turtle','小海龟',0,'出生就往海里跑，方向从来不会错'],
+ ['coco','水母',0,'像一把透明的小伞，一开一合地漂'],
+ ['starfish','海星',0,'断了一条胳膊还能再长出来'],
+ ['light','小章鱼',0,'八只手腕，一喷墨水就溜走'],
+ ['clown','小丑鱼',0,'住在海葵里，海葵替它挡着坏家伙'],
+ ['shell','小虾',0,'弯着腰，尾巴一弹就倒退好远'],
+ ['whale','鲸鱼',1,'海里最大的歌者，唱歌能传很远'],
+ ['lantern','海豚',1,'又聪明又爱玩，会跳出海面翻跟头'],
+ ['moonboat','灯笼鱼',1,'头顶挂着一盏小灯，在深海里钓鱼'],
+ ['seahorse','海马爸爸',1,'爸爸的口袋里孵宝宝'],
+ ['magnet','蝠鲼',1,'又叫魔鬼鱼，张开像翅膀在海里滑翔'],
+ ['scope','独角鲸',2,'头上的长角，是冰海里的一根长矛'],
+ ['wishstar','大王乌贼',2,'深海里最大的无脊椎动物，眼睛像盘子']
+];
+const RARE_NAMES=['常见','稀有','传说'];
 /* 自动描边：四周各留一格，凡是挨着填色的空格都变成描边色 */
 function outlined(name){
   const g=SPR[name].split('|'),h=g.length,w=g[0].length,out=[];
@@ -744,22 +1346,56 @@ function outlined(name){
   }out.push(r)}
   return out;
 }
-const SPRC={};
-/* 画成小图。验收脚本没有画布，拿不到就返回空串，界面照样能跑 */
+let SPRC={};   /* 像素图的小图缓存；换密度时整个清空重画 */
+/* 画成小图。验收脚本没有画布，拿不到就返回空串，界面照样能跑。
+   像素密度三档＝同一张图的网格数（本人 12-27 定）：粗糙 18、适中 36、精细 54（16 格素材加描边是 18）。
+   18＝原来的硬边像素；36、54 用像素游戏业界通用的 Scale2x／Scale3x 算法放大：
+   只把斜着的「阶梯」改成干净的斜线，平的地方和直边一格不动——边缘顺了，图仍是硬边的、不发虚。
+   （之前试过「按面积混色」，边缘是顺了但整张图发虚，本人 12-27 指出后换掉。）
+   三档只改精细程度，元素大小不变。 */
+const PXGRID={coarse:1,medium:2,fine:3};
+function gridOf(rows,m){
+  if(m===1)return rows;
+  const h=rows.length,w=rows[0].length,at=(x,y)=>(x<0||y<0||x>=w||y>=h)?'.':rows[y][x],out=[];
+  for(let y=0;y<h;y++){
+    const lines=Array.from({length:m},()=>'');
+    for(let x=0;x<w;x++){
+      const B=at(x,y-1),H=at(x,y+1),D=at(x-1,y),F=at(x+1,y),E=at(x,y);
+      let cell;
+      if(B!==H&&D!==F){
+        /* 上下不同、左右也不同＝这是一个拐角：把拐角「切」成斜线 */
+        cell=m===2
+          ?[D===B?D:E, B===F?F:E, D===H?D:E, H===F?F:E]
+          :[D===B?D:E, (D===B&&E!==F)||(B===F&&E!==D)?B:E, B===F?F:E,
+            (D===B&&E!==H)||(D===H&&E!==F)?D:E, E, (B===F&&E!==H)||(F===H&&E!==D)?F:E,
+            D===H?D:E, (D===H&&E!==F)||(F===H&&E!==D)?H:E, F===H?F:E];
+      }else cell=Array(m*m).fill(E);
+      for(let r=0;r<m;r++)for(let c=0;c<m;c++)lines[r]+=cell[r*m+c];
+    }
+    out.push(...lines);
+  }
+  return out;
+}
+function drawGrid(rows){
+  const h=rows.length,w=rows[0].length,c=document.createElement('canvas');
+  c.width=w;c.height=h;
+  const g=c.getContext('2d');if(!g)return '';
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const ch=rows[y][x];if(ch!=='.'){g.fillStyle=PAL[ch]||PAL.k;g.fillRect(x,y,1,1)}}
+  return c.toDataURL();
+}
 function spriteURL(name){
-  if(SPRC[name]!==undefined)return SPRC[name];
+  const key=name+':'+density;
+  if(SPRC[key]!==undefined)return SPRC[key];
   let url='';
-  try{const rows=outlined(name),h=rows.length,w=rows[0].length,c=document.createElement('canvas');c.width=w;c.height=h;
-    const g=c.getContext('2d');
-    if(g){for(let y=0;y<h;y++)for(let x=0;x<w;x++){const ch=rows[y][x];if(ch!=='.'){g.fillStyle=PAL[ch]||PAL.k;g.fillRect(x,y,1,1)}}url=c.toDataURL()}
-  }catch(e){url=''}
-  return SPRC[name]=url;
+  try{url=drawGrid(gridOf(outlined(name),PXGRID[density]||1))}catch(e){url=''}
+  return SPRC[key]=url;
 }
 /* 放进页面：n＝每个像素点画成几格。只用整数倍，画面才不发虚。
    注意尺寸要按「带描边」的格子数算（每边多一格），否则图会被硬挤成 0.89 倍、像素忽宽忽窄 */
 function spr(name,n,cls){
   const raw=SPR[name].split('|'),url=spriteURL(name),w=(raw[0].length+2)*n,h=(raw.length+2)*n,extra=cls?' '+cls:'';
   if(!url)return `<span class="pxstub${extra}" style="display:inline-block;width:${w}px;height:${h}px;vertical-align:middle"></span>`;
+  /* 三档都是硬边像素图，一律用最近邻放大保持利落 */
   return `<img class="px${extra}" src="${url}" width="${w}" height="${h}" alt="">`;
 }
 /* 一关的三颗星：拿到了是金色；已掌握的关复习答错时星星蒙灰（不消失） */
@@ -784,6 +1420,29 @@ function applyTheme(t,persist){
   document.documentElement.dataset.theme=t;paintThemeLabel(t);
 })();
 
+/* ---------- 像素质感：粗糙 / 适中 / 精细（家长角里调） ----------
+   调的是「同一块画面里，像素的粗细」，画面布局和元素大小都不变：
+   粗糙＝两格并成一格，更大更复古；适中＝照原样；精细＝每个像素点画成 2×2，
+   斜向过渡的地方点上两色的中间色，边缘更平滑（描边保持硬朗）。
+   存档键 ymo-island-density。 */
+const DKEY='ymo-island-density';
+let density='medium';
+try{const d=localStorage.getItem(DKEY);if(d==='coarse'||d==='medium'||d==='fine')density=d}catch(e){}
+function paintDensity(){
+  document.documentElement.dataset.px=density;
+  document.querySelectorAll('#denbar button').forEach(b=>b.classList.toggle('on',b.dataset.den===density));
+  const d=$('den-desc');if(d)d.textContent=density==='coarse'?'粗糙：18 格，最复古的硬边像素':density==='fine'?'精细：54 格，最细腻、边缘最顺':'适中：36 格，边缘柔和';
+}
+function setDensity(d){
+  density=d;try{localStorage.setItem(DKEY,d)}catch(e){}
+  document.documentElement.dataset.px=density;
+  SPRC={};paintDensity();paintStatic();
+  const keep=state.step===1&&state.view==='quest'&&state.kind==='quest'?($('ans')||{}).value:undefined;
+  if(!$('album').classList.contains('hidden'))renderAlbum();
+  else if(state.view==='map')renderMap();else if(state.kind==='review')renderReview();else renderStep();
+  if(keep!==undefined){const el=$('ans');if(el&&state.step===1)el.value=keep}
+}
+
 /* ---------- 小帮手小狐 / 8-bit 音效 / 方块彩带 / 提示条 ---------- */
 const PRAISE=['太棒了！','答对啦！','漂亮！','就是这么做！','厉害呀！'];
 const FACE={'🦊':'fox0','🎉':'fox1','🤔':'fox2','😅':'fox2'};
@@ -791,7 +1450,7 @@ const FACE={'🦊':'fox0','🎉':'fox1','🤔':'fox2','😅':'fox2'};
 function setMascot(msg,face,anim){
   $('mascot-msg').textContent=msg;
   const f=$('mascot-face');if(!f)return;
-  f.innerHTML=spr(FACE[face]||'fox0',3);
+  f.innerHTML=spr(FACE[face]||'fox0',3)+mateHTML(false);
   f.className='';if(anim){void f.offsetWidth;f.className=anim}
 }
 let ac=null,muted=false;
@@ -832,66 +1491,425 @@ const ASK=[
  '分母一样的时候，怎么比两个分数谁大？','分母相同的分数相加，分母变不变？','2.3 元加 1.5 元，小数点为什么要对齐？',
  '奇数加奇数，结果是奇数还是偶数？','假设全是鸡，腿是多出来还是少了？少的腿去哪了？','两端都种树，棵数比间隔数多几？',
  '知道两个数的和与差，怎么求大的那个？','红黄蓝循环排，第 10 个是什么颜色？看哪个数？','3 件上衣配 4 条裤子，为什么是 3 × 4 种？'];
-function nextChapter(){const cs=cur().chapters;for(let i=1;i<=24;i++){const c=cs[i];if(!c||c.stars<3)return i}return 24}
+/* 接着练：先把还没「学会」的关一关一关走完（过关就盖「学会了」，下一关就自动变成接着练）；
+   24 关都学会以后，再挑第一个还没拿满 3 颗星的关去补星。2026-12-27 WB 修：原来按「星<3」找，第一关要三天才满星，
+   于是「出发／接着练」三天都卡在第 1 关。 */
+function nextChapter(){const cs=cur().chapters,N=CH.length;for(let i=1;i<=N;i++){const c=cs[i];if(!c||!(c.ok>0))return i}for(let i=1;i<=N;i++){const c=cs[i];if(!c||c.stars<3)return i}return N}
 /* 「本周玩了几天」：最近 7 天里玩过的不同日子（不再假装是「连续」） */
 function weekDays(){const cut=future(-6),d=new Set();(cur().history||[]).forEach(h=>{if(h&&h.date>=cut)d.add(h.date)});return d.size}
+/* 宝箱倒计时（2026-12-27 WB）：把「宝箱哪天漂来、要答几题才开」直接写在界面上。
+   口径照发动机：c.due 到了（或 c.weak）→ 今天有宝箱（dueList）；每个宝箱只答 1 道题，答对就开。
+   这里只读 c.due / c.weak，发动机一行不动。 */
+function daysTo(due){const a=Date.parse(due+'T00:00:00'),b=Date.parse(day()+'T00:00:00');return Math.max(0,Math.round((a-b)/86400000))}
+function whenText(d){return d<=0?'今天':d===1?'明天':d+' 天后'}
+function chestWhen(c){return whenText(daysTo(c.due))}
+/* 还在学、没到日子的关里，最近一批宝箱哪天来、来几个 */
+function nextChests(){
+  const cs=cur().chapters,out=[];
+  CH.forEach((_,i)=>{const c=cs[i+1];if(c&&c.seen>0&&!dueNow(c))out.push(daysTo(c.due))});
+  if(!out.length)return null;
+  const min=Math.min(...out);
+  return {d:min,when:whenText(min),n:out.filter(x=>x===min).length};
+}
 function renderDiff(){document.querySelectorAll('#diffbar button').forEach(b=>b.classList.toggle('on',+b.dataset.lvl===state.level));$('diff-desc').textContent=DIFF[state.level]}
 /* 家长角那排数字：地图、过关、复习后都刷一次 */
 function renderStats(){
-  const cs=cur().chapters,done=CH.filter((_,i)=>mastered(cs[i+1])).length,learning=CH.filter((_,i)=>cs[i+1]&&cs[i+1].seen>0&&!mastered(cs[i+1])).length;
-  $('s-master').textContent=done;$('s-learn').textContent=learning;$('s-due').textContent=dueList().length;$('s-streak').textContent=weekDays();
+  const cs=cur().chapters,N=CH.length,done=CH.filter((_,i)=>mastered(cs[i+1])).length,learning=CH.filter((_,i)=>cs[i+1]&&cs[i+1].seen>0&&!mastered(cs[i+1])).length;
+  $('s-master').textContent=done;const st=$('s-total');if(st)st.textContent=N;
+  $('s-learn').textContent=learning;$('s-due').textContent=dueList().length;$('s-streak').textContent=weekDays();
+  const sa=$('s-album');if(sa)sa.textContent=albumCount();
+  const wbs=$('wb-stat');if(wbs){const a=wbActive().length,f=wbGradeFixed();wbs.textContent=`错题本：还有 ${a} 道要订正${f?`（已订正 ${f} 道）`:''}`}
+  const pn=$('parent-note');if(pn){const g=activeGrade(),extra=g===3?'（课本为主，含 6 个浅奥专题）':'';pn.textContent=`${GR_LABEL[g]} · ${N} 个知识点${extra}。星星只给「不看例题、不要提示、没有答错」的一次全对，一天最多一颗；三个不同日子各拿一颗才算「已掌握」。宝箱：练过的关到了复习日就漂来一个宝箱，每个宝箱只答 1 道题，答对就开；哪天漂来会写在地图每一关上。`}
   const last=(cur().history||[]).slice(-1)[0],tip=$('parent-tip');
-  if(tip)tip.textContent=last&&CH[last.ch-1]?`今天玩了「${CH[last.ch-1].name}」，可以问他：${ASK[last.ch-1]}`:'孩子玩过一关以后，这里每天给你一句可以问他的话。';
+  if(tip){const ch=last&&CH[last.ch-1];tip.textContent=ch?(curGrade===3&&ASK[last.ch-1]?`今天玩了「${ch.name}」，可以问他：${ASK[last.ch-1]}`:`今天玩了「${ch.name}」，可以请孩子讲一讲这道题是怎么想的。`):'孩子玩过一关以后，这里每天给你一句可以问他的话。'}
 }
 function renderMap(){
   state.view='map';state.kind='quest';
-  $('map').classList.remove('hidden');$('quest').classList.add('hidden');$('pad-wrap').classList.add('hidden');document.body.classList.remove('inquest');
+  $('parent').classList.add('hidden');$('album').classList.add('hidden');$('wbook').classList.add('hidden');
+  $('map').classList.remove('hidden');$('quest').classList.add('hidden');$('pad-wrap').classList.add('hidden');
+  document.body.classList.remove('inquest');document.body.classList.remove('inpanel');
+  const nm=$('acc-name-show');if(nm)nm.textContent=activeName();
+  const ab=$('btn-acc');if(ab&&ab.setAttribute)ab.setAttribute('aria-label','账号：'+activeName()+'（点开家长角）');
   const cs=cur().chapters,due=dueList(),rec=nextChapter(),started=CH.some((_,i)=>cs[i+1]&&cs[i+1].seen>0);
   renderStats();
   renderDiff();
-  $('map-msg').textContent=!started?'我是小狐！点「出发」，我们去第 1 关。':(due.length?`欢迎回来！潮水送来了 ${due.length} 个宝箱，先开一个吗？`:`欢迎回来！我们接着练第 ${rec} 关「${CH[rec-1].name}」。`);
+  const nx=due.length?null:nextChests(),wbn=wbActive().length,wbTip=wbn?`错题本里还有 ${wbn} 道题可以订正。`:'';
+  const hi=save.companion?`${mateName()}也来啦！`:'欢迎回来！';
+  $('map-msg').textContent=(!started?'我是小狐！点「出发」，我们去第 1 关。':(due.length?`${hi}潮水送来了 ${due.length} 个宝箱，先开一个吗？`:`${hi}我们接着练第 ${rec} 关「${CH[rec-1].name}」。${nx?`${nx.when}有 ${nx.n} 个宝箱漂来。`:''}`))+wbTip;
   $('btn-go').textContent=`出发 ▶ 第 ${rec} 关`;
-  $('btn-review').innerHTML=spr('chest',2)+(due.length?` 涨潮啦！${due.length} 个宝箱`:' 宝箱还没漂来');
+  $('btn-review').innerHTML=spr('chest',2)+(due.length?` 涨潮啦！${due.length} 个宝箱`:(nx?` 宝箱：${nx.when}漂来 ${nx.n} 个`:' 宝箱还没漂来'));
   $('btn-review').className='pbtn '+(due.length?'coral':'ghost');
-  const mf=$('map-face');if(mf)mf.innerHTML=spr('fox0',4);
+  $('btn-album').innerHTML=spr('bulb',2)+` 图鉴 ${albumCount()}/${CARDS.length}`;
+  $('btn-wb').innerHTML=spr('book',2)+' '+wbCountText();
+  const mf=$('map-face');if(mf)mf.innerHTML=spr('fox0',4)+mateHTML(true);
   $('map').innerHTML=CH.map((ch,i)=>{const n=i+1,c=cs[n],isDue=dueNow(c);
     const badge=isDue?'<span class="badge">待复习</span>':(n===rec?'<span class="badge next">接着练</span>':'');
     const ok=c&&c.ok?'<span class="badge ok">学会了</span>':'';
+    /* 这一关的宝箱哪天漂来（今天到的写「宝箱漂来啦」）——按发动机的到期日算，不另造规则 */
+    const hint=!c||!(c.seen>0)?'':(isDue?'<span class="duehint now">宝箱漂来啦</span>':`<span class="duehint">宝箱：${chestWhen(c)}</span>`);
     return `<button class="island ${mastered(c)?'mastered':''} ${n===rec?'next':''}" data-ch="${n}" aria-label="第${n}关 ${ch.name}">
       ${ok}${badge}
       <span class="ico">${spr('i'+pad2(n),4)}</span>
-      <span class="num">第 ${n} 关</span><h3>${ch.name}</h3>${stars(c)}</button>`}).join('');
+      <span class="num">第 ${n} 关</span><h3>${ch.name}</h3>${stars(c)}${hint}</button>`}).join('');
 }
-/* 家长角：按齿轮才展开 */
-function toggleParent(open){
+/* 家长角（设置）是整页干净的：打开时收起首页页头、地图、闯关、图鉴、错题本；
+   顶栏左上「返回地图」、右上 X 关闭；关掉就回地图。 */
+function toggleParent(open,noScroll){
   const p=$('parent'),on=open===undefined?p.classList.contains('hidden'):!!open;
-  p.classList.toggle('hidden',!on);$('btn-gear').classList.toggle('on',on);
-  if($('btn-gear').setAttribute)$('btn-gear').setAttribute('aria-expanded',on?'true':'false');
-  if(on)renderStats();
+  if(on){
+    p.classList.remove('hidden');document.body.classList.add('inpanel');
+    ['map','quest','album','wbook'].forEach(id=>{const e=$(id);if(e)e.classList.add('hidden')});
+    renderStats();renderAccounts();
+    if(!noScroll&&window.scrollTo)window.scrollTo(0,0);
+  }else{
+    p.classList.add('hidden');document.body.classList.remove('inpanel');
+    renderMap();
+  }
+}
+
+/* ---------- 新手说明（第一次打开先讲规则；家长角里「怎么玩（规则）」随时能再看） ---------- */
+const GUIDE=[
+  {t:'欢迎来到数学冒险岛！',h:`
+    <p>每一关都分三步走：</p>
+    <div class="step"><b>① 学</b>　先看一句口诀和一道例题，看懂方法。</div>
+    <div class="step"><b>② 练</b>　三种问法各做一道题：用下面的大键盘按出答案，按「确定」。答错不要紧，会给提示，一层一层往下给。</div>
+    <div class="step"><b>③ 过关</b>　三道题都做对就过关，这一关盖上「学会了」。</div>
+    <p>点「出发」：一关学会了，接着练就自动去下一关。</p>
+    <p>题是按方法现出的：做过的题先不再出，这一档的花样全做完了才会再见到。</p>`},
+  {t:'星星怎么拿？（最重要）',h:`
+    <p>一次全对、<b>不看例题、不要提示、一次也不答错</b>，过关才得 <b>1 颗星</b>。</p>
+    <p>而且<b>一天最多拿 1 颗星</b>：同一天再全对，星星不会多。</p>
+    <p>点了「看例题」或「要一个提示」，这一遍照样过关、照样盖「学会了」，只是这一遍不算星。</p>`},
+  {t:'3 颗星 ＝ 已掌握',h:`
+    <div class="step"><b>第 1 颗星</b>　第一次干净全对的那天。</div>
+    <div class="step"><b>第 2 颗星</b>　隔一天（或更久）再干净全对一次。</div>
+    <div class="step"><b>第 3 颗星</b>　第三个不同的日子再干净全对一次 —— 盖「已掌握」。</div>
+    <p>复习时答错了，星星一颗不少，只是变灰；再做对一次就擦亮。</p>`},
+  {t:'宝箱和伙伴',h:`
+    <p>学会的关到了复习日，岸边会漂来<b>宝箱</b>：答对 1 道题就打开，开出一张图鉴卡（答错不扣东西，明天还会漂来）。地图上每一关都写着宝箱哪天来。</p>
+    <p>在答题时做错的题，会自动收进<b>错题本</b>：地图上点「错题本」，把题重做一遍；自己做对一次，就从本子上划掉。</p>
+    <p>在图鉴里选一只卡当<b>同伴</b>：你答对题它就长大——幼年 → 成长 → 少年 → 成年 → 传说，数字写着还差几题。</p>
+    <p class="small">给大人：右上角齿轮里是「家长角」——难度、像素密度、声音、账号管理（几个孩子各玩各的）、「怎么玩（规则）」和「重置当前难度」都在那里。</p>`}
+];
+function openGuide(page){
+  const el=$('guide');if(!el)return;
+  state.guidePage=Math.max(0,Math.min(GUIDE.length-1,page||0));
+  const g=GUIDE[state.guidePage],last=state.guidePage===GUIDE.length-1;
+  el.innerHTML=`<div class="guide-card pxbox" role="document">
+    <div class="g-head">${spr('fox0',3)}<b>${g.t}</b><span class="g-page">第 ${state.guidePage+1}/${GUIDE.length} 页</span></div>
+    ${g.h}
+    <div class="g-btns"><button type="button" id="guide-next" class="pbtn mint">${last?'知道啦，开始玩！':'下一条 →'}</button><button type="button" id="guide-skip" class="pbtn ghost">${state.guidePage===0?'我看过规则了，直接开始':'不看了'}</button></div>
+  </div>`;
+  el.classList.remove('hidden');
+  sfx('click');
+}
+function closeGuide(){save.guide=1;persist();const el=$('guide');if(el){el.classList.add('hidden');el.innerHTML=''}}
+function guideNext(){if(state.guidePage>=GUIDE.length-1){closeGuide();return}openGuide(state.guidePage+1)}
+/* 第一次来（或新账号第一次）：还没看过说明才自动弹；看过了不再打扰 */
+function maybeOpenGuide(){if(!save.guide){openGuide(0);return true}return false}
+
+/* ---------- 账号管理（家长角里）：同一台设备几个孩子各玩各的，支持新建／改名／切换／删除 ----------
+   存档结构：当前账号的存档照旧放 KEY（发动机只认这个）；别的账号放各自的槽 PSLOT+id；
+   账号名单放 PKEY。切换时先把当前 save 存进槽，再把目标槽读出来当 save 并写回 KEY。 */
+const PKEY='ymo-island-profiles',PSLOT='ymo-island-save-';
+let profiles={active:'',list:[]};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const gradeName=g=>g+' 年级';
+function saveProfiles(){try{localStorage.setItem(PKEY,JSON.stringify(profiles))}catch(e){}}
+function loadProfiles(){
+  try{const o=JSON.parse(localStorage.getItem(PKEY)||'null');if(o&&Array.isArray(o.list)&&o.list.length&&o.list.every(x=>x&&x.id)){profiles={active:o.active,list:o.list.map(x=>({id:String(x.id),name:String(x.name||'小玩家').slice(0,8),grade:Math.max(1,Math.min(6,+x.grade||3))}))};if(!profiles.list.some(x=>x.id===profiles.active))profiles.active=profiles.list[0].id;return}}catch(e){}
+  profiles={active:'p1',list:[{id:'p1',name:'小玩家',grade:3}]};saveProfiles();
+}
+/* ---------- 1–6 年级切换 + 老存档旧卡清理（2026-12-27 WB 第五批） ----------
+   每个年级一套 CH/EX（见上面题库区）；每个账号按年级分开存进度：save.gradeLevels[年级] = {1:blank(),2:blank(),3:blank()}，
+   当前年级那份镜像在 save.levels（发动机只认它）；save.curG 记当前 save.levels 属于哪个年级。
+   老存档（没有 gradeLevels）的进度算三年级；账号年级不是 3 时，新年级从干净的进度开始，旧进度留在 gradeLevels[3]。 */
+const GR_LABEL={1:'一年级',2:'二年级',3:'三年级',4:'四年级',5:'五年级',6:'六年级'};
+const CARD_OLD=['coco','light','shell','lantern','moonboat','magnet','scope','wishstar'];
+function migrateCards(){
+  if(save.cardsFix)return;
+  const c=save.cards||{};CARD_OLD.forEach(id=>{delete c[id]});
+  if(save.companion&&CARD_OLD.indexOf(save.companion)>=0)save.companion='';
+  if(save.grow)CARD_OLD.forEach(id=>{delete save.grow[id]});
+  save.cardsFix=1;persist();
+}
+function freshLevels(){return {1:blank(),2:blank(),3:blank()}}
+function loadGradeState(g){
+  g=Math.max(1,Math.min(6,+g||3));
+  if(!save.gradeLevels||typeof save.gradeLevels!=='object')save.gradeLevels={};
+  const GL=save.gradeLevels,owner=[1,2,3,4,5,6].indexOf(save.curG)>=0?save.curG:3;
+  if(!GL[owner])GL[owner]=save.levels||freshLevels();
+  save.levels=GL[g]||freshLevels();GL[g]=save.levels;save.curG=g;
+  applyGrade(g);
+}
+function changeGrade(g){
+  g=Math.max(1,Math.min(6,+g||3));
+  const GL=save.gradeLevels||(save.gradeLevels={}),owner=[1,2,3,4,5,6].indexOf(save.curG)>=0?save.curG:curGrade;
+  if(owner!==g){GL[owner]=save.levels;save.levels=GL[g]||freshLevels();GL[g]=save.levels;save.curG=g;applyGrade(g);
+    state.chapter=0;state.view='map';state.kind='quest';state.result=null;state.items=[];state.lesson=[];state.wbQueue=[];state.wbPos=0;hideMateDialog()}
+  else{save.curG=g;applyGrade(g)}
+  persist();
+}
+function changeSlotGrade(id,oldG,newG){
+  const o=slotSave(id);if(!o)return;
+  const sv=normSave(o),GL=sv.gradeLevels||(sv.gradeLevels={}),owner=[1,2,3,4,5,6].indexOf(sv.curG)>=0?sv.curG:oldG;
+  if(!GL[owner])GL[owner]=sv.levels||freshLevels();
+  sv.levels=GL[newG]||freshLevels();GL[newG]=sv.levels;sv.curG=newG;
+  try{localStorage.setItem(PSLOT+id,JSON.stringify(sv))}catch(e){}
+}
+function freshSave(){return {level:1,levels:{1:blank(),2:blank(),3:blank()},gradeLevels:{},curG:0,cards:{},pity:0,companion:'',grow:{},guide:0,wb:[],seen:{},cardsFix:1}}
+function normSave(o){const s=freshSave();if(o&&typeof o==='object'){
+  s.level=[1,2,3].indexOf(o.level)>=0?o.level:1;
+  if(o.levels)for(let l=1;l<=3;l++)if(o.levels[l])s.levels[l]=o.levels[l];
+  if(o.cards&&typeof o.cards==='object')s.cards=o.cards;
+  if(Number.isInteger(o.pity))s.pity=o.pity;
+  if(typeof o.companion==='string')s.companion=o.companion;
+  if(o.grow&&typeof o.grow==='object')s.grow=o.grow;
+  if(o.guide)s.guide=1;
+  if(Array.isArray(o.wb))s.wb=o.wb;
+  if(o.seen&&typeof o.seen==='object')s.seen=o.seen;
+  if(o.gradeLevels&&typeof o.gradeLevels==='object')s.gradeLevels=o.gradeLevels;
+  if(o.curG)s.curG=o.curG;
+  if(!o.cardsFix)s.cardsFix=0;
+ }return s}
+function activeProfile(){return profiles.list.find(x=>x.id===profiles.active)||profiles.list[0]||{name:'小玩家',grade:3}}
+function activeName(){return activeProfile().name}
+function activeGrade(){return activeProfile().grade}
+function slotSave(id){try{return JSON.parse(localStorage.getItem(PSLOT+id)||'null')}catch(e){return null}}
+function stashActive(){try{localStorage.setItem(PSLOT+profiles.active,JSON.stringify(save))}catch(e){}}
+function applyFreshState(){SPRC={};state.kind='quest';state.view='map';state.chapter=0;state.result=null;state.items=[];state.lesson=[];state.pendingMate='';state.pendingDel='';state.accEdit=null;state.guidePage=0;state.level=save.level;state.wbQueue=[];state.wbPos=0;state.wbFixed=0;hideMateDialog()}
+function openProfileSave(id){
+  profiles.active=id;saveProfiles();
+  save=normSave(slotSave(id));
+  loadGradeState(activeGrade());migrateCards();
+  applyFreshState();persist();paintStatic();renderMap();renderAccounts();
+}
+function switchProfile(id){
+  if(id===profiles.active||!profiles.list.some(x=>x.id===id))return;
+  stashActive();toggleParent(false);openProfileSave(id);sfx('click');
+}
+function addProfile(name,grade){
+  const g=Math.max(1,Math.min(6,+grade||3)),nm=String(name||'').trim().slice(0,8)||('小玩家'+(profiles.list.length+1));
+  const id='p'+Date.now().toString(36)+Math.floor(10+Math.random()*89);
+  stashActive();
+  profiles.list.push({id:id,name:nm,grade:g});
+  profiles.active=id;saveProfiles();
+  save=freshSave();save.level=g>=4?2:1;   /* 四年级及以上默认「进阶」，其余「入门」（家长角里能再改） */
+  loadGradeState(g);
+  applyFreshState();persist();paintStatic();renderAccounts();renderStats();
+  toggleParent(true,true);   /* 新建后留在设置页（不弹新手说明、不跳到第 1 关）；想开始玩点左上「返回地图」 */
+  sfx('star');toast(`建好了：「${nm}」`);
+}
+function renameProfile(id){
+  const p=profiles.list.find(x=>x.id===id);if(!p)return;
+  const nm=String((($('acc-name')||{}).value)||'').trim().slice(0,8),g=Math.max(1,Math.min(6,+((($('acc-grade')||{}).value)||p.grade)));
+  const oldG=p.grade;
+  if(nm)p.name=nm;p.grade=g;state.accEdit=null;saveProfiles();
+  if(g!==oldG){
+    if(id===profiles.active)changeGrade(g);
+    else changeSlotGrade(id,oldG,g);
+    paintStatic();
+  }
+  renderAccounts();renderStats();
+}
+function askDeleteProfile(id){
+  const p=profiles.list.find(x=>x.id===id);if(!p)return;
+  if(profiles.list.length<=1){toast('至少要留一个账号');return}
+  state.pendingDel=id;state.accEdit=null;renderAccounts();sfx('click');
+}
+function deleteProfile(id){
+  if(profiles.list.length<=1)return;
+  const i=profiles.list.findIndex(x=>x.id===id);if(i<0)return;
+  const wasActive=profiles.active===id;
+  profiles.list.splice(i,1);try{localStorage.removeItem(PSLOT+id)}catch(e){}
+  state.pendingDel='';
+  if(wasActive){profiles.active='';saveProfiles();openProfileSave(profiles.list[0].id)}
+  else{saveProfiles();renderAccounts();renderStats()}
+  sfx('click');
+}
+function profileSummary(id){
+  const pr=profiles.list.find(x=>x.id===id)||{grade:3};
+  const sv=id===profiles.active?save:slotSave(id);
+  if(!sv||!sv.levels)return '还没开始';
+  const lv=[1,2,3].indexOf(sv.level)>=0?sv.level:1,cs=(sv.levels[lv]&&sv.levels[lv].chapters)||{};
+  const N=(typeof gradeSize==='function'?gradeSize(pr.grade):24)||24;
+  let learned=0,mastered=0;for(let i=1;i<=N;i++){const c=cs[i];if(!c)continue;if(c.ok>0||c.stars>0||c.seen>0)learned++;if(c.stars>=3&&!c.weak)mastered++}
+  return `${LV[lv]}：学会了 ${learned} 关，已掌握 ${mastered} 关`;
+}
+function renderAccounts(){
+  const box=$('account-box');if(!box)return;
+  const nmEl=$('acc-name-show');if(nmEl)nmEl.textContent=activeName();
+  const ed=state.accEdit;
+  const form=(id,defName,defGrade)=>`<div class="acc-row"><div class="acc-form">
+    <input id="acc-name" type="text" maxlength="8" value="${esc(defName)}" placeholder="孩子的名字（最多 8 个字）" aria-label="账号名字">
+    <select id="acc-grade" aria-label="年级">${[1,2,3,4,5,6].map(g=>`<option value="${g}"${g===defGrade?' selected':''}>${g} 年级</option>`).join('')}</select>
+    <button type="button" class="pbtn mint sm" data-acc="save">${id==='new'?'建好，切过去':'保存'}</button>
+    <button type="button" class="pbtn ghost sm" data-acc="cancel">取消</button></div></div>`;
+  const rows=profiles.list.map(p=>{
+    if(ed&&ed.id===p.id)return form(p.id,p.name,p.grade);
+    const on=p.id===profiles.active;
+    const cf=state.pendingDel===p.id?`<div class="acc-confirm">确定删除「${esc(p.name)}」？这个账号的星星、图鉴、伙伴和错题本都会一起删掉，找不回来。<div class="prow"><button type="button" class="pbtn coral sm" data-acc="del-ok" data-id="${p.id}">确定删除</button><button type="button" class="pbtn ghost sm" data-acc="cancel">先不删</button></div></div>`:'';
+    return `<div class="acc-row"><div class="acc-who">${esc(p.name)}${on?' <span class="acc-on">正在玩</span>':''}<small>${gradeName(p.grade)} · ${profileSummary(p.id)}</small></div>${on?'':`<button type="button" class="pbtn ghost sm" data-acc="use" data-id="${p.id}">切过去</button>`}<button type="button" class="pbtn ghost sm" data-acc="edit" data-id="${p.id}">改名</button><button type="button" class="pbtn ghost sm" data-acc="del" data-id="${p.id}"${profiles.list.length<=1?' disabled':''}>删除</button>${cf}</div>`;
+  }).join('');
+  box.innerHTML=`<div class="acc"><h3>账号管理（几个人各玩各的）</h3>
+    <p class="small acc-note">同一台设备上，几个孩子各用一个账号：各自记自己的星星、学会了哪几关、图鉴、同伴和成长，切换不影响别人。当前：<b>${esc(activeName())}</b>（${gradeName(activeGrade())}）。</p>
+    ${rows}
+    ${ed&&ed.id==='new'?form('new','',3):`<div class="acc-row"><button type="button" class="pbtn ghost sm" data-acc="new">＋ 新建账号</button></div>`}
+    <p class="small">新建账号后会留在这个设置页（不弹新手说明、不跳到第 1 关），点左上「返回地图」开始玩；想先看规则点「怎么玩（规则）」。四年级及以上默认「进阶」，其余默认「入门」，上面难度里随时能改。题库按 1–6 年级分开（一年级到六年级各一套知识点和关卡，三年级 24 关）；每个年级的进度分开记，改年级不会串。</p></div>`;
+}
+function saveAccountForm(){
+  const ed=state.accEdit,name=(($('acc-name')||{}).value)||'',grade=(($('acc-grade')||{}).value)||3;
+  if(ed&&ed.id&&ed.id!=='new'){renameProfile(ed.id);return}
+  addProfile(name,grade);
+}
+
+/* ---------- 不重复记忆（seen）＋ 错题本（wb） 2026-12-27 WB 第三批 ----------
+   本人问的「无穷无尽的题、每次做都不重复、错题本」三件事，老实做成两层：
+   ① 题是规则现出的，但每种问法的数字范围有穷（216 格合计约 57 万种不同题干，最薄一格 6 种）。
+      所以不吹「无穷」：每关每档记下最近做过的题干指纹（最多 60 个，save.seen），
+      开新练习三题、换一道、宝箱题都先挑没见过的；这一档的花样全做完了，才从最旧的轮回来。
+   ② 答错过的题按「关卡:难度:问法:题干」收进错题本（save.wb，跟账号走）：
+      同一道再错只加次数；在错题本里自己做对一次就划掉（记订正日）；错题本不打星、不动关卡进度、不扣成长。 */
+function qh(s){let h=2166136261>>>0;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h.toString(36)}
+function seenList(k){if(!save.seen||typeof save.seen!=='object')save.seen={};const a=Array.isArray(save.seen[k])?save.seen[k]:[];save.seen[k]=a;return a}
+function markSeen(k,items){const a=seenList(k);items.forEach(it=>{if(!it)return;const h=qh(it.q),i=a.indexOf(h);if(i>=0)a.splice(i,1);a.push(h)});if(a.length>60)a.splice(0,a.length-60);persist()}
+function seenKey(ch,lv){return curGrade+':'+ch.ci+':'+lv}
+function practiceItems(ch,lv){
+  const key=seenKey(ch,lv),seen=seenList(key);
+  const spin=(save.spin=(save.spin||0)+1);
+  const base0=Date.now()%100000+ch.ci*7919+lv*104729+(spin%997)*131;
+  let best=null,bestN=-1;
+  for(let t=0;t<40;t++){
+    const its=buildItems(ch,lv,base0+t*104729);
+    const n=its.filter(it=>seen.indexOf(qh(it.q))<0).length;
+    if(n>bestN){best=its;bestN=n}
+    if(n===3)break;
+  }
+  markSeen(key,best);
+  return best;
+}
+function pickReview(ch,lv){
+  const key=seenKey(ch,lv),seen=seenList(key),base=Date.now()%100000+ch.ci*97+lv*13;
+  let first=null;
+  for(let t=0;t<36;t++){
+    const it=gen(ch,rng(base+t*104729),lv,t%3);
+    if(!first)first=it;
+    if(seen.indexOf(qh(it.q))<0){markSeen(key,[it]);return it}
+  }
+  markSeen(key,[first]);return first;
+}
+function wbList(){if(!Array.isArray(save.wb))save.wb=[];return save.wb}
+function wbActive(){return wbList().filter(x=>!x.fixed&&(x.g||3)===curGrade)}
+function wbGradeFixed(){return wbList().filter(x=>x.fixed&&(x.g||3)===curGrade).length}
+function wbKey(it){return it.ci+':'+it.lv+':'+it.form+':'+it.q}
+function wbItem(r){const ch=CH[r.ci];return{q:r.q,a:r.a,why:ch&&ch.why||'',no:ch&&ch.no||[],form:r.form,dec:!!r.dec,lv:r.lv,ci:r.ci}}
+/* 错题本重做换一道「同方法、换数字」的变式：同关、同难度、同问法，题干和答案都尽量不同；找不到就退回原题 */
+function variantItem(r){
+  const ch=CH[r.ci];if(!ch)return wbItem(r);
+  const spin=(save.spin=(save.spin||0)+1)%97;
+  const base0=Date.now()%100000+r.ci*7919+r.lv*131+r.form*17+spin*13;
+  let best=null;
+  for(let t=0;t<48;t++){
+    const it=gen(ch,rng(base0+t*104729),r.lv,r.form);
+    if(it.q===r.q)continue;
+    if(it.a!==r.a)return it;
+    if(!best)best=it;
+  }
+  return best||wbItem(r);
+}
+function recordWrong(it){
+  if(!it)return;
+  const arr=wbList(),k=wbKey(it),r=arr.find(x=>x.k===k&&(x.g||3)===curGrade);
+  if(r){r.n=(r.n||1)+1;r.d=day();r.fixed=''}
+  else arr.push({k:k,g:curGrade,q:it.q,a:it.a,ci:it.ci,lv:it.lv,form:it.form,dec:it.dec?1:0,n:1,d:day(),fixed:''});
+  while(arr.length>150){const fi=arr.findIndex(x=>x.fixed);if(fi>=0)arr.splice(fi,1);else{let oi=0;for(let i=1;i<arr.length;i++)if((arr[i].d||'')<(arr[oi].d||''))oi=i;arr.splice(oi,1)}}
+  persist();
+}
+function fixWrong(it){
+  if(!it)return false;
+  const r=wbList().find(x=>x.k===wbKey(it)&&(x.g||3)===curGrade);if(!r||r.fixed)return false;
+  r.fixed=day();persist();return true;
+}
+function wbCountText(){const n=wbActive().length;return n?`错题本 ${n} 道`:'错题本：空空的'}
+function wbSorted(){return wbActive().slice().sort((a,b)=>(a.ci-b.ci)||((a.d||'')<(b.d||'')?1:(a.d||'')>(b.d||'')?-1:0))}
+function renderWrongbook(){
+  const act=wbSorted(),fixedN=wbGradeFixed();
+  $('wb-head').innerHTML=`<h2>错题本 <span class="small">${act.length?`还有 ${act.length} 道要订正`:'现在没有要订正的题'}</span></h2>
+    <p class="small">做错的题会收在这里。点「重做这道」会换一道同方法、换数字的题；自己做对一次，就从本子上划掉；不扣星，也不影响别的关。</p>`;
+  $('wb-list').innerHTML=act.length?act.map(r=>{
+    const ch=CH[r.ci];return `<div class="wb-item">
+      <div class="wb-meta"><span>第 ${r.ci+1} 关 · ${ch.name}（${LV[r.lv]}）</span><span>${FORM_TXT[r.form]}问法</span><span>错过 ${r.n} 次 · ${r.d||''}</span></div>
+      <div class="wb-q">${esc(r.q)}</div>
+      <div class="wb-foot"><span class="small">${fixedN?`已经订正过 ${fixedN} 道`:'做对就从本子上划掉'}</span><button type="button" class="pbtn mint sm" data-wb="${esc(r.k)}">重做这道</button></div>
+    </div>`}).join('')
+   :`<div class="wb-empty">${spr('check',4)} 错题本空空的，真棒！${fixedN?`已经订正过 ${fixedN} 道题。`:''}<br>做题答错的时候，题目会自动收进这里。</div>`;
+  $('btn-wb-all').classList.toggle('hidden',!act.length);
+  $('btn-wb-all').textContent=`开始订正（${act.length} 道）`;
+}
+function openWrongbook(){sfx('click');renderWrongbook();$('parent').classList.add('hidden');$('map').classList.add('hidden');$('album').classList.add('hidden');$('quest').classList.add('hidden');$('wbook').classList.remove('hidden');document.body.classList.add('inpanel');if(window.scrollTo)window.scrollTo(0,0)}
+function closeWrongbook(){sfx('click');document.body.classList.remove('inpanel');$('wbook').classList.add('hidden');renderMap()}
+function startWb(list){
+  if(!list||!list.length){toast('错题本是空的啦！');return}
+  state.kind='wb';state.view='quest';state.step=1;state.wbQueue=list.slice();state.wbPos=0;state.wbFixed=0;state.locked=false;state.hn=0;state.wrongOn=0;
+  $('wbook').classList.add('hidden');$('map').classList.add('hidden');$('album').classList.add('hidden');$('parent').classList.add('hidden');document.body.classList.remove('inpanel');
+  $('quest').classList.remove('hidden');document.body.classList.add('inquest');$('pad-wrap').classList.add('hidden');
+  if(window.scrollTo)window.scrollTo(0,0);
+  renderWb();
+}
+function renderWb(){
+  hideActions();
+  ['st1','st2','st3'].forEach(id=>$(id).classList.remove('on'));
+  const r=state.wbQueue[state.wbPos],it=variantItem(r),ch=CH[r.ci];
+  state.items=[it];state.locked=false;state.wrongOn=0;state.hn=0;state.swapped=false;
+  $('quest-head').innerHTML=`<span class="hico">${spr('book',2)}</span><h2>错题本 · 重做 <span class="small">（第 ${state.wbPos+1}/${state.wbQueue.length} 道）</span></h2>`;
+  $('quest-body').innerHTML=`<div class="practice"><div class="pleft">
+      <p class="small">第 ${r.ci+1} 关 · ${ch.name} 的${FORM_TXT[r.form]}问法 · 同方法换数字（原来那道错过 ${r.n} 次）</p>
+      <div class="q">${it.q}</div><div class="hints" id="hints" aria-live="polite"></div></div>
+    <div class="pright"><input id="ans" readonly inputmode="none" autocomplete="off" aria-label="答案" placeholder="？">${keypadHTML(it)}</div></div>`;
+  const b=$('btn-check');b.disabled=false;b.classList.remove('hidden');
+  setMascot('换了一道同类的题：方法一样、数字变了。自己做对，原来那道就从错题本上划掉。','🦊');
+  wireKeys();
+}
+function wbCheck(){
+  const it=state.items[0],fb=$('feedback'),el=$('ans'),raw=el?el.value:'';
+  fb.classList.remove('hidden');
+  if(raw.trim()===''){fb.className='feedback bad';fb.textContent='先按键盘输入答案哦。';return}
+  if(!isFinite(parseAns(raw,it))){fb.className='feedback bad';fb.textContent='这里要填数字。';return}
+  const r=state.wbQueue[state.wbPos],ans=it.dec?(it.a/10):it.a;
+  state.locked=true;if(el)el.disabled=true;$('btn-check').disabled=true;$('btn-hint').classList.add('hidden');
+  if(ansOk(raw,it)){
+    wbList().forEach(x=>{if(x.k===r.k&&(x.g||3)===curGrade&&!x.fixed){x.fixed=day();persist()}});
+    state.wbFixed=(state.wbFixed||0)+1;
+    sfx('good');confetti(10);addGrow(1);
+    fb.className='feedback good';fb.textContent='做对了！同类的题你也会了——原来那道从错题本上划掉啦。';
+    setMascot('订正好了！同方法换个数也会了，原来那道不再怕它。','🎉','jump');
+  }else{
+    r.n=(r.n||1)+1;r.d=day();r.fixed='';persist();   /* 又错一次：只动原来那条，不把变式另收一条 */
+    sfx('bad');fb.className='feedback bad';fb.innerHTML=workedHTML(it,`正确答案是 ${ans}。原来那道还留在错题本里，下次再来订正。`);
+    setMascot('没关系，先看一遍过程，下次再自己算出来。','😅','tilt');
+  }
+  const b=$('btn-next');b.textContent=state.wbPos+1>=state.wbQueue.length?'完成订正，回错题本':'下一道错题';b.classList.remove('hidden');
 }
 
 /* ---------- 闯关：① 学 → ② 练 → ③ 过关 ---------- */
 function startQuest(n){
   state.chapter=n;state.view='quest';state.kind='quest';state.step=0;state.learnSub=0;state.pos=0;state.mistakes=0;state.result=null;state.locked=true;state.wrongOn=0;state.help=false;state.hn=0;state.swapped=false;
   state.run=(state.run||0)+1;   /* 场次号：上一场「答对后半秒进下一题」的定时器只认它自己那一场 */
-  const base=Date.now()%100000+n*7919+state.level*104729,ch=CH[n-1];
-  state.items=buildItems(ch,state.level,base);
+  const ch=CH[n-1];
+  state.items=practiceItems(ch,state.level);
   /* 这一档的例题（每种问法一道最简单的），不和本次练习的题重样 */
   state.lesson=lessonExamples(ch,state.level,new Set(state.items.map(i=>i.q)));
-  $('map').classList.add('hidden');$('quest').classList.remove('hidden');document.body.classList.add('inquest');
+  $('parent').classList.add('hidden');$('album').classList.add('hidden');$('wbook').classList.add('hidden');$('map').classList.add('hidden');document.body.classList.remove('inpanel');$('quest').classList.remove('hidden');document.body.classList.add('inquest');
   if(window.scrollTo)window.scrollTo(0,0);
   renderStep();
 }
 function hideActions(){['btn-learn','btn-check','btn-retry','btn-next','btn-again','btn-hint'].forEach(id=>{const e=$(id);if(e)e.classList.add('hidden')});const fb=$('feedback');fb.className='feedback hidden';fb.textContent=''}
 /* 自带的数字键盘：不弹 iPad 的系统键盘（答案屏是只读的显示屏）。
-   小数章多一个「.」；奇偶判断章换成两个大按钮。noHint＝复习时不给提示 */
+   小数章多一个「.」。所有章节用同一个键盘——题目让填什么就填什么，
+   不按章节换输入方式（2026-12-27：去掉「奇偶判断」章的选择按钮特例，那和题干的「填 0/1」对不上）。noHint＝复习时不给提示 */
 function keypadHTML(it,noHint){
   const key=(k,label)=>`<button type="button" class="pbtn ghost pk" data-key="${k}" aria-label="${label}">${label}</button>`;
   const hint=noHint?'':`<button id="btn-hint" class="pbtn ghost pk ${it.dec?'wide':'wide3'}" type="button">要一个提示</button>`;
-  if(it.ci===18){
-    return `<div class="choices"><button type="button" class="pbtn ghost" data-key="c0">偶数 · 双数</button><button type="button" class="pbtn ghost" data-key="c1">奇数 · 单数</button></div>
-      <div class="keys" style="grid-template-columns:${noHint?'0fr 1fr':'2fr 3fr'}">${hint}<button id="btn-check" class="pbtn mint pk" type="button">确定</button></div>`;
-  }
   return `<div class="keys">
     ${key('7','7')}${key('8','8')}${key('9','9')}<button type="button" class="pbtn ghost pk" data-key="del" aria-label="退格">${spr('del',2)}</button>
     ${key('4','4')}${key('5','5')}${key('6','6')}<button id="btn-check" class="pbtn mint pk tall" type="button">确定</button>
@@ -903,7 +1921,6 @@ function typeKey(k,btn){
   const el=$('ans');if(!el)return;
   if(k==='del')el.value=el.value.slice(0,-1);
   else if(k==='dot'){if(el.value.indexOf('.')<0)el.value=(el.value||'0')+'.'}
-  else if(k[0]==='c'){el.value=k.slice(1);document.querySelectorAll('.choices button').forEach(b=>b.classList.toggle('sel',b===btn))}
   else if(el.value.replace('.','').length<6)el.value+=k;
   sfx('click');
 }
@@ -962,14 +1979,17 @@ function renderStep(){
       :res.help?`三种问法都做对了，这一关你学会了！看了例题或提示，不算星——明天自己做一遍，星就是你的。`
       :res.again?`又全对了一次！今天的星已经拿过啦，明天再来拿下一颗。`
       :`三种问法都答对了，拿下一颗星！${res.used} 天后会再复习一次。`;
+    /* 宝箱预告：照发动机记下的到期日算，告诉孩子哪天漂来、做几题能开（2026-12-27 WB） */
+    const cc=p(state.chapter),cd=daysTo(cc.due),ct=whenText(cd);
     body.innerHTML=`<div class="result">
       <div class="result-icon pop">${spr(res.wrong?'fox2':res.help?'check':'trophy',6)}</div>
       <h2>${res.wrong?'过关了！':res.help?'做对了，过关！':res.again?'又全对了一次！':'一次全对，过关！'}</h2>
       <div class="stars-big">${[0,1,2].map(i=>spr(i<res.stars?'star':'star0',6)).join('')}</div>
       <p class="big">${word}</p>
-      <p class="small">${res.next<=24?'由你决定：马上挑战下一关，或者休息一下。':'24 关已经全部走完了，可以换更高的难度再试。'}</p>
+      <p class="chestline">${spr('chest',2)} ${ct}会漂来一个宝箱——答对 1 道题就能打开。</p>
+      <p class="small">${res.next<=CH.length?'由你决定：马上挑战下一关，或者休息一下。':`${CH.length} 关已经全部走完了，可以换更高的难度再试。`}</p>
     </div>`;
-    if(res.next<=24){const b=$('btn-next');b.textContent=`进入第 ${res.next} 关 →`;b.classList.remove('hidden')}
+    if(res.next<=CH.length){const b=$('btn-next');b.textContent=`进入第 ${res.next} 关 →`;b.classList.remove('hidden')}
     $('btn-again').classList.remove('hidden');
     $('pad-wrap').classList.add('hidden');
     state.locked=true;
@@ -984,9 +2004,10 @@ function checkPractice(){
   if(raw.trim()===''){fb.className='feedback bad';fb.textContent='先按键盘输入答案哦。';return}
   if(!isFinite(parseAns(raw,it))){fb.className='feedback bad';fb.textContent='这里要填数字，例如 53 或 5.3。';return}
   if(ansOk(raw,it)){
-    /* 答对：这一颗进度格亮起来，小狐跳一下，三个音往上走；半秒后进下一题 */
-    state.locked=true;sfx('good');if(el)el.disabled=true;
-    fb.className='feedback good';fb.textContent='答对了！';
+    /* 答对：这一颗进度格亮起来，小狐跳一下，三个音往上走；半秒后进下一题。伙伴的成长 +1 */
+    state.locked=true;sfx('good');if(el)el.disabled=true;addGrow(1);
+    const fixedNow=state.wrongOn===0&&fixWrong(it);   /* 第一次就做对：这道以前错过的题可以从错题本划掉 */
+    fb.className='feedback good';fb.textContent=fixedNow?'答对了！错题本里这道也订正好了。':'答对了！';
     const pips=document.querySelectorAll('.pips i');if(pips&&pips.length===3&&pips[state.pos])pips[state.pos].classList.add('on');
     setMascot(PRAISE[Math.floor(Math.random()*PRAISE.length)],'🎉','jump');
     $('btn-check').disabled=true;$('btn-hint').classList.add('hidden');
@@ -999,6 +2020,7 @@ function checkPractice(){
   }else{
     /* 答错不直接说答案、也不换题，只把提示往下推一层：第 1 次给思路，第 2 次把步骤给全，第 3 次才给答案 */
     state.mistakes++;state.wrongOn++;state.help=true;
+    recordWrong(it);   /* 答错先收进错题本（同一道再错只加次数），以后可以专门订正 */
     const L=hintLadder(it);
     state.hn=Math.max(state.hn,state.wrongOn===1?1:state.wrongOn===2?L.length-1:L.length);
     sfx('bad');renderHints();
@@ -1012,14 +2034,15 @@ function checkPractice(){
 }
 /* 提示区：已经要到的提示一条条列出来；最后一条是答案。答案都给了，才出现「换一道自己做」 */
 function renderHints(){
-  const box=$('hints'),it=state.items[state.pos];if(!box||!it)return;
+  const box=$('hints'),it=state.kind==='wb'?state.items[0]:state.items[state.pos];if(!box||!it)return;
   const L=hintLadder(it);
   box.innerHTML=L.slice(0,state.hn).map((h,i)=>`<div class="hint"><b>${i===L.length-1?'答案':'提示 '+(i+1)}</b>：${h}</div>`).join('');
   const b=$('btn-hint');b.textContent=state.hn?'再要一个提示':'要一个提示';b.classList.toggle('hidden',state.hn>=L.length);
-  if(state.hn>=L.length&&!state.swapped)$('btn-retry').classList.remove('hidden');
+  if(state.hn>=L.length&&!state.swapped&&state.kind==='quest')$('btn-retry').classList.remove('hidden');
 }
 function check(){
   if(state.kind==='review'){reviewCheck();return}
+  if(state.kind==='wb'){wbCheck();return}
   if(state.step===1){if(state.locked)return;checkPractice();return}
 }
 function finish(){
@@ -1029,6 +2052,7 @@ function finish(){
      带错的、看着例题做对的一遍不加星、不拉长间隔（带错的标记薄弱、明天复习）。这样「已掌握」才等于真的自己隔天还做对。 */
   if(earn){c.stars=Math.min(3,c.stars+1);c.stage=Math.min(4,c.stage+1);c.last=today;c.due=future(used)}else if(state.mistakes||(state.help&&!c.seen))c.due=future(1);
   c.weak=state.mistakes>0;c.seen++;c.ok=(c.ok||0)+1;
+  if(clean)addGrow(2);   /* 一遍干净过关（不看例题、不要提示、没错）：伙伴的成长再 +2 */
   if(co.lastDay!==day()){co.streak=(co.streak||0)+1;co.lastDay=day()}
   co.history.push({date:day(),ch:state.chapter,lvl:state.level,clean:clean,help:state.help});co.history=co.history.slice(-300);
   persist();renderStats();
@@ -1037,23 +2061,174 @@ function finish(){
 }
 
 /* ---------- 涨潮送宝箱（就是复习：到了日子的关漂来一个宝箱，答对就打开） ---------- */
+/* 奖品：一张图鉴卡。不做金币、不做商店；星星的地位不动。
+   抽取：常见 70%、稀有 25%、传说 5%（进阶档传说机会翻倍；挑战档必出稀有及以上）；
+   保底：连续 7 箱没出过稀有及以上，这一箱必出。抽取用可复现的随机数，机器验收测得准。 */
+function drawCardId(seed,forceRare,legendBoost){
+  const r=rng(seed).i(1,100);
+  let tier=r<=(legendBoost?10:5)?2:r<=30?1:0;
+  if(forceRare)tier=rng(seed+7).i(1,100)<=15?2:1;
+  const pool=[];CARDS.forEach((c,i)=>{if(c[2]===tier)pool.push(i)});
+  return pool[rng(seed+13).i(0,pool.length-1)];
+}
+function grantCard(){
+  save.cards=save.cards||{};save.pity=(save.pity||0)+1;
+  const base=((save.levels[state.level]||{}).history||[]).length*7919+save.pity*104729+state.level*131;
+  let id=drawCardId(base,state.level===3,state.level===2),forced=false;
+  if(CARDS[id][2]===0&&save.pity>=7){id=drawCardId(base+1,true,state.level===2);forced=true}
+  const rec=save.cards[CARDS[id][0]]||(save.cards[CARDS[id][0]]={n:0,first:day()});
+  rec.n++;
+  if(CARDS[id][2]>0||forced)save.pity=0;
+  return {idx:id,isNew:rec.n===1,count:rec.n};
+}
+function albumCount(){return Object.keys(save.cards||{}).length}
+/* 同伴：图鉴里挑一张最喜欢的卡，它就跟着小狐（地图上并排站，答题时蹲在小狐旁边）。再点一次让它回家。
+   成长（本人 12-27 要的「可视的成长轴」）：五个阶段，按「当同伴期间累计答对的题数」往上走——
+   幼年 0 → 成长 8 → 少年 20 → 成年 40 → 传说 70。练习答对 +1，宝箱答对 +2，一遍干净过关再 +2；答错只不涨、不扣（只奖不罚）。
+   每一阶形态不同：幼年个头小、灰框；成长个头变大、绿框；少年系红围巾、金框；成年再加金王冠；传说个头最大、紫框、四角闪光。
+   围巾和王冠是按每张图自己的身形现画上去的，不用给 15 只各画 5 套。 */
+const STAGES=[{name:'幼年',need:0},{name:'成长',need:8},{name:'少年',need:20},{name:'成年',need:40},{name:'传说',need:70}];
+/* 个头逐阶变大（2026-12-27 WB 改：五阶差别要一眼看出来）：地图/图鉴 2/3/4/5/6 倍，答题页小只的 2/2/3/3/4 倍 */
+const MATE_SCALE=[2,3,4,5,6],MATE_MINI=[2,2,3,3,4];
+function stageOf(p){let s=0;for(let i=1;i<STAGES.length;i++)if(p>=STAGES[i].need)s=i;return s}
+function growOf(id){return (save.grow&&save.grow[id])||0}
+/* 「6/8」这样的晋级数字：分子＝已经攒到的题数，分母＝下一阶的门槛（到顶显示 70/70） */
+function growText(id){const g=growOf(id),s=stageOf(g),need=STAGES[Math.min(s+1,STAGES.length-1)].need;return `${Math.min(g,need)}/${need}`}
+function mateStage(){return stageOf(growOf(save.companion))}
+function mateName(){const c=CARDS.find(x=>x[0]===save.companion);return c?c[1]:''}
+/* 给一张图按阶段「穿戴上东西」：返回字符画行。
+   2026-12-27 WB 加强（本人：五阶变化太弱，孩子感知不到）——每阶都多一样一眼能认出的东西，且逐阶叠加：
+   幼年：原样；成长：头顶冒两片绿芽；少年：加红围巾（围身体两圈，左边飘出一截尾巴）；
+   成年：绿芽换成七格宽的金王冠（三根尖 + 中间一颗红宝石）；传说：王冠尖换成亮黄宝石，四角各一颗 3×3 大星光。
+   个头另由 MATE_SCALE 逐阶拉大（2/3/4/5/6 倍）。 */
+function mateRows(id,stage){
+  const rows=outlined(id).map(r=>r.split('')),h=rows.length,w=rows[0].length,isFill=ch=>ch!=='.'&&ch!=='k';
+  let minY=h,maxY=-1,minX=w,maxX=-1;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(isFill(rows[y][x])){if(y<minY)minY=y;if(y>maxY)maxY=y;if(x<minX)minX=x;if(x>maxX)maxX=x}
+  if(maxY<0)return rows.map(r=>r.join(''));
+  const cx=Math.round((minX+maxX)/2);
+  const set=(x,y,ch)=>{if(x>=0&&x<w&&y>=0&&y<h)rows[y][x]=ch};
+  /* 只画在空白或描边上，不盖身上的颜色（围巾尾巴、传说的大星光用它） */
+  const mark=(x,y,ch)=>{if(x>=0&&x<w&&y>=0&&y<h&&(rows[y][x]==='.'||rows[y][x]==='k'))rows[y][x]=ch};
+  if(stage===1){   /* 成长：头顶冒两片绿芽（中间一根茎，左右各两格宽的叶子） */
+    set(cx,minY-1,'D');set(cx-2,minY-2,'d');set(cx-1,minY-2,'d');set(cx+1,minY-2,'d');set(cx+2,minY-2,'d');
+  }
+  if(stage>=2){   /* 少年：红围巾围身体两圈，左边飘出一截围巾尾巴 */
+    const y1=Math.round(minY+(maxY-minY)*0.66);
+    for(let x=minX;x<=maxX;x++){
+      if(isFill(rows[y1][x]))rows[y1][x]='r';
+      if(y1+1<h&&isFill(rows[y1+1][x]))rows[y1+1][x]='R';
+    }
+    mark(minX-1,y1,'R');mark(minX-2,y1,'R');mark(minX-2,y1+1,'R');
+  }
+  if(stage>=3){   /* 成年：七格宽的金王冠（三根尖 + 底边 + 中间一颗红宝石）；传说：尖换成亮黄宝石 */
+    const yA=minY-1,yB=minY-2,tip=stage>=4?'y':'g';
+    [-3,0,3].forEach(dx=>set(cx+dx,yB,tip));
+    [-3,-2,-1,0,1,2,3].forEach(dx=>set(cx+dx,yA,dx===0?'r':dx===-2||dx===2?'g':'G'));
+  }
+  if(stage>=4){   /* 传说：四角各一颗 3×3 大星光（中心白，四臂亮黄）；只盖空白和描边，不盖身上的颜色 */
+    [[2,2],[w-3,2],[2,h-3],[w-3,h-3]].forEach(([x,y])=>{
+      mark(x,y,'w');mark(x-1,y,'y');mark(x+1,y,'y');mark(x,y-1,'y');mark(x,y+1,'y');
+    });
+  }
+  return rows.map(r=>r.join(''));
+}
+function mateSprite(id,stage,scale){
+  const key=id+':m'+stage+':'+density;
+  if(SPRC[key]===undefined)SPRC[key]=drawGrid(gridOf(mateRows(id,stage),PXGRID[density]||1));
+  const raw=SPR[id].split('|'),w=(raw[0].length+2)*scale,h=(raw.length+2)*scale;
+  if(!SPRC[key])return `<span class="pxstub" style="display:inline-block;width:${w}px;height:${h}px;vertical-align:middle"></span>`;
+  return `<img class="px" src="${SPRC[key]}" width="${w}" height="${h}" alt="">`;
+}
+function mateHTML(big){
+  if(!save.companion)return '';
+  const st=mateStage();
+  if(!big)return `<span class="mate mini s${st}">${mateSprite(save.companion,st,MATE_MINI[st])}<b class="gnum">${growText(save.companion)}</b></span>`;
+  return `<span class="mate s${st}" title="我的同伴：${mateName()} ${STAGES[st].name} ${growText(save.companion)}">${mateSprite(save.companion,st,MATE_SCALE[st])}<i>${mateName()}</i><em>${STAGES[st].name}</em><b class="gnum">${growText(save.companion)}</b><b class="pips">${STAGES.map((s,i)=>`<u class="${i<=st?'on':''}"></u>`).join('')}</b></span>`;
+}
+/* 答对题给伙伴涨成长；跨过门槛就长大一阶：横幅亮一下（旧样子 ▶ 新样子 + 下一阶还差几题）＋彩带＋提示条 */
+let growTimer=null;
+function celebrateGrow(id,before,after){
+  const el=$('growup');if(!el)return;
+  const g=growOf(id),nx=STAGES[after+1];
+  el.innerHTML=`<div class="growup-card pxbox"><b>长大啦！</b><div class="growup-row">${mateSprite(id,before,3)}<span class="growup-arrow">▶</span>${mateSprite(id,after,5)}</div><div class="growup-txt">「${mateName()}」从「${STAGES[before].name}」长成「${STAGES[after].name}」</div><div class="growup-txt small">${nx?`再答对 ${nx.need-g} 题就是「${nx.name}」`:'已经到最高阶啦'}</div></div>`;
+  el.classList.remove('hidden');
+  clearTimeout(growTimer);growTimer=setTimeout(()=>el.classList.add('hidden'),2600);
+}
+function addGrow(n){
+  if(!save.companion)return;
+  save.grow=save.grow||{};
+  const id=save.companion,before=stageOf(save.grow[id]||0);
+  save.grow[id]=(save.grow[id]||0)+n;
+  const after=stageOf(save.grow[id]);
+  if(after>before){
+    const g=save.grow[id],nx=STAGES[after+1];
+    toast(nx?`「${mateName()}」长大啦！现在是「${STAGES[after].name}」——再答对 ${nx.need-g} 题就是「${nx.name}」`:`「${mateName()}」长成最高阶「传说」啦！`);
+    confetti(40);sfx('win');celebrateGrow(id,before,after);
+  }
+}
+function mateAxis(id){
+  const grow=growOf(id),st=stageOf(grow),next=STAGES[st+1];
+  return `<div class="axis">${STAGES.map((s,i)=>`<span class="node${i<=st?' on':''}${i===st?' cur':''}"><i></i>${s.name}</span>`).join('')}</div>
+    <div class="small axis-note">${next?`成长进度 ${growText(id)} · 跟着你答对了 ${grow} 题，再答对 ${next.need-grow} 题就长大一阶`:`已经是最高阶「传说」啦（跟着你答对了 ${grow} 题，${growText(id)}）`}</div>`;
+}
+/* 换同伴先问一句（2026-12-27 WB）：孩子容易以为「攒的题能带到新伙伴身上」。
+   确认卡里写清楚三件事：现在这只攒了多少、新伙伴是从 0 开始（还是它自己以前攒过多少）、现在这只的题不会带过去也不丢。
+   点「换它当同伴」才真的换（setCompanion(id, true)）；点「先不换」什么都变。 */
+function openMateSwitch(id){
+  const d=$('mate-dialog');if(!d)return;
+  const curId=save.companion,curName=mateName(),curG=growOf(curId),newG=growOf(id),newC=CARDS.find(c=>c[0]===id);
+  if(!newC)return;
+  state.pendingMate=id;
+  d.innerHTML=`<div class="matedlg-card pxbox" role="dialog" aria-modal="true" aria-label="换同伴确认">
+    <div class="matedlg-sprites">${mateSprite(curId,stageOf(curG),3)}<span class="matedlg-arrow">▶</span>${mateSprite(id,stageOf(newG),3)}</div>
+    <h2>换「${newC[1]}」当同伴吗？</h2>
+    <p>现在带着的是「${curName}」，已经攒了 <b>${curG} 题</b>（${STAGES[stageOf(curG)].name} ${growText(curId)}）。</p>
+    <p>${newG===0?`新伙伴「${newC[1]}」要从 <b>0 题</b> 开始，一题一题重新攒。`:`「${newC[1]}」以前攒过 <b>${newG} 题</b>，这次从 ${newG} 题接着长。`}</p>
+    <p class="warn">每只伙伴的成长各攒各的：现在这只攒的 ${curG} 题不会带过去，留在它自己身上，换回来还在。</p>
+    <div class="matedlg-btns"><button type="button" id="mate-switch-ok" class="pbtn mint">换它当同伴</button><button type="button" id="mate-switch-no" class="pbtn ghost">先不换</button></div>
+  </div>`;
+  d.classList.remove('hidden');sfx('click');
+}
+function hideMateDialog(){state.pendingMate='';const d=$('mate-dialog');if(d){d.classList.add('hidden');d.innerHTML=''}}
+function confirmMateSwitch(){const id=state.pendingMate;if(!id)return;hideMateDialog();setCompanion(id,true)}
+function setCompanion(id,force){
+  if(id&&!save.cards[id])return;   /* 没收集到的卡不能当同伴 */
+  if(id&&save.companion&&save.companion!==id&&!force){openMateSwitch(id);return}
+  hideMateDialog();
+  save.companion=(save.companion===id)?'':id;persist();sfx(save.companion?'star':'click');
+  renderAlbum();
+}
+function renderAlbum(){
+  const got=save.cards||{};
+  hideMateDialog();
+  $('album-grid').innerHTML=CARDS.map(c=>{const rec=got[c[0]],cls=['blue','gold','violet'][c[2]],isMate=save.companion===c[0],st=stageOf(growOf(c[0])),gp=growOf(c[0]);
+    const mate=rec?`<button type="button" class="pbtn ghost sm matebtn${isMate?' on':''}" data-mate="${c[0]}">${isMate?'我的同伴 ✓':'让它跟着我'}</button>`:'';
+    const axis=rec?(isMate?mateAxis(c[0]):`<div class="small axis-note">${gp>0?`它自己攒过 ${growText(c[0])}，换它回来就接着长`:'设为同伴后，跟着你答对题它就会长大'}</div>`):'';
+    return rec?`<div class="card ${cls}">${isMate?mateSprite(c[0],st,MATE_SCALE[st]):spr(c[0],3)}<b>${c[1]}</b><i>${RARE_NAMES[c[2]]}${rec.n>1?' · ×'+rec.n:''}${isMate?' · '+STAGES[st].name+' '+growText(c[0]):''}</i><span>${c[3]}</span>${mate}${axis}</div>`
+      :`<div class="card ${cls} unknown">${spr(c[0],3)}<b>？？？</b><i>${RARE_NAMES[c[2]]}</i><span>还没遇到过</span></div>`}).join('');
+  $('album-head').innerHTML=`<div class="panelbar"><h2>宝物图鉴 <span class="small">${albumCount()}/${CARDS.length}${save.companion?' · 同伴：'+mateName()+'（'+STAGES[mateStage()].name+' '+growText(save.companion)+'）':''}</span></h2><button type="button" id="btn-album-close" class="pbtn ghost sm iconbtn" aria-label="关闭图鉴">${spr('close',2)}</button></div>`;
+}
+/* 图鉴是整页干净的：不收页头、地图、按钮栏，右上角 X 关掉就回地图 */
+function openAlbum(){sfx('click');hideMateDialog();renderAlbum();document.body.classList.add('inpanel');$('parent').classList.add('hidden');$('map').classList.add('hidden');$('quest').classList.add('hidden');$('wbook').classList.add('hidden');$('album').classList.remove('hidden');if(window.scrollTo)window.scrollTo(0,0)}
+function closeAlbum(){sfx('click');hideMateDialog();document.body.classList.remove('inpanel');$('album').classList.add('hidden');renderMap()}
 function startReview(){
   const d=dueList();
   if(!d.length){toast('今天没有宝箱，去闯新关吧！');return}
   state.kind='review';state.reviewQueue=d;state.reviewPos=0;state.chapter=d[0];state.step=0;state.locked=false;
-  state.view='quest';$('map').classList.add('hidden');$('quest').classList.remove('hidden');document.body.classList.add('inquest');$('pad-wrap').classList.add('hidden');
+  state.view='quest';$('parent').classList.add('hidden');$('album').classList.add('hidden');$('wbook').classList.add('hidden');$('map').classList.add('hidden');document.body.classList.remove('inpanel');$('quest').classList.remove('hidden');document.body.classList.add('inquest');$('pad-wrap').classList.add('hidden');
   if(window.scrollTo)window.scrollTo(0,0);
   renderReview();
 }
 function renderReview(){
   hideActions();
   ['st1','st2','st3'].forEach(id=>$(id).classList.remove('on'));
-  const ch=CH[state.chapter-1],r=rng(Date.now()%100000+state.chapter*97+state.level*13),form=Math.floor(Math.random()*3);
-  state.items=[gen(ch,r,state.level,form)];
+  const ch=CH[state.chapter-1],pick=pickReview(ch,state.level),form=pick.form;
+  state.items=[pick];
   $('quest-head').innerHTML=`<span class="hico">${spr('chest',2)}</span><h2>涨潮啦 · 打开宝箱 <span class="small">（${LV[state.level]}）</span></h2>`;
   const it=state.items[0];
   $('quest-body').innerHTML=`<div class="practice"><div class="pleft">
-      <p class="small">宝箱 ${state.reviewPos+1}/${state.reviewQueue.length} · 自己答（${FORM_TXT[form]}问法）</p>
+      <p class="small">宝箱 ${state.reviewPos+1}/${state.reviewQueue.length} · 答对这道就开箱 · 自己答（${FORM_TXT[form]}问法）</p>
       <div class="q">${it.q}</div><div class="hints" id="hints"></div></div>
     <div class="pright"><input id="ans" readonly inputmode="none" autocomplete="off" aria-label="答案" placeholder="？">${keypadHTML(it,true)}</div></div>`;
   const b=$('btn-check');b.disabled=false;b.classList.remove('hidden');
@@ -1067,11 +2242,20 @@ function reviewCheck(){
   if(!isFinite(parseAns(raw,state.items[0]))){fb.className='feedback bad';fb.textContent='这里要填数字。';return}
   const it=state.items[0],ok=ansOk(raw,it),c=p(state.chapter),co=cur(),used=INTERVALS[Math.min(c.stage,4)];
   if(ok){c.weak=false;c.due=future(used);c.stage=Math.min(4,c.stage+1)}else{c.stage=0;c.weak=true;c.due=future(1)}
-  co.history.push({date:day(),ch:state.chapter,ok:ok,review:true});persist();renderStats();
+  const got=ok?grantCard():null,cinfo=got?CARDS[got.idx]:null;
+  co.history.push({date:day(),ch:state.chapter,ok:ok,review:true,card:got?cinfo[0]:undefined});persist();renderStats();
   state.locked=true;if(el)el.disabled=true;$('btn-check').disabled=true;
   const head=$('quest-head');
-  if(ok){sfx('good');confetti(14);if(head)head.innerHTML=`<span class="hico">${spr('chestOpen',2)}</span><h2>宝箱打开啦！</h2>`;fb.className='feedback good';fb.textContent=`答对了！${used} 天后再来复习。`;setMascot('记得真牢！宝箱归你啦。','🎉','jump')}
-  else{sfx('bad');fb.className='feedback bad';fb.innerHTML=workedHTML(it,`正确答案是 ${it.dec?(it.a/10):it.a}。明天会再见到它。`);setMascot('没关系，明天宝箱还会漂来。','😅','tilt')}
+  if(ok){
+    sfx('good');confetti(14);addGrow(2);
+    const fixedNow=fixWrong(it);
+    if(head)head.innerHTML=`<span class="hico">${spr('chestOpen',2)}</span><h2>宝箱打开啦！</h2>`;
+    const tag=`${RARE_NAMES[cinfo[2]]}${got.count>1?' · 已有 ×'+got.count:''}${got.isNew?' · 新收进图鉴':''}`;
+    fb.className='feedback good';
+    fb.innerHTML=`答对了！${used} 天后再来复习。${fixedNow?'这道题也从错题本上划掉了。':''}<div class="cardgot ${['blue','gold','violet'][cinfo[2]]}">${spr(cinfo[0],3)}<div class="ctext"><b>${cinfo[1]}</b> <i>${tag}</i><div class="small">${cinfo[3]}</div></div></div>`;
+    setMascot('记得真牢！这张卡归你啦。','🎉','jump');
+  }
+  else{sfx('bad');recordWrong(it);fb.className='feedback bad';fb.innerHTML=workedHTML(it,`正确答案是 ${it.dec?(it.a/10):it.a}。明天会再见到它。`);setMascot('没关系，明天宝箱还会漂来。','😅','tilt')}
   const b=$('btn-next');b.textContent=state.reviewPos+1<state.reviewQueue.length?'下一个宝箱':'完成';b.classList.remove('hidden');
 }
 
@@ -1081,7 +2265,7 @@ function openPad(){
   const wrap=$('pad-wrap'),show=wrap.classList.contains('hidden');
   wrap.classList.toggle('hidden');
   if(show){
-    pad.width=Math.max(300,wrap.clientWidth||600);pad.height=150;padCtx=pad.getContext('2d');
+    pad.width=Math.max(300,wrap.clientWidth||600);pad.height=600;padCtx=pad.getContext('2d');
     if(padCtx){const tc=padPaintColors();padCtx.fillStyle=tc.bg;padCtx.fillRect(0,0,pad.width,pad.height);padCtx.lineWidth=3;padCtx.lineCap='round';padCtx.strokeStyle=tc.ink}
   }
 }
@@ -1097,7 +2281,8 @@ $('btn-pad').onclick=()=>{sfx('click');openPad()};
 $('map').addEventListener('click',e=>{const b=e.target.closest('[data-ch]');if(b){sfx('click');startQuest(+b.dataset.ch)}});
 /* 键盘和两个选项按钮是跟着题目重新画的，所以点击交给整个闯关面板统一认 */
 $('quest').addEventListener('click',e=>{const b=e.target.closest('[data-key]');if(b)typeKey(b.dataset.key,b)});
-$('diffbar').addEventListener('click',e=>{const b=e.target.closest('[data-lvl]');if(!b)return;state.level=+b.dataset.lvl;save.level=state.level;persist();renderMap()});
+$('diffbar').addEventListener('click',e=>{const b=e.target.closest('[data-lvl]');if(!b)return;state.level=+b.dataset.lvl;save.level=state.level;persist();renderDiff();renderStats();renderAccounts()});
+$('denbar').addEventListener('click',e=>{const b=e.target.closest('[data-den]');if(!b)return;sfx('click');setDensity(b.dataset.den)});
 /* 「确定」「要一个提示」是跟着题目重新画的（见 keypadHTML），每次画完由 wireKeys 挂事件；这里只在它们已经存在时才挂 */
 {const cb=$('btn-check');if(cb)cb.onclick=check}
 /* 学页只有一步：看完例 1 直接去练（原来那步「判断哪句话对」，答案就在上一屏，是走过场，去掉了） */
@@ -1106,20 +2291,27 @@ $('btn-learn').onclick=()=>{
   if(state.step===0){state.step=1;state.pos=0;renderStep()}
 };
 $('btn-retry').onclick=()=>{
-  const ch=CH[state.chapter-1],old=state.items[state.pos];let it=null;
-  /* 换一道：题干要不同，答案也尽量不同（刚看过上一题的答案，新题答案一样就等于白换） */
-  for(let t=0;t<24;t++){
+  const ch=CH[state.chapter-1],old=state.items[state.pos],key=seenKey(ch,state.level),seen=seenList(key);let it=null;
+  /* 换一道：题干要不同，答案也尽量不同（刚看过上一题的答案，新题答案一样就等于白换）；先挑最近没出过的 */
+  for(let t=0;t<40;t++){
+    const cand=gen(ch,rng(Date.now()%100000+state.chapter*53+state.pos*17+state.mistakes*997+t*131),state.level,state.pos);
+    if(cand.q===old.q)continue;
+    if(seen.indexOf(qh(cand.q))>=0)continue;
+    if(cand.a!==old.a){it=cand;break}
+    if(!it)it=cand;
+  }
+  if(!it)for(let t=0;t<40;t++){
     const cand=gen(ch,rng(Date.now()%100000+state.chapter*53+state.pos*17+state.mistakes*997+t*131),state.level,state.pos);
     if(cand.q===old.q)continue;
     if(cand.a!==old.a){it=cand;break}
     if(!it)it=cand;
   }
-  state.items[state.pos]=it||old;state.wrongOn=0;state.hn=0;state.swapped=true;renderStep();
+  state.items[state.pos]=it||old;markSeen(key,[state.items[state.pos]]);state.wrongOn=0;state.hn=0;state.swapped=true;renderStep();
 };
 /* 「要一个提示」：随时可以要（不用先答错）。一条一条往下要：思路 → 步骤 → 答案。要过提示的一遍不算星 */
 function onHint(){
-  if(state.kind!=='quest'||state.step!==1||state.locked)return;
-  const L=hintLadder(state.items[state.pos]);if(state.hn>=L.length)return;
+  if(!((state.kind==='quest'&&state.step===1)||state.kind==='wb')||state.locked)return;
+  const L=hintLadder(state.kind==='wb'?state.items[0]:state.items[state.pos]);if(state.hn>=L.length)return;
   state.hn++;state.help=true;sfx('click');renderHints();
   setMascot(state.hn>=L.length?'答案是这个。下一题我们先自己试试看。':'照提示想一步，想出来就按。',state.hn>=L.length?'😅':'🤔');
 }
@@ -1129,16 +2321,49 @@ $('btn-next').onclick=()=>{
   if(state.kind==='review'){
     if(state.reviewPos+1<state.reviewQueue.length){state.reviewPos++;state.chapter=state.reviewQueue[state.reviewPos];renderReview()}
     else{state.kind='quest';renderMap()}
-  }else if(state.step===2&&state.result&&state.result.next<=24){startQuest(state.result.next)}
+  }else if(state.kind==='wb'){
+    if(state.wbPos+1<state.wbQueue.length){state.wbPos++;renderWb()}
+    else{const done=state.wbFixed||0;state.kind='quest';state.view='map';state.step=0;$('quest').classList.add('hidden');document.body.classList.remove('inquest');if(done)toast(`订正好了 ${done} 道题`);openWrongbook()}
+  }else if(state.step===2&&state.result&&state.result.next<=CH.length){startQuest(state.result.next)}
 };
 $('btn-again').onclick=()=>{sfx('click');startQuest(state.chapter);state.step=1;state.pos=0;state.mistakes=0;renderStep()};
-$('btn-map').onclick=()=>{sfx('click');toggleParent(false);renderMap()};$('btn-back').onclick=()=>{sfx('click');renderMap()};
+$('btn-back').onclick=()=>{sfx('click');renderMap()};
 $('btn-review').onclick=()=>{sfx('click');startReview()};
+$('btn-album').onclick=()=>{sfx('click');openAlbum()};
+$('btn-wb').onclick=()=>openWrongbook();
+$('btn-wb-close').onclick=()=>closeWrongbook();
+$('btn-wb-all').onclick=()=>{sfx('click');startWb(wbSorted())};
+$('wbook').addEventListener('click',e=>{
+  const b=e.target.closest?e.target.closest('[data-wb]'):null;if(!b)return;
+  const rec=wbActive().find(x=>x.k===b.dataset.wb);
+  if(rec){sfx('click');startWb([rec])}
+});
+$('album').addEventListener('click',e=>{
+  if(e.target.closest&&e.target.closest('#btn-album-close')){closeAlbum();return}
+  const b=e.target.closest('[data-mate]');
+  if(b){setCompanion(b.dataset.mate);return}
+  if(e.target.closest('#mate-switch-ok')){confirmMateSwitch();return}
+  if(e.target.closest('#mate-switch-no')){sfx('click');hideMateDialog();return}
+});
 $('btn-go').onclick=()=>{sfx('click');startQuest(nextChapter())};
-$('btn-gear').onclick=()=>{sfx('click');toggleParent()};
+$('btn-acc').onclick=()=>{sfx('click');toggleParent(true)};
+$('btn-parent-back').onclick=()=>{sfx('click');toggleParent(false)};
 $('btn-close').onclick=()=>{sfx('click');toggleParent(false)};
+$('btn-guide').onclick=()=>{sfx('click');toggleParent(false);openGuide(0)};
+$('guide').addEventListener('click',e=>{const t=e.target.closest?e.target.closest('#guide-next,#guide-skip'):null;if(!t)return;if(t.id==='guide-next')guideNext();else closeGuide()});
+$('account-box').addEventListener('click',e=>{
+  const b=e.target.closest?e.target.closest('[data-acc]'):null;if(!b)return;
+  const a=b.dataset.acc,id=b.dataset.id;
+  if(a==='new'){state.accEdit={id:'new'};state.pendingDel='';sfx('click');renderAccounts();const n=$('acc-name');if(n&&n.focus)n.focus();return}
+  if(a==='edit'){state.accEdit={id:id};state.pendingDel='';sfx('click');renderAccounts();const n=$('acc-name');if(n&&n.focus)n.focus();return}
+  if(a==='use'){switchProfile(id);return}
+  if(a==='del'){askDeleteProfile(id);return}
+  if(a==='del-ok'){deleteProfile(id);return}
+  if(a==='cancel'){state.accEdit=null;state.pendingDel='';sfx('click');renderAccounts();return}
+  if(a==='save'){saveAccountForm();return}
+});
 $('btn-sound').onclick=()=>{muted=!muted;try{localStorage.setItem('ymo-island-sound',muted?'off':'on')}catch(e){}paintSound();if(!muted)sfx('click')};
-$('btn-reset').onclick=()=>{if(confirm('确定清空当前难度的全部进度？（其他难度不受影响）')){save.levels[state.level]=blank();persist();renderMap()}};
+$('btn-reset').onclick=()=>{if(confirm('确定清空当前难度的全部进度？（其他难度不受影响）')){save.levels[state.level]=blank();persist();renderStats();renderAccounts();if($('parent').classList.contains('hidden'))renderMap()}};
 $('btn-theme').onclick=()=>{sfx('click');applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark',true)};
 /* iPad 的规矩：第一次点屏幕时把声音唤醒 */
 document.addEventListener('pointerdown',unlockAudio);
@@ -1148,6 +2373,12 @@ document.addEventListener('keydown',e=>{
     if(e.key!=='Enter')return;
     if(!$('btn-next').classList.contains('hidden')){$('btn-next').click()}
     else if(!$('btn-check').disabled)check();
+    return;
+  }
+  if(state.kind==='wb'){
+    if(e.key==='Enter'){if(!$('btn-next').classList.contains('hidden'))$('btn-next').click();else if(!state.locked&&!$('btn-check').disabled){e.preventDefault();check()}return}
+    if(state.locked)return;
+    if(/^[0-9]$/.test(e.key))typeKey(e.key);else if(e.key==='.')typeKey('dot');else if(e.key==='Backspace')typeKey('del');
     return;
   }
   if(state.step===0){
@@ -1215,15 +2446,22 @@ function runSelfTest(){
     $('selftest').textContent='生成器自检异常：'+(err&&err.message?err.message:err);
   }
 }
-/* ---------- 开机：把固定位置的像素画放进页面 ---------- */
-(function paintStatic(){
+/* ---------- 开机：把固定位置的像素画放进页面（图鉴、保底、同伴三个存档字段在壳的开头已经补好） ---------- */
+function paintStatic(){
   const put=(id,html)=>{const e=$(id);if(e)e.innerHTML=html};
-  put('logo-fox',spr('fox0',4));put('map-face',spr('fox0',4));put('btn-gear',spr('gear',3));
+  put('logo-fox',spr('fox0',4));put('map-face',spr('fox0',4));
+  put('btn-parent-back',spr('back',2)+' 返回地图');put('btn-close',spr('close',2));
   put('btn-pad',spr('pencil',2)+' 草稿纸');put('btn-back',spr('back',2)+' 返回地图');
-  paintSound();
-})();
+  paintSound();paintDensity();
+}
+loadProfiles();
+migrateCards();loadGradeState(activeGrade());   /* 1–6 年级题库按账号年级切换；老存档先清掉 8 张旧卡再重抽 */
+paintStatic();
 renderMap();
-setTimeout(runSelfTest,60);
+renderAccounts();
+maybeOpenGuide();   /* 第一次来的（或新建的账号）：先看「怎么玩」 */
+/* 自带自检只认识三年级那 24 章（里面有写死的第 15 章时间、第 18 章小数）；其它年级切回三年级让它跑，跑完再切回来 */
+setTimeout(()=>{const g=curGrade;if(g!==3)applyGrade(3);runSelfTest();if(g!==3)applyGrade(g);},60);
 </script>
 </body>
 </html>
