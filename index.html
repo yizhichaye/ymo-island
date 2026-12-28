@@ -145,6 +145,7 @@ button.exfold{width:100%;justify-content:flex-start;text-align:left}
 /* 答错用暖黄色，不用红色：提示卡的出现本身就是反馈，不需要再吓一下 */
 .feedback.bad{background:var(--amber);color:var(--amber-ink)}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+#btn-hint{margin-left:auto}
 .small{font-size:var(--fz-s);color:var(--muted);line-height:1.6}
 /* ---------- 过关页 ---------- */
 .result{text-align:center;padding:8px 0 4px}
@@ -376,9 +377,9 @@ html[data-style="3d"] img.px{image-rendering:auto}
       <button id="btn-retry" class="pbtn ghost hidden">换一道自己做</button>
       <button id="btn-next" class="pbtn hidden"></button>
       <button id="btn-again" class="pbtn ghost hidden">再练一次</button>
-      <button id="btn-hint" class="pbtn ghost hidden" type="button">要一个提示</button>
       <button id="btn-pad" class="pbtn ghost" type="button">草稿纸</button>
       <button id="btn-back" class="pbtn ghost">返回地图</button>
+      <button id="btn-hint" class="pbtn ghost hidden" type="button">要一个提示</button>
     </div>
     <div id="pad-wrap" class="pad-wrap hidden">
       <canvas id="pad" height="600"></canvas>
@@ -2831,7 +2832,8 @@ function hideActions(){['btn-learn','btn-check','btn-retry','btn-next','btn-agai
    小数章多一个「.」。所有章节用同一个键盘——题目让填什么就填什么，
    不按章节换输入方式（2026-12-27：去掉「奇偶判断」章的选择按钮特例，那和题干的「填 0/1」对不上）。
    2026-12-28 本人：提示键从键盘挪出去（放到下面草稿纸那一排，别和数字键混在一起）；0 占三格＝1、2、3 合起来那么大；
-   小数章「.」补在右下角，整数章没有「.」就由「确定」往下多跨一排补满。noHint 保留只是为了让调用处不用改（复习页本来就没有提示键）。 */
+   小数章「.」补在右下角，整数章没有「.」就由「确定」往下多跨一排补满。noHint 保留只是为了让调用处不用改（复习页本来就没有提示键）。
+   2026-12-28 本人 iPad 验收：提示键在中间容易误触 → 挪到同一排的最右侧（DOM 放最后 + margin-left:auto 顶到右边缘）。 */
 function keypadHTML(it,noHint){
   const key=(k,label)=>`<button type="button" class="pbtn ghost pk" data-key="${k}" aria-label="${label}">${label}</button>`;
   return `<div class="keys">
