@@ -51,6 +51,8 @@ header{max-width:1100px;margin:0 auto;padding:20px 20px 6px;position:relative}
 .logo h1{margin:0;font-size:var(--fz-l);font-weight:400;color:#ffffff;text-shadow:4px 4px 0 var(--ink);letter-spacing:1px}
 .say{display:flex;align-items:flex-start;gap:14px;margin-top:16px;max-width:820px}
 .say .face{flex:none;padding:4px;background:var(--paper);border:4px solid var(--line);box-shadow:0 6px 0 var(--ink);display:flex;align-items:center;justify-content:center}
+.say .face.hasmate{padding:0;background:none;border:0;box-shadow:none}
+.say .face.hasmate .mate{margin-left:0}
 .accbtn{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;padding:0;font:inherit;color:var(--text);cursor:pointer;line-height:1.2;-webkit-tap-highlight-color:transparent}
 .accbtn .accname{font-weight:400;font-size:var(--fz-s);line-height:1.4;padding:2px 10px;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:var(--paper);color:var(--text);border:3px solid var(--line);box-shadow:0 3px 0 var(--ink)}
 .accbtn:active .face,.accbtn:active .accname{transform:translateY(3px)}
@@ -96,6 +98,8 @@ body.inpanel main{padding-top:14px}
 .step{display:flex;gap:6px}
 .step span{padding:4px 10px;font-size:var(--fz-s);background:var(--paper2);border:3px solid var(--line);color:var(--text)}
 .step span.on{background:var(--gold);color:var(--btn-ink)}
+/* 能往回点的步骤签：虚线边＋青色字，一眼看出「可以点回去」 */
+.step span.go{cursor:pointer;border-style:dashed;color:var(--accent)}
 #quest-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 #quest-head h2{margin:0;font-size:var(--fz);font-weight:400;line-height:1.3}
 #quest-head .hico{line-height:0}
@@ -132,9 +136,10 @@ button.exfold{width:100%;justify-content:flex-start;text-align:left}
 /* 键盘按键高 60（iPad 上约 60 点，远大于 44 点的最低标准），一屏放得下四排 */
 .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .keys button.pk{min-height:60px;padding:4px;font-size:var(--fz-l)}
-.keys .wide{grid-column:span 2}
+/* 0 占三格＝1、2、3 合起来那么大（2026-12-28 本人）；小数章「.」补右下角，整数章「确定」多跨一排补右下角 */
 .keys .wide3{grid-column:span 3}
 .keys .tall{grid-row:span 2;white-space:nowrap;font-size:var(--fz)}
+.keys .tall3{grid-row:span 3;white-space:nowrap;font-size:var(--fz)}
 .feedback{margin-top:14px;padding:12px 16px;border:4px solid var(--line);background:var(--paper2);line-height:1.7;font-size:var(--fz);color:var(--text)}
 .feedback.good{background:var(--good);color:var(--good-ink)}
 /* 答错用暖黄色，不用红色：提示卡的出现本身就是反馈，不需要再吓一下 */
@@ -266,7 +271,8 @@ button.pbtn.iconbtn{min-width:52px;padding:6px 10px}
 .matedlg-btns .pbtn{flex:1 1 170px}
 /* 长大一阶时的横幅（在屏幕顶端闪一下，不挡点按）：旧样子 → 新样子，再告诉下一阶还差几题 */
 .growup{position:fixed;left:0;right:0;top:10px;z-index:101;display:flex;justify-content:center;pointer-events:none;padding:0 12px}
-.growup-card{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 20px 12px;background:var(--amber);color:var(--amber-ink);border-color:var(--line);animation:pop .36s steps(4)}
+.growup-card{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 20px 12px;background:var(--amber);color:var(--amber-ink);border-color:var(--line);animation:pop .36s steps(4);pointer-events:auto}
+.growup-card #grow-ok{margin-top:8px;min-height:48px}
 .growup-card b{font-weight:400;font-size:var(--fz-l);line-height:1.2}
 .growup-row{display:flex;align-items:center;gap:12px;line-height:0}
 .growup-arrow{font-size:var(--fz);line-height:1;color:var(--amber-ink)}
@@ -279,6 +285,11 @@ button.pbtn.iconbtn{min-width:52px;padding:6px 10px}
 .footer{max-width:1100px;margin:24px auto;padding:0 20px;color:#ffffff;font-size:var(--fz-s);text-shadow:2px 2px 0 var(--ink)}
 .hidden{display:none!important}
 html[data-theme="dark"] #pad{background:#0b1824}
+/* 3D 立体风格：像素素材本身挤出厚度，卡框的硬阴影也跟着往右下偏，方向一致；2D 一律原样 */
+html[data-style="3d"] .pxbox{box-shadow:8px 8px 0 var(--ink)}
+html[data-style="3d"] .card,html[data-style="3d"] .cardgot{box-shadow:8px 8px 0 var(--ink)}
+html[data-style="3d"] .island{box-shadow:0 8px 0 var(--ink),8px 8px 0 rgba(27,31,59,.3)}
+html[data-style="3d"] img.px{image-rendering:auto}
 /* ---------- 屏幕适配：iPad 横屏和电脑上左右排；手机上字小一档（仍用 12 的整倍、半倍） ---------- */
 @media(min-width:900px){.practice{grid-template-columns:minmax(0,1fr) 340px}}
 @media(max-width:600px){:root{--fz:18px;--fz-s:12px;--fz-l:24px;--fz-xl:36px;--fz-q:24px}.panel{padding:14px}header{padding-top:14px}.map{gap:14px 12px}.island{padding:14px 8px 10px}}
@@ -325,6 +336,12 @@ html[data-theme="dark"] #pad{background:#0b1824}
       <button class="pbtn ghost sm" data-den="fine">细</button>
       <span class="desc" id="den-desc"></span>
     </div>
+    <div class="diffbar" id="stybar">
+      <span class="lab">画面风格</span>
+      <button class="pbtn ghost sm" data-sty="2d">2D 扁平</button>
+      <button class="pbtn ghost sm" data-sty="3d">3D 立体</button>
+      <span class="desc" id="sty-desc"></span>
+    </div>
     <div class="prow">
       <button id="btn-reset" class="pbtn ghost sm">重置当前难度</button>
       <button id="btn-guide" class="pbtn ghost sm" type="button">怎么玩（规则）</button>
@@ -359,6 +376,7 @@ html[data-theme="dark"] #pad{background:#0b1824}
       <button id="btn-retry" class="pbtn ghost hidden">换一道自己做</button>
       <button id="btn-next" class="pbtn hidden"></button>
       <button id="btn-again" class="pbtn ghost hidden">再练一次</button>
+      <button id="btn-hint" class="pbtn ghost hidden" type="button">要一个提示</button>
       <button id="btn-pad" class="pbtn ghost" type="button">草稿纸</button>
       <button id="btn-back" class="pbtn ghost">返回地图</button>
     </div>
@@ -2090,7 +2108,7 @@ const dueNow=c=>!!c&&c.seen>0&&(c.weak||c.due<=day());
 const mastered=c=>!!c&&c.stars>=3&&!c.weak;
 function dueList(){return CH.map((_,i)=>i+1).filter(i=>dueNow(cur().chapters[i]))}
 
-let state={view:'map',level:save.level,chapter:0,kind:'quest',step:0,learnSub:0,items:[],pos:0,mistakes:0,locked:true,reviewQueue:[],reviewPos:0,result:null,lesson:[],wrongOn:0,help:false,hn:0,swapped:false,pendingMate:'',guidePage:0,accEdit:null,pendingDel:'',wbQueue:[],wbPos:0,wbFixed:0};
+let state={view:'map',level:save.level,chapter:0,kind:'quest',step:0,stepFrom:'',learnSub:0,items:[],pos:0,mistakes:0,locked:true,reviewQueue:[],reviewPos:0,result:null,lesson:[],wrongOn:0,help:false,hn:0,swapped:false,pendingMate:'',guidePage:0,accEdit:null,pendingDel:'',wbQueue:[],wbPos:0,wbFixed:0};
 const $=id=>document.getElementById(id);
 /* 存档补充（发动机的存档代码不动，这里接在后面补四个顶层字段，所有难度共用）：
    cards 图鉴、pity 保底计数、companion 同伴、grow 每个伙伴的成长值。发动机的读取只认 levels，所以这些要自己从存档里再读一遍；
@@ -2253,11 +2271,19 @@ function drawGrid(rows){
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){const ch=rows[y][x];if(ch!=='.'){g.fillStyle=PAL[ch]||PAL.k;g.fillRect(x,y,1,1)}}
   return c.toDataURL();
 }
+/* ---------- 画面风格 2D / 3D ----------
+   2D：维持原样，用 SPR 字符画现画（三档密度、Scale2x／Scale3x）。
+   3D：直接用 art/ 里切好的 3D 立体像素图（原图不缩放、不补描边、不挤侧面、不缩到 18×18）：
+       图标 art/<名>.png；伙伴五阶 art/<id>_s<阶>.png（见 mateSprite）。
+   元素显示大小与 2D 一致（仍按字符画格数 × 整数倍），缓存键带风格，切换时清 SPRC 重画。 */
 function spriteURL(name){
-  const key=name+':'+density;
+  const key=name+':'+density+':'+artStyle;
   if(SPRC[key]!==undefined)return SPRC[key];
   let url='';
-  try{url=drawGrid(gridOf(outlined(name),PXGRID[density]||1))}catch(e){url=''}
+  try{
+    /* 3D 直读 art/ 原图：动物图鉴卡（不在同伴位时）用幼年组图 <id>_s0.png，其余图标 art/<名>.png */
+    url=artStyle==='3d'?'art/'+(CARDS.some(c=>c[0]===name)?name+'_s0.png':name+'.png'):drawGrid(gridOf(outlined(name),PXGRID[density]||1));
+  }catch(e){url=''}
   return SPRC[key]=url;
 }
 /* 放进页面：n＝每个像素点画成几格。只用整数倍，画面才不发虚。
@@ -2307,6 +2333,31 @@ function setDensity(d){
   density=d;try{localStorage.setItem(DKEY,d)}catch(e){}
   document.documentElement.dataset.px=density;
   SPRC={};paintDensity();paintStatic();
+  /* 家长角开着时只重画固定图标：下面的 renderMap() 会把设置页关掉，点一下设置就跳走是不对的 */
+  if(!$('parent').classList.contains('hidden'))return;
+  const keep=state.step===1&&state.view==='quest'&&state.kind==='quest'?($('ans')||{}).value:undefined;
+  if(!$('album').classList.contains('hidden'))renderAlbum();
+  else if(state.view==='map')renderMap();else if(state.kind==='review')renderReview();else renderStep();
+  if(keep!==undefined){const el=$('ans');if(el&&state.step===1)el.value=keep}
+}
+
+/* ---------- 画面风格：2D 扁平 / 3D 立体像素（家长角里切，跟密度一样是全局外观设置） ----------
+   2D 维持原样（SPR 字符画现画）；3D 切换到 art/ 里的 3D 立体像素图（原图直接用，见 spriteURL／mateSprite）。
+   存在 localStorage 的 ymo-island-style，默认 2d（老设备打开就是原来的样子）；换账号不重置。 */
+const SKEY='ymo-island-style';
+let artStyle='2d';
+try{if(localStorage.getItem(SKEY)==='3d')artStyle='3d'}catch(e){}
+function paintStyle(){
+  document.documentElement.dataset.style=artStyle;
+  document.querySelectorAll('#stybar button').forEach(b=>b.classList.toggle('on',b.dataset.sty===artStyle));
+  const d=$('sty-desc');if(d)d.textContent=artStyle==='3d'?'立体：换成 3D 立体像素图（小狐、关卡、图鉴和伙伴都是立体版）':'扁平：原来的硬边平面像素画';
+}
+function setStyle(s){
+  artStyle=(s==='3d')?'3d':'2d';
+  try{localStorage.setItem(SKEY,artStyle)}catch(e){}
+  SPRC={};paintStyle();paintStatic();
+  /* 家长角开着时只重画固定图标，不把设置页关掉（同 setDensity：renderMap 是唯一回首页出口） */
+  if(!$('parent').classList.contains('hidden'))return;
   const keep=state.step===1&&state.view==='quest'&&state.kind==='quest'?($('ans')||{}).value:undefined;
   if(!$('album').classList.contains('hidden'))renderAlbum();
   else if(state.view==='map')renderMap();else if(state.kind==='review')renderReview();else renderStep();
@@ -2320,7 +2371,8 @@ const FACE={'🦊':'fox0','🎉':'fox1','🤔':'fox2','😅':'fox2'};
 function setMascot(msg,face,anim){
   $('mascot-msg').textContent=msg;
   const f=$('mascot-face');if(!f)return;
-  f.innerHTML=spr(FACE[face]||'fox0',3)+mateHTML(false);
+  /* 头像位二选一：没同伴＝小狐（按表情换脸）独占；有同伴＝只有伙伴＋6/8 进度，不再另画一只占位 */
+  f.innerHTML=save.companion?mateHTML(false):spr(FACE[face]||'fox0',3);
   f.className='';if(anim){void f.offsetWidth;f.className=anim}
 }
 let ac=null,muted=false;
@@ -2411,7 +2463,7 @@ function renderMap(){
   $('btn-review').className='pbtn '+(due.length?'coral':'ghost');
   $('btn-album').innerHTML=spr('bulb',2)+` 图鉴 ${albumCount()}/${CARDS.length}`;
   $('btn-wb').innerHTML=spr('book',2)+' '+wbCountText();
-  const mf=$('map-face');if(mf)mf.innerHTML=spr('fox0',4)+mateHTML(true);
+  mapFace();
   $('map').innerHTML=CH.map((ch,i)=>{const n=i+1,c=cs[n],isDue=dueNow(c);
     const badge=isDue?'<span class="badge">待复习</span>':(n===rec?'<span class="badge next">接着练</span>':'');
     const ok=c&&c.ok?'<span class="badge ok">学会了</span>':'';
@@ -2728,7 +2780,7 @@ function startWb(list){
 }
 function renderWb(){
   hideActions();
-  ['st1','st2','st3'].forEach(id=>$(id).classList.remove('on'));
+  ['st1','st2','st3'].forEach(id=>$(id).classList.remove('on','go'));
   const r=state.wbQueue[state.wbPos],it=variantItem(r),ch=CH[r.ci];
   state.items=[it];state.locked=false;state.wrongOn=0;state.hn=0;state.swapped=false;
   $('quest-head').innerHTML=`<span class="hico">${spr('book',2)}</span><h2>错题本 · 重做 <span class="small">（第 ${state.wbPos+1}/${state.wbQueue.length} 道）</span></h2>`;
@@ -2739,6 +2791,7 @@ function renderWb(){
   const b=$('btn-check');b.disabled=false;b.classList.remove('hidden');
   setMascot('换了一道同类的题：方法一样、数字变了。自己做对，原来那道就从错题本上划掉。','🦊');
   wireKeys();
+  renderHints();  /* 提示键已挪到下面按钮排（静态、不会跟着重画），订正页要自己把它点亮 */
 }
 function wbCheck(){
   const it=state.items[0],fb=$('feedback'),el=$('ans'),raw=el?el.value:'';
@@ -2763,7 +2816,7 @@ function wbCheck(){
 
 /* ---------- 闯关：① 学 → ② 练 → ③ 过关 ---------- */
 function startQuest(n){
-  state.chapter=n;state.view='quest';state.kind='quest';state.step=0;state.learnSub=0;state.pos=0;state.mistakes=0;state.result=null;state.locked=true;state.wrongOn=0;state.help=false;state.hn=0;state.swapped=false;
+  state.chapter=n;state.view='quest';state.kind='quest';state.step=0;state.stepFrom='';state.learnSub=0;state.pos=0;state.mistakes=0;state.result=null;state.locked=true;state.wrongOn=0;state.help=false;state.hn=0;state.swapped=false;
   state.run=(state.run||0)+1;   /* 场次号：上一场「答对后半秒进下一题」的定时器只认它自己那一场 */
   const ch=CH[n-1];
   state.items=practiceItems(ch,state.level);
@@ -2776,14 +2829,15 @@ function startQuest(n){
 function hideActions(){['btn-learn','btn-check','btn-retry','btn-next','btn-again','btn-hint'].forEach(id=>{const e=$(id);if(e)e.classList.add('hidden')});const fb=$('feedback');fb.className='feedback hidden';fb.textContent=''}
 /* 自带的数字键盘：不弹 iPad 的系统键盘（答案屏是只读的显示屏）。
    小数章多一个「.」。所有章节用同一个键盘——题目让填什么就填什么，
-   不按章节换输入方式（2026-12-27：去掉「奇偶判断」章的选择按钮特例，那和题干的「填 0/1」对不上）。noHint＝复习时不给提示 */
+   不按章节换输入方式（2026-12-27：去掉「奇偶判断」章的选择按钮特例，那和题干的「填 0/1」对不上）。
+   2026-12-28 本人：提示键从键盘挪出去（放到下面草稿纸那一排，别和数字键混在一起）；0 占三格＝1、2、3 合起来那么大；
+   小数章「.」补在右下角，整数章没有「.」就由「确定」往下多跨一排补满。noHint 保留只是为了让调用处不用改（复习页本来就没有提示键）。 */
 function keypadHTML(it,noHint){
   const key=(k,label)=>`<button type="button" class="pbtn ghost pk" data-key="${k}" aria-label="${label}">${label}</button>`;
-  const hint=noHint?'':`<button id="btn-hint" class="pbtn ghost pk ${it.dec?'wide':'wide3'}" type="button">要一个提示</button>`;
   return `<div class="keys">
     ${key('7','7')}${key('8','8')}${key('9','9')}<button type="button" class="pbtn ghost pk" data-key="del" aria-label="退格">${spr('del',2)}</button>
-    ${key('4','4')}${key('5','5')}${key('6','6')}<button id="btn-check" class="pbtn mint pk tall" type="button">确定</button>
-    ${key('1','1')}${key('2','2')}${key('3','3')}${hint}${it.dec?key('dot','.'):''}${key('0','0')}</div>`;
+    ${key('4','4')}${key('5','5')}${key('6','6')}<button id="btn-check" class="pbtn mint pk tall${it.dec?'':' tall3'}" type="button">确定</button>
+    ${key('1','1')}${key('2','2')}${key('3','3')}<button type="button" class="pbtn ghost pk wide3" data-key="0" aria-label="0">0</button>${it.dec?key('dot','.'):''}</div>`;
 }
 /* 按键：只是往答案屏里写字，判题仍然走原来那条路（parseAns / ansOk） */
 function typeKey(k,btn){
@@ -2798,7 +2852,9 @@ function wireKeys(){const c=$('btn-check'),h=$('btn-hint');if(c)c.onclick=check;
 function renderStep(){
   const ch=CH[state.chapter-1],lvName=LV[state.level];
   hideActions();
-  ['st1','st2','st3'].forEach((id,i)=>$(id).classList.toggle('on',i===state.step));
+  /* ①②③ 步骤签往回点（2026-12-28 本人：②练、③过关都允许切回①学重看方法）：
+     当前步亮金色；能往回点（或从①学回已走过的步）的签加虚线 go 标记；不往前跳。 */
+  ['st1','st2','st3'].forEach((id,i)=>{const el=$(id);el.classList.toggle('on',i===state.step);el.classList.toggle('go',state.kind==='quest'&&(i<state.step||(state.stepFrom&&i>0&&i<=state.stepFrom)))});
   $('quest-head').innerHTML=`<span class="hico">${spr('i'+pad2(state.chapter),2)}</span><h2>第 ${state.chapter} 关 · ${ch.name} <span class="small">（${lvName}）</span></h2>`;
   const body=$('quest-body');
   if(state.step===0){
@@ -2813,7 +2869,7 @@ function renderStep(){
       ${state.level>1?`<div class="demo"><div class="demo-q">先看个简单的：${ch.demo().q}</div><ol class="steps">${ch.demo().steps.map(s=>`<li>${s}</li>`).join('')}</ol></div>`:''}
       ${first.map((x,i)=>exampleHTML(x,`例 1${i?'′':''} · ${FORM[0][0]}（${FORM[0][1]}）`)).join('')}
       <p class="small">后面两种问法的题，做到的时候会先给你看一道例题。</p>`;
-    const b=$('btn-learn');b.textContent='我明白了，开始练习 →';b.classList.remove('hidden');
+    const b=$('btn-learn');b.textContent=state.stepFrom===1?'回去接着练 →':state.stepFrom===2?'回去看过关 →':'我明白了，开始练习 →';b.classList.remove('hidden');
     state.locked=true;
     setMascot('先看例题怎么做的，看懂了再往下走。','🦊');
   }else if(state.step===1){
@@ -3004,26 +3060,39 @@ function mateRows(id,stage){
   return rows.map(r=>r.join(''));
 }
 function mateSprite(id,stage,scale){
-  const key=id+':m'+stage+':'+density;
-  if(SPRC[key]===undefined)SPRC[key]=drawGrid(gridOf(mateRows(id,stage),PXGRID[density]||1));
+  const key=id+':m'+stage+':'+density+':'+artStyle;
+  if(SPRC[key]===undefined)SPRC[key]=artStyle==='3d'?'art/'+id+'_s'+stage+'.png':drawGrid(gridOf(mateRows(id,stage),PXGRID[density]||1));
   const raw=SPR[id].split('|'),w=(raw[0].length+2)*scale,h=(raw.length+2)*scale;
   if(!SPRC[key])return `<span class="pxstub" style="display:inline-block;width:${w}px;height:${h}px;vertical-align:middle"></span>`;
   return `<img class="px" src="${SPRC[key]}" width="${w}" height="${h}" alt="">`;
 }
+/* 头像位二选一（本人 12-28 定）：没选同伴＝小狐独占；选了同伴＝伙伴＋进度独占，不再同时画小狐和伙伴。
+   页头 logo 只有一张图（avatarSprite）；首页账号名旁见 mapFace()；答题页见 setMascot()。 */
+function avatarSprite(scale){return save.companion?mateSprite(save.companion,mateStage(),scale):spr('fox0',scale)}
 function mateHTML(big){
   if(!save.companion)return '';
   const st=mateStage();
   if(!big)return `<span class="mate mini s${st}">${mateSprite(save.companion,st,MATE_MINI[st])}<b class="gnum">${growText(save.companion)}</b></span>`;
   return `<span class="mate s${st}" title="我的同伴：${mateName()} ${STAGES[st].name} ${growText(save.companion)}">${mateSprite(save.companion,st,MATE_SCALE[st])}<i>${mateName()}</i><em>${STAGES[st].name}</em><b class="gnum">${growText(save.companion)}</b><b class="pips">${STAGES.map((s,i)=>`<u class="${i<=st?'on':''}"></u>`).join('')}</b></span>`;
 }
-/* 答对题给伙伴涨成长；跨过门槛就长大一阶：横幅亮一下（旧样子 ▶ 新样子 + 下一阶还差几题）＋彩带＋提示条 */
+/* 首页账号名旁的头像位：没同伴＝小狐独占（原来的头像框）；有同伴＝伙伴＋进度卡独占（去掉原头像框占位） */
+function mapFace(){
+  const f=$('map-face');if(!f)return;
+  f.classList.toggle('hasmate',!!save.companion);
+  f.innerHTML=save.companion?mateHTML(true):spr('fox0',4);
+}
+/* 答对题给伙伴涨成长；跨过门槛就长大一阶。
+   横幅不再定时自己收：要孩子点一下「我知道了」才关，免得还没看清就消失。
+   （.growup 整条 pointer-events:none 不挡页面，只有卡片自己可点） */
 let growTimer=null;
 function celebrateGrow(id,before,after){
   const el=$('growup');if(!el)return;
+  clearTimeout(growTimer);growTimer=null;
   const g=growOf(id),nx=STAGES[after+1];
-  el.innerHTML=`<div class="growup-card pxbox"><b>长大啦！</b><div class="growup-row">${mateSprite(id,before,3)}<span class="growup-arrow">▶</span>${mateSprite(id,after,5)}</div><div class="growup-txt">「${mateName()}」从「${STAGES[before].name}」长成「${STAGES[after].name}」</div><div class="growup-txt small">${nx?`再答对 ${nx.need-g} 题就是「${nx.name}」`:'已经到最高阶啦'}</div></div>`;
+  el.innerHTML=`<div class="growup-card pxbox"><b>长大啦！</b><div class="growup-row">${mateSprite(id,before,3)}<span class="growup-arrow">▶</span>${mateSprite(id,after,5)}</div><div class="growup-txt">「${mateName()}」从「${STAGES[before].name}」长成「${STAGES[after].name}」</div><div class="growup-txt small">${nx?`再答对 ${nx.need-g} 题就是「${nx.name}」`:'已经到最高阶啦'}</div><button type="button" id="grow-ok" class="pbtn mint sm">我知道了</button></div>`;
   el.classList.remove('hidden');
-  clearTimeout(growTimer);growTimer=setTimeout(()=>el.classList.add('hidden'),2600);
+  const btn=el.querySelector?el.querySelector('#grow-ok'):null;
+  if(btn)btn.onclick=()=>{sfx('click');el.classList.add('hidden')};
 }
 function addGrow(n){
   if(!save.companion)return;
@@ -3055,7 +3124,7 @@ function openMateSwitch(id){
     <h2>换「${newC[1]}」当同伴吗？</h2>
     <p>现在带着的是「${curName}」，已经攒了 <b>${curG} 题</b>（${STAGES[stageOf(curG)].name} ${growText(curId)}）。</p>
     <p>${newG===0?`新伙伴「${newC[1]}」要从 <b>0 题</b> 开始，一题一题重新攒。`:`「${newC[1]}」以前攒过 <b>${newG} 题</b>，这次从 ${newG} 题接着长。`}</p>
-    <p class="warn">每只伙伴的成长各攒各的：现在这只攒的 ${curG} 题不会带过去，留在它自己身上，换回来还在。</p>
+    <p class="warn">每只伙伴的成长各攒各的、谁都不会清零：现在这只攒的 ${curG} 题留在它自己身上，换回来接着长；已经满级（${STAGES[STAGES.length-1].name} ${STAGES[STAGES.length-1].need}/${STAGES[STAGES.length-1].need}）的也一直满级。</p>
     <div class="matedlg-btns"><button type="button" id="mate-switch-ok" class="pbtn mint">换它当同伴</button><button type="button" id="mate-switch-no" class="pbtn ghost">先不换</button></div>
   </div>`;
   d.classList.remove('hidden');sfx('click');
@@ -3067,6 +3136,11 @@ function setCompanion(id,force){
   if(id&&save.companion&&save.companion!==id&&!force){openMateSwitch(id);return}
   hideMateDialog();
   save.companion=(save.companion===id)?'':id;persist();sfx(save.companion?'star':'click');
+  /* 换了同伴，页头、首页账号名上、答题页三处头像立刻跟着换，不用等下一次进关。
+     这里只重画头像：不能调 renderMap()，它是「回首页」出口，会把正在看的图鉴／设置页关掉。 */
+  paintStatic();
+  mapFace();
+  setMascot(($('mascot-msg')||{}).textContent||'','🦊');
   renderAlbum();
 }
 function renderAlbum(){
@@ -3092,7 +3166,7 @@ function startReview(){
 }
 function renderReview(){
   hideActions();
-  ['st1','st2','st3'].forEach(id=>$(id).classList.remove('on'));
+  ['st1','st2','st3'].forEach(id=>$(id).classList.remove('on','go'));
   const ch=CH[state.chapter-1],pick=pickReview(ch,state.level),form=pick.form;
   state.items=[pick];
   $('quest-head').innerHTML=`<span class="hico">${spr('chest',2)}</span><h2>涨潮啦 · 打开宝箱 <span class="small">（${LV[state.level]}）</span></h2>`;
@@ -3153,12 +3227,32 @@ $('map').addEventListener('click',e=>{const b=e.target.closest('[data-ch]');if(b
 $('quest').addEventListener('click',e=>{const b=e.target.closest('[data-key]');if(b)typeKey(b.dataset.key,b)});
 $('diffbar').addEventListener('click',e=>{const b=e.target.closest('[data-lvl]');if(!b)return;state.level=+b.dataset.lvl;save.level=state.level;persist();renderDiff();renderStats();renderAccounts()});
 $('denbar').addEventListener('click',e=>{const b=e.target.closest('[data-den]');if(!b)return;sfx('click');setDensity(b.dataset.den)});
-/* 「确定」「要一个提示」是跟着题目重新画的（见 keypadHTML），每次画完由 wireKeys 挂事件；这里只在它们已经存在时才挂 */
+$('stybar').addEventListener('click',e=>{const b=e.target.closest('[data-sty]');if(!b)return;sfx('click');setStyle(b.dataset.sty)});
+/* 「确定」跟着题目重新画，每次画完由 wireKeys 挂事件；「要一个提示」2026-12-28 起是静态按钮（在下面按钮排、不跟键盘重画），启动那次 wireKeys 挂上就够了 */
 {const cb=$('btn-check');if(cb)cb.onclick=check}
-/* 学页只有一步：看完例 1 直接去练（原来那步「判断哪句话对」，答案就在上一屏，是走过场，去掉了） */
+/* 步骤签往回切（2026-12-28 本人：②练、③过关都允许切回①学）。往回看不丢进度：
+   ②练→①学，学完「回去接着练」停在同一道题；③过关→①学，可以「回去看过关」（结果原样），也可以点②再练一遍（同「再练一次」那条路，不会双记星）。不往前跳、不跳过没走过的步。 */
+function stepChip(i){
+  if(state.view!=='quest'||state.kind!=='quest')return;
+  const cur=state.step,from=state.stepFrom;
+  if(i===cur)return;
+  if(i===0){if(cur===1||cur===2){sfx('click');state.stepFrom=cur;state.step=0;renderStep()}return}
+  if(i===1){
+    if(cur===0&&from===1){sfx('click');state.stepFrom='';state.step=1;renderStep();return}
+    if((cur===0&&from===2)||cur===2){sfx('click');state.stepFrom='';startQuest(state.chapter);state.step=1;state.pos=0;state.mistakes=0;renderStep();return}
+    return;
+  }
+  if(i===2&&cur===0&&from===2){sfx('click');state.stepFrom='';state.step=2;renderStep()}
+}
+['st1','st2','st3'].forEach((id,i)=>$(id).addEventListener('click',()=>stepChip(i)));
+/* 学页只有一步：看完例 1 直接去练（原来那步「判断哪句话对」，答案就在上一屏，是走过场，去掉了）。
+   从②练／③过关切回来看的时候，按钮变成「回去接着练／回去看过关」，进度原样。 */
 $('btn-learn').onclick=()=>{
   sfx('click');
-  if(state.step===0){state.step=1;state.pos=0;renderStep()}
+  if(state.step===0){
+    if(state.stepFrom){state.step=state.stepFrom;state.stepFrom='';renderStep();return}
+    state.step=1;state.pos=0;renderStep()
+  }
 };
 $('btn-retry').onclick=()=>{
   const ch=CH[state.chapter-1],old=state.items[state.pos],key=seenKey(ch,state.level),seen=seenList(key);let it=null;
@@ -3319,10 +3413,10 @@ function runSelfTest(){
 /* ---------- 开机：把固定位置的像素画放进页面（图鉴、保底、同伴三个存档字段在壳的开头已经补好） ---------- */
 function paintStatic(){
   const put=(id,html)=>{const e=$(id);if(e)e.innerHTML=html};
-  put('logo-fox',spr('fox0',4));put('map-face',spr('fox0',4));
+  put('logo-fox',avatarSprite(4));mapFace();
   put('btn-parent-back',spr('back',2)+' 返回地图');put('btn-close',spr('close',2));
   put('btn-pad',spr('pencil',2)+' 草稿纸');put('btn-back',spr('back',2)+' 返回地图');
-  paintSound();paintDensity();
+  paintSound();paintDensity();paintStyle();
 }
 loadProfiles();
 migrateCards();loadGradeState(activeGrade());   /* 1–6 年级题库按账号年级切换；老存档先清掉 8 张旧卡再重抽 */
