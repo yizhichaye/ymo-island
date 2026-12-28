@@ -334,7 +334,7 @@ html[data-theme="dark"] #pad{background:#0b1824}
     <div id="account-box" class="accbox"></div>
     <div class="wbstat" id="wb-stat"></div>
     <div class="tip" id="parent-tip"></div>
-    <p class="small" id="parent-note">三年级 24 个知识点（课本为主，含 6 个浅奥专题）。星星只给「不看例题、不要提示、没有答错」的一次全对，一天最多一颗；三个不同日子各拿一颗才算「已掌握」。宝箱：练过的关到了复习日就漂来一个宝箱，每个宝箱只答 1 道题，答对就开；哪天漂来会写在地图每一关上。</p>
+    <p class="small" id="parent-note">三年级 30 个知识点（课本为主，另含浅奥与 YMO 专题）。星星只给「不看例题、不要提示、没有答错」的一次全对，一天最多一颗；三个不同日子各拿一颗才算「已掌握」。宝箱：练过的关到了复习日就漂来一个宝箱，每个宝箱只答 1 道题，答对就开；哪天漂来会写在地图每一关上。</p>
   </section>
 
     <div class="mapbar">
@@ -611,7 +611,7 @@ const gF=q=>(q.match(/\d+\/\d+/g)||[]).map(s=>s.split('/').map(Number));
 const fmt1=x=>(x/10).toFixed(1);
 const pk=(r,a,lv)=>a[Math.min(lv,3)-1];
 function mkCh(o){
-  const ch={name:o.n,kp:o.kp,icon:o.ic||'✏',why:o.w,no:o.no,F:o.F,dec:!!o.dec,fam:o.fam||''};
+  const ch={name:o.n,kp:o.kp,icon:o.ic||'✏',why:o.w,no:o.no,F:o.F,dec:!!o.dec,fam:o.fam||'',tag:o.tag||''};
   ch.ex=function(it){return o.ex(it)};
   ch.demo=function(){const it=ch.F[0](rng(12345),1);const e=ch.ex({q:it.q,a:it.a,form:0,lv:1,why:ch.why});return{q:it.q,steps:e.steps}};
   return ch;
@@ -780,10 +780,10 @@ function fPoly(c){
       if(it.form===1){
         if(sh==='tri'){const S=n[0],a=n[1],p=S*2,h=p/a;return{vid:'ar',steps:[`${S} × 2 = ${p}`,`${p} ÷ ${a} = ${h}`],done:h}}
         if(sh==='para'){const S=n[0],a=n[1],h=S/a;return{vid:'ar',steps:[`${S} ÷ ${a} = ${h}`],done:h}}
-        const S=n[0],a=n[1],b=n[2],s=a+b,p=S*2,h=p/s;return{vid:'ar',steps:[`${a} + ${b} = ${s}`,`${S} × 2 = ${p}`,`${p} ÷ ${s} = ${h}`],done:h}}
+        const S=n[0],a=n[1],b=n[2],s=a+b,p=S*2,h=p/s;return{vid:'ar',steps:[`先算上底加下底：${a} + ${b}`,`${S} × 2 = ${p}`,`${p} ÷ ${s} = ${h}`],done:h}}
       if(sh==='tri'){const a=n[0],h=n[1],p=a*h,ans=p/2;return{vid:'ar',steps:[`${a} × ${h} = ${p}`,`${p} ÷ 2 = ${ans}`],done:ans}}
       if(sh==='para'){const a=n[0],h=n[1],ans=a*h;return{vid:'ar',steps:[`${a} × ${h} = ${ans}`],done:ans}}
-      const a=n[0],b=n[1],h=n[2],s=a+b,p=s*h,ans=p/2;return{vid:'ar',steps:[`${a} + ${b} = ${s}`,`${s} × ${h} = ${p}`,`${p} ÷ 2 = ${ans}`],done:ans}}});
+      const a=n[0],b=n[1],h=n[2],s=a+b,p=s*h,ans=p/2;return{vid:'ar',steps:[`先算上底加下底：${a} + ${b}`,`${s} × ${h} = ${p}`,`${p} ÷ 2 = ${ans}`],done:ans}}});
 }
 function fVolBox(c){
   return mkCh({...c,fam:'volbox',
@@ -833,7 +833,7 @@ function fFracApply(c){
      (r,lv)=>{const d=r.i(...pk(r,c.D,lv)),b=r.i(1,d-1),u=r.i(...pk(r,c.K,lv)),whole=d*u;return{q:`一个数的 ${b}/${d} 是 ${b*u}，这个数是多少？`,a:whole}},
      (r,lv)=>{const d=r.i(...pk(r,c.D,lv)),b=r.i(1,d-1),u=r.i(...pk(r,c.K,lv)),whole=d*u;return{q:`一本书有 ${whole} 页，小明读了它的 ${b}/${d}，读了多少页？`,a:b*u}}
     ],
-    ex:it=>{const n=gN(it.q);if(it.form===1){const [b,d,part]=n,u=part/b,whole=u*d;return{vid:'fa2',steps:[`${part} ÷ ${b} = ${u}`,`${u} × ${d} = ${whole}`],done:whole}}const whole=n[0],b=n[1],d=n[2],u=whole/d,ans=u*b;return{vid:'fa2',steps:[`${whole} ÷ ${d} = ${u}`,`${u} × ${b} = ${ans}`],done:ans}}});
+    ex:it=>{const n=gN(it.q);if(it.form===1){const [b,d,part]=n,u=part/b,whole=u*d;return{vid:'fa2',steps:[`${part} ÷ ${b} = ${u}`,`${u} × ${d} = ${whole}`],done:whole}}const whole=n[0],b=n[1],d=n[2],u=whole/d,ans=u*b;return{vid:'fa2',steps:[`先平均分成 ${d} 份：${whole} ÷ ${d}`,`${u} × ${b} = ${ans}`],done:ans}}});
 }
 function fPercent(c){
   const g=(r,lv)=>{const b=r.i(...pk(r,c.B,lv));let base=100;while(100%base)base--;const gcdp=(x,y)=>{while(y){const t=x%y;x=y;y=t}return x};base=100/gcdp(b,100);const k=r.i(...pk(r,c.K,lv));return [b,base*k]};
@@ -853,7 +853,7 @@ function fRatio(c){
      (r,lv)=>{let [r1,r2,u]=g(r,lv);if(r2<=r1){const t=r1;r1=r2;r2=t}const T=(r1+r2)*u;return{q:`把 ${T} 按 ${r1}:${r2} 分给两个人，第二个人比第一个人多多少？`,a:(r2-r1)*u}},
      (r,lv)=>{const [r1,r2,u]=g(r,lv),T=(r1+r2)*u;return{q:`果园里有 ${T} 棵果树，苹果树与梨树的棵数比是 ${r1}:${r2}，苹果树有多少棵？`,a:r1*u}}
     ],
-    ex:it=>{const [T,r1,r2]=gN(it.q),s=r1+r2,u=T/s;if(it.form===1){const d=r2-r1,ans=u*d;return{vid:'rt',steps:[`${r1} + ${r2} = ${s}`,`${T} ÷ ${s} = ${u}`,`${r2} − ${r1} = ${d}`,`${u} × ${d} = ${ans}`],done:ans}}const ans=u*r1;return{vid:'rt',steps:[`${r1} + ${r2} = ${s}`,`${T} ÷ ${s} = ${u}`,`${u} × ${r1} = ${ans}`],done:ans}}});
+    ex:it=>{const [T,r1,r2]=gN(it.q),s=r1+r2,u=T/s;if(it.form===1){const d=r2-r1,ans=u*d;return{vid:'rt',steps:[`先求总份数：${r1} + ${r2}`,`${T} ÷ ${s} = ${u}`,`${r2} − ${r1} = ${d}`,`${u} × ${d} = ${ans}`],done:ans}}const ans=u*r1;return{vid:'rt',steps:[`先求总份数：${r1} + ${r2}`,`${T} ÷ ${s} = ${u}`,`${u} × ${r1} = ${ans}`],done:ans}}});
 }
 function fCircle(c){
   const ar=c.mode==='area',R=c.R;
@@ -881,7 +881,7 @@ function fVolume3(c){
      (r,lv)=>{const x=r.i(...pk(r,R,lv)),h=r.i(...pk(r,R,lv)),S=3*x*x,ans=cone?S*h/3:S*h;return cone?{q:`一个圆锥的底面积是 ${S} 平方厘米，高是 ${h} 厘米，体积是多少立方厘米？`,a:ans}:{q:`一个圆柱的底面积是 ${S} 平方厘米，高是 ${h} 厘米，体积是多少立方厘米？`,a:ans}},
      (r,lv)=>{const x=r.i(...pk(r,R,lv)),h=r.i(...pk(r,R,lv)),base=3*x*x,ans=cone?base*h/3:base*h;return cone?{q:`一个圆锥形沙堆，底面半径是 ${x} 米，高是 ${h} 米，π 取 3，体积是多少立方米？`,a:ans}:{q:`一个圆柱形水桶，底面半径是 ${x} 分米，高是 ${h} 分米，π 取 3，容积是多少立方分米？`,a:ans}}
     ],
-    ex:it=>{const n=gN(it.q);if(it.form===1){const S=n[0],h=n[1];if(cone){const p=S*h,ans=p/3;return{vid:'v3',steps:[`${S} × ${h} = ${p}`,`${p} ÷ 3 = ${ans}`],done:ans}}const ans=S*h;return{vid:'v3',steps:[`${S} × ${h} = ${ans}`],done:ans}}const x=n[0],h=n[1],base=3*x*x;if(cone){const p=base*h,ans=p/3;return{vid:'v3',steps:[`3 × ${x} × ${x} = ${base}`,`${base} × ${h} = ${p}`,`${p} ÷ 3 = ${ans}`],done:ans}}const ans=base*h;return{vid:'v3',steps:[`3 × ${x} × ${x} = ${base}`,`${base} × ${h} = ${ans}`],done:ans}}});
+    ex:it=>{const n=gN(it.q);if(it.form===1){const S=n[0],h=n[1];if(cone){const p=S*h,ans=p/3;return{vid:'v3',steps:[`${S} × ${h} = ${p}`,`${p} ÷ 3 = ${ans}`],done:ans}}const ans=S*h;return{vid:'v3',steps:[`${S} × ${h} = ${ans}`],done:ans}}const x=n[0],h=n[1],base=3*x*x;if(cone){const p=base*h,ans=p/3;return{vid:'v3',steps:[`先算底面积：3 × ${x} × ${x}`,`${base} × ${h} = ${p}`,`${p} ÷ 3 = ${ans}`],done:ans}}const ans=base*h;return{vid:'v3',steps:[`先算底面积：3 × ${x} × ${x}`,`${base} × ${h} = ${ans}`],done:ans}}});
 }
 function fScale(c){
   const g=(r,lv,k)=>{const arr=pk(r,c.B,lv),b=arr[r.i(0,arr.length-1)],a=r.i(...pk(r,k,lv));return [a,b]};
@@ -906,6 +906,598 @@ function fNeg(c){
     ex:it=>{const n=gN(it.q),ans=Math.min(n[0],n[1]);return{vid:'neg',steps:['负数比大小：离 0 越近的负数越大',`${n[0]} 和 ${n[1]} 中，离 0 更近的是 ${ans}`],done:ans}}});
 }
 
+/* ===== YMO 对标补强（2026-12-27 WB 第六批）：课内缺口 + 世少赛/YMO 核心专题 =====
+   依然全部在题目定义区、走同一台发动机；每章带 tag：'课内' 或 'YMO'。 */
+function fNumPlace(c){
+  const big=c.kind==='d4';
+  const g4=(r,lv)=>{const x=r.i(...pk(r,c.T,lv)),y=r.i(1,9),z=r.i(1,9),w=r.i(1,9);return [x,1000*x+100*y+10*z+w,y,z,w]};
+  return mkCh({...c,fam:'numplace',
+    F:[
+     (r,lv)=>{if(!big){const n=r.i(...pk(r,c.T,lv));return{q:`${Math.floor(n/10)} 个十和 ${n%10} 个一合起来是多少？`,a:n}}const [x,n,y,z,w]=g4(r,lv);return{q:`${x} 个千、${y} 个百、${z} 个十和 ${w} 个一合起来是多少？`,a:n}},
+     (r,lv)=>{if(!big){const n=r.i(...pk(r,c.T,lv)),t=r.i(0,1)===0;return{q:`${n} 的${t?'十':'个'}位上是几？`,a:t?Math.floor(n/10):n%10}}const [x,n,y,z,w]=g4(r,lv),p=r.i(0,2),dd=[x,y,z][p];return{q:`${n} 的${['千','百','十'][p]}位上是几？`,a:dd}},
+     (r,lv)=>{if(!big){const n=r.i(...pk(r,c.T,lv));return{q:`小明有 ${n} 颗糖，每 10 颗装一袋，能装满几袋？`,a:Math.floor(n/10)}}const n=g4(r,lv)[1];return{q:`${n} 最接近的整百数是多少？`,a:Math.round(n/100)*100}}
+    ],
+    ex:it=>{
+      if(!big){
+        if(it.form===0){const m=it.q.match(/(\d+) 个十和 (\d+) 个一/),t=+m[1],o=+m[2],p=t*10,a=p+o;return{vid:'np',steps:[`先想十位：${t} 个十就是 ${t} 个 10 相加`,`${p} + ${o} = ${a}`],done:a}}
+        if(it.form===1){const n=+it.q.match(/^(\d+)/)[1],ten=it.q.includes('十位'),a=ten?Math.floor(n/10):n%10;return{vid:'np',steps:[`从右往左数：第一位是个位，第二位是十位`,`${n} 的${ten?'十':'个'}位上是 ${a}`],done:a}}
+        const v=+it.q.match(/有 (\d+) 颗糖/)[1],q=Math.floor(v/10);return{vid:'np',steps:[`每 10 颗装一袋，就是看 ${v} 里面有几个 10`,`10 × ${q} = ${q*10}，再装就超过 ${v} 了`,`所以能装满 ${q} 袋`],done:q}
+      }
+      if(it.form===0){const m=it.q.match(/(\d+) 个千、(\d+) 个百、(\d+) 个十和 (\d+) 个一/),x=+m[1],y=+m[2],z=+m[3],w=+m[4],p=x*1000,rest=y*100+z*10+w,a=p+rest;return{vid:'np2',steps:[`${x} 个千是 ${x} × 1000 = ${p}`,`${y} 个百、${z} 个十和 ${w} 个一合起来是 ${rest}`,`${p} + ${rest} = ${a}`],done:a}}
+      if(it.form===1){const m=it.q.match(/^(\d+) 的(千|百|十)位/),n=+m[1],pos=['千','百','十'].indexOf(m[2]),a=Math.floor(n/Math.pow(10,3-pos))%10;return{vid:'np2',steps:[`把 ${n} 从右往左按 个、十、百、千 对齐`,`看${m[2]}位上的数字，就是 ${a}`],done:a}}
+      const n=+it.q.match(/^(\d+) 最接近/)[1],z=Math.floor(n/10)%10,a=Math.round(n/100)*100;return{vid:'np2',steps:[`看十位上的数字：${n} 的十位是 ${z}`,z>=5?'十位满 5，向百位进 1，十位和个位都写成 0':'十位不满 5，直接把十位和个位写成 0',`所以是 ${a}`],done:a}
+    }});
+}
+function fShape(c){
+  const bodies=[['长方体','面',6],['长方体','顶点',8],['长方体','棱',12],['正方体','面',6],['正方体','顶点',8],['正方体','棱',12]];
+  const planes=[['长方形','直角',4],['正方形','边',4],['三角形','直角',1],['长方形','边',4],['正方形','直角',4],['三角形','边',3]];
+  return mkCh({...c,fam:'shape',
+    F:[
+     (r,lv)=>{const b=bodies[r.i(...pk(r,c.I,lv))];return{q:`一个${b[0]}有几个${b[1]}？`,a:b[2]}},
+     (r,lv)=>{const b=planes[r.i(...pk(r,c.I,lv))];return{q:`一个${b[0]}有几个${b[1]}？`,a:b[2]}},
+     (r,lv)=>{const n=r.i(...pk(r,c.N,lv)),sq=r.i(0,1)===0,per=sq?4:3;return{q:`用同样长的小棒摆 ${n} 个${sq?'正方形':'三角形'}（彼此不共用边），一共需要多少根小棒？`,a:per*n}}
+    ],
+    ex:it=>{
+      if(it.form<2){const m=it.q.match(/一个(长方体|正方体|长方形|正方形|三角形)有几个(面|顶点|棱|直角|边)/),o=m[1],k=m[2],box=it.form===0?bodies:planes,b=box.find(q=>q[0]===o&&q[1]===k);return{vid:'sh'+it.form,steps:[`${o}的${k}数：${b[2]}`],done:b[2]}}
+      const m=it.q.match(/摆 (\d+) 个(正方形|三角形)/),n=+m[1],per=m[2]==='正方形'?4:3,a=per*n;return{vid:'sh2',steps:[`一个${m[2]}要用 ${per} 根小棒`,`${per} × ${n} = ${a}`],done:a}
+    }});
+}
+function fCountSeg(c){
+  return mkCh({...c,fam:'countseg',
+    F:[
+     (r,lv)=>{const n=r.i(...pk(r,c.N,lv));return{q:`一条直线上有 ${n} 个点，每两个点之间连一条线段，一共有多少条线段？`,a:n*(n-1)/2}},
+     (r,lv)=>{const n=r.i(...pk(r,c.N,lv));return{q:`从一点引出 ${n} 条射线，每两条射线夹成一个角，一共有多少个角？`,a:n*(n-1)/2}},
+     (r,lv)=>{const n=r.i(...pk(r,c.N,lv));return{q:`${n} 个小朋友，每两人握一次手，一共握多少次手？`,a:n*(n-1)/2}}
+    ],
+    ex:it=>{const n=+it.q.match(/\d+/)[0],a=n*(n-1)/2;return{vid:'cs',steps:[`每两个点（或每两个人）配一次：第 1 个能和后面 ${n-1} 个配，第 2 个能和后面 ${n-2} 个配，一直加到 1`,`也可以直接用公式：${n} × ${n-1} ÷ 2 = ${a}`],done:a}}});
+}
+function fInterval(c){
+  return mkCh({...c,fam:'interval',
+    F:[
+     (r,lv)=>{const f=r.i(...pk(r,c.F,lv)),s=r.i(...pk(r,c.S,lv));return{q:`小红家住在 ${f} 楼，每上一层楼要走 ${s} 级台阶。她从 1 楼回到家要走多少级台阶？`,a:(f-1)*s}},
+     (r,lv)=>{const n=r.i(...pk(r,c.N,lv)),m=r.i(...pk(r,c.M,lv));return{q:`一根木头锯成 ${n} 段，每锯一次要 ${m} 分钟，一共要锯多少分钟？`,a:(n-1)*m}},
+     (r,lv)=>{const f1=r.i(...pk(r,c.F1,lv)),k=r.i(1,3),f2=f1+k,u=r.i(...pk(r,c.U,lv)),t1=u*(f1-1);return{q:`小华从 1 楼走到 ${f1} 楼用了 ${t1} 分钟。照这样，他从 1 楼走到 ${f2} 楼要用多少分钟？`,a:u*(f2-1)}}
+    ],
+    ex:it=>{
+      if(it.form===0){const m=it.q.match(/住在 (\d+) 楼，.*?要走 (\d+) 级/),f=+m[1],s=+m[2],a=(f-1)*s;return{vid:'iv',steps:[`从 1 楼到 ${f} 楼，只上了 ${f} − 1 层`,`${f} − 1 = ${f-1}`,`${f-1} × ${s} = ${a}`],done:a}}
+      if(it.form===1){const m=it.q.match(/锯成 (\d+) 段，每锯一次要 (\d+) 分钟/),n=+m[1],mm=+m[2],a=(n-1)*mm;return{vid:'iv2',steps:[`锯成 ${n} 段，只要锯 ${n} − 1 次`,`${n} − 1 = ${n-1}`,`${n-1} × ${mm} = ${a}`],done:a}}
+      const m=it.q.match(/从 1 楼走到 (\d+) 楼用了 (\d+) 分钟。.*?走到 (\d+) 楼/),f1=+m[1],t1=+m[2],f2=+m[3],u=t1/(f1-1),a=u*(f2-1);return{vid:'iv3',steps:[`先求上一层楼要多久：${t1} ÷ ${f1-1} = ${u}`,`从 1 楼到 ${f2} 楼要上 ${f2} − 1 层`,`${f2} − 1 = ${f2-1}`,`${u} × ${f2-1} = ${a}`],done:a}
+    }});
+}
+function fTransfer(c){
+  return mkCh({...c,fam:'transfer',
+    F:[
+     (r,lv)=>{const a=r.i(...pk(r,c.A,lv)),k=r.i(...pk(r,c.K,lv));return{q:`甲有 ${a} 个苹果，乙给甲 ${k} 个后两人一样多，乙原来有多少个苹果？`,a:a+2*k}},
+     (r,lv)=>{const a=r.i(...pk(r,c.A,lv)),k=r.i(...pk(r,c.K,lv)),b=a+2*k;return{q:`甲有 ${a} 个苹果，乙有 ${b} 个苹果，乙给甲几个后两人一样多？`,a:k}},
+     (r,lv)=>{const k=r.i(...pk(r,c.K,lv));return{q:`甲给乙 ${k} 颗糖后两人一样多，甲原来比乙多几颗糖？`,a:2*k}}
+    ],
+    ex:it=>{
+      if(it.form===0){const m=it.q.match(/甲有 (\d+) 个.*?给甲 (\d+) 个/),a=+m[1],k=+m[2],ans=a+2*k;return{vid:'tf',steps:[`乙少了 ${k} 个、甲多了 ${k} 个后一样多，说明乙原来比甲多 2 个 ${k}`,`${k} × 2 = ${2*k}`,`${a} + ${2*k} = ${ans}`],done:ans}}
+      if(it.form===1){const m=it.q.match(/甲有 (\d+) 个.*?乙有 (\d+) 个/),a=+m[1],b=+m[2],d=b-a,ans=d/2;return{vid:'tf2',steps:[`乙比甲多：${b} − ${a} = ${d}`,`把多出来的平均分：${d} ÷ 2 = ${ans}`],done:ans}}
+      const k=+it.q.match(/给乙 (\d+) 颗/)[1],ans=2*k;return{vid:'tf3',steps:[`甲少了 ${k} 颗、乙多了 ${k} 颗后一样多，说明甲原来多出的部分是两个 ${k}`,`${k} × 2 = ${ans}`],done:ans}
+    }});
+}
+function fWrongOp(c){
+  const rngD=(r,lv,lim)=>{let d=r.i(1,...pk(r,c.D,lv));if(lim&&d>lim)d=Math.max(1,lim);return d};
+  return mkCh({...c,fam:'wrongop',
+    F:[
+     (r,lv)=>{const b=r.i(...pk(r,c.B,lv)),x=r.i(...pk(r,c.X,lv)),big=r.i(0,1)===0,d=big?rngD(r,lv):rngD(r,lv,x-1),y=big?x+d:x-d;return{q:`小马虎做加法时，把一个加数 ${x} 看成了 ${y}，结果得到 ${b+y}。正确的结果是多少？`,a:b+x}},
+     (r,lv)=>{const A=r.i(...pk(r,c.A,lv)),m=rngD(r,lv),dirUp=r.i(0,1)===0&&A+m<=120,B=dirUp?A+m:(A-m>A-30?A-m:A+m),d=r.i(2,Math.min(B-1,30));return{q:`小马虎做减法时，把被减数 ${A} 看成了 ${B}，结果得到 ${B-d}。正确的结果是多少？`,a:A-d}},
+     (r,lv)=>{const M=r.i(...pk(r,c.A,lv)),m=r.i(...pk(r,c.X,lv));let n=m;for(let t=0;t<12&&n===m;t++)n=r.i(2,9);if(n===m)n=m===9?8:9;return{q:`小马虎做减法时，把减数 ${m} 看成了 ${n}，结果得到 ${M-n}。正确的结果是多少？`,a:M-m}}
+    ],
+    ex:it=>{
+      if(it.form===0){const m=it.q.match(/加数 (\d+) 看成了 (\d+)，结果得到 (\d+)/),x=+m[1],y=+m[2],W=+m[3];if(y>x){const d=y-x;return{vid:'wo',steps:['先看加数看大了还是看小了',`把加数看大了 ${y} − ${x} = ${d}，和也变大了 ${d}`,`从错误结果里把这个多出来的减去：${W} − ${d} = ${W-d}`],done:W-d}}const d=x-y;return{vid:'wo',steps:['先看加数看大了还是看小了',`把加数看小了 ${x} − ${y} = ${d}，和也变小了 ${d}`,`把少算的加回去：${W} + ${d} = ${W+d}`],done:W+d}}
+      if(it.form===1){const m=it.q.match(/被减数 (\d+) 看成了 (\d+)，结果得到 (\d+)/),A=+m[1],B=+m[2],W=+m[3];if(B>A){const d=B-A;return{vid:'wo2',steps:['先看被减数看大了还是看小了',`被减数看大了 ${B} − ${A} = ${d}，差也变大了 ${d}`,`${W} − ${d} = ${W-d}`],done:W-d}}const d=A-B;return{vid:'wo2',steps:['先看被减数看大了还是看小了',`被减数看小了 ${A} − ${B} = ${d}，差也变小了 ${d}`,`${W} + ${d} = ${W+d}`],done:W+d}}
+      const m=it.q.match(/减数 (\d+) 看成了 (\d+)，结果得到 (\d+)/),mm=+m[1],n=+m[2],W=+m[3];if(n>mm){const d=n-mm;return{vid:'wo3',steps:['先看减数看大了还是看小了',`减数看大了 ${n} − ${mm} = ${d}，多减了 ${d}，差就少了 ${d}`,`把多减的加回去：${W} + ${d} = ${W+d}`],done:W+d}}const d=mm-n;return{vid:'wo3',steps:['先看减数看大了还是看小了',`减数看小了 ${mm} − ${n} = ${d}，少减了 ${d}，差就多了 ${d}`,`把多出来的减掉：${W} − ${d} = ${W-d}`],done:W-d}}
+    });
+}
+function fSum(c){
+  const gen=(r,lv)=>{const s=r.i(...pk(r,c.S,lv)),d=r.i(...pk(r,c.D,lv)),n=r.i(...pk(r,c.N,lv)),arr=[];for(let i=0;i<n;i++)arr.push(s+i*d);return [s,d,n,arr]};
+  return mkCh({...c,fam:'sum',
+    F:[
+     (r,lv)=>{const [s,d,n,arr]=gen(r,lv);return{q:`计算：${arr.join(' + ')} = ？`,a:n*(2*s+(n-1)*d)/2}},
+     (r,lv)=>{const n=r.i(...pk(r,c.M,lv));return{q:`计算：1 + 2 + 3 + … + ${n} = ？`,a:n*(n+1)/2}},
+     (r,lv)=>{const [s,d,n]=gen(r,lv);return{q:`从 ${s} 开始，每次加 ${d}，一共 ${n} 个数，这些数的和是多少？`,a:n*(2*s+(n-1)*d)/2}}
+    ],
+    ex:it=>{
+      if(it.form===0){const ns=gN(it.q),d=ns[1]-ns[0],n=ns.length,first=ns[0],last=ns[n-1],s2=first+last,a=n*s2/2;return{vid:'sm',steps:[`差都是 ${d}，一共有 ${n} 个数`,`首项加末项：${first} + ${last} = ${s2}`,`${s2} × ${n} ÷ 2 = ${a}`],done:a}}
+      if(it.form===1){const n=+it.q.match(/… \+ (\d+)/)[1],s2=n+1,a=n*s2/2;return{vid:'sm2',steps:[`首项加末项：1 + ${n} = ${s2}`,`一共有 ${n} 个数`,`${s2} × ${n} ÷ 2 = ${a}`],done:a}}
+      const m=it.q.match(/从 (\d+) 开始，每次加 (\d+)，一共 (\d+) 个数/),s=+m[1],d=+m[2],n=+m[3],last=s+(n-1)*d,s2=s+last,a=n*s2/2;return{vid:'sm3',steps:[`末项：${d} × ${n-1} = ${(n-1)*d}`,`${s} + ${(n-1)*d} = ${last}`,`首项加末项：${s} + ${last} = ${s2}`,`${s2} × ${n} ÷ 2 = ${a}`],done:a}
+    }});
+}
+function fSumDiff(c){
+  const g=(r,lv)=>{const small=r.i(...pk(r,c.L,lv)),d=r.i(...pk(r,c.D,lv));return [small,d,2*small+d]};
+  return mkCh({...c,fam:'sumdiff',
+    F:[
+     (r,lv)=>{const [small,d,S]=g(r,lv);return{q:`两个数的和是 ${S}，差是 ${d}，较大的数是多少？`,a:small+d}},
+     (r,lv)=>{const [small,d,S]=g(r,lv);return{q:`两个数的和是 ${S}，差是 ${d}，较小的数是多少？`,a:small}},
+     (r,lv)=>{const [small,d,S]=g(r,lv);return{q:`小明和小红共有 ${S} 张卡片，小明比小红多 ${d} 张，小明有多少张？`,a:small+d}}
+    ],
+    ex:it=>{const m=it.q.match(/和是 (\d+)，差是 (\d+)/)||it.q.match(/共有 (\d+) 张.*?多 (\d+) 张/),S=+m[1],d=+m[2],big=it.form===0||it.form===2,ans=big?(S+d)/2:(S-d)/2;return{vid:'sd',steps:[`大数 =（和 + 差）÷ 2，小数 =（和 − 差）÷ 2`,big?`(${S} + ${d}) ÷ 2 = ${ans}`:`(${S} − ${d}) ÷ 2 = ${ans}`],done:ans}}});
+}
+function fAge(c){
+  return mkCh({...c,fam:'age',
+    F:[
+     (r,lv)=>{const b=r.i(...pk(r,c.B,lv)),d=r.i(...pk(r,c.D,lv)),a=b+d,n=r.i(2,8);return{q:`今年小明 ${b} 岁，爸爸 ${a} 岁。${n} 年后，爸爸比小明大几岁？`,a:d}},
+     (r,lv)=>{const b=r.i(...pk(r,c.B,lv)),k=r.i(...pk(r,c.K,lv)),a=b*k;return{q:`今年小明 ${b} 岁，妈妈 ${a} 岁。今年妈妈的年龄是小明的几倍？`,a:k}},
+     (r,lv)=>{const b=r.i(...pk(r,c.B,lv)),k=r.i(...pk(r,c.K,lv)),n=r.i(1,6),a=k*b+(k-1)*n;return{q:`今年小明 ${b} 岁，爸爸 ${a} 岁。几年后爸爸的年龄是小明的 ${k} 倍？`,a:n}}
+    ],
+    ex:it=>{
+      if(it.form===0){const m=it.q.match(/小明 (\d+) 岁，爸爸 (\d+) 岁/),b=+m[1],a=+m[2];return{vid:'ag',steps:['两人的年龄差永远不变',`${a} − ${b} = ${a-b}`],done:a-b}}
+      if(it.form===1){const m=it.q.match(/小明 (\d+) 岁，妈妈 (\d+) 岁/),b=+m[1],a=+m[2];return{vid:'ag2',steps:['求一个数是另一个数的几倍用除法',`${a} ÷ ${b} = ${a/b}`],done:a/b}}
+      const m=it.q.match(/小明 (\d+) 岁，爸爸 (\d+) 岁。几年后爸爸的年龄是小明的 (\d+) 倍/),b=+m[1],a=+m[2],k=+m[3],d=a-b,now=(a-b)/(k-1);return{vid:'ag3',steps:[`年龄差不变：${a} − ${b} = ${d}`,`那时爸爸是小明的 ${k} 倍，比小明多 ${k-1} 份`,`${d} ÷ ${k-1} = ${now}`,`那时小明 ${now} 岁，${now} − ${b} = ${now-b} 年后`],done:now-b}
+    }});
+}
+function fPlant(c){
+  return mkCh({...c,fam:'plant',
+    F:[
+     (r,lv)=>{const g=r.i(...pk(r,c.G,lv)),n=r.i(...pk(r,c.N,lv)),L=g*n;return{q:`一条路长 ${L} 米，每隔 ${g} 米种一棵树，两端都种，一共要种多少棵树？`,a:n+1}},
+     (r,lv)=>{const g=r.i(...pk(r,c.G,lv)),n=r.i(...pk(r,c.N,lv)),t=n+1;return{q:`一条路的一侧每隔 ${g} 米种一棵树，两端都种，共种了 ${t} 棵，这条路长多少米？`,a:n*g}},
+     (r,lv)=>{const g=r.i(...pk(r,c.G,lv)),n=r.i(...pk(r,c.N,lv)),L=g*n;return{q:`一个圆形花坛的周长是 ${L} 米，沿着花坛边每隔 ${g} 米放一盆花（首尾相接），一共要放多少盆花？`,a:n}}
+    ],
+    ex:it=>{
+      if(it.form===0){const m=it.q.match(/长 (\d+) 米，每隔 (\d+) 米/),L=+m[1],g=+m[2],n=L/g,a=n+1;return{vid:'pl',steps:[`先求间隔数：${L} ÷ ${g} = ${n}`,`两端都种，棵数比间隔数多 1：${n} + 1 = ${a}`],done:a}}
+      if(it.form===1){const m=it.q.match(/每隔 (\d+) 米种一棵树，两端都种，共种了 (\d+) 棵/),g=+m[1],t=+m[2],n=t-1,a=n*g;return{vid:'pl2',steps:[`两端都种，间隔数比棵数少 1：${t} − 1 = ${n}`,`${n} × ${g} = ${a}`],done:a}}
+      const m=it.q.match(/周长是 (\d+) 米，沿着花坛边每隔 (\d+) 米/),L=+m[1],g=+m[2],a=L/g;return{vid:'pl3',steps:['圆形花坛首尾相接，盆数等于间隔数',`${L} ÷ ${g} = ${a}`],done:a}
+    }});
+}
+function fEuler(c){
+  return mkCh({...c,fam:'euler',
+    F:[
+     (r,lv)=>{const o=2*r.i(...pk(r,c.O,lv));return{q:`一个连通图形上有 ${o} 个奇点，最少要画几笔才能把它画完？`,a:o?o/2:1}},
+     (r,lv)=>{const o=2*r.i(...pk(r,c.O,lv));return{q:`一个连通图形上有 ${o} 个奇点，它能一笔画完吗？能填 1，不能填 0。`,a:o===0||o===2?1:0}},
+     (r,lv)=>{const o=2*r.i(...pk(r,c.O,lv));return{q:`快递员要把一片街区的每条路都走一遍。这个街区有 ${o} 个奇点，他最少要走几趟（每趟是一笔）？`,a:o?o/2:1}}
+    ],
+    ex:it=>{const o=+it.q.match(/有 (\d+) 个奇点/)[1];
+      if(it.form===1){const a=o===0||o===2?1:0;return{vid:'eu2',steps:['能一笔画完的图形，奇点个数只有 0 个或 2 个',`这个图形有 ${o} 个奇点，${a?'能':'不能'}一笔画完`],done:a}}
+      const a=o?o/2:1;return{vid:'eu',steps:o?['能一笔画的图形有 0 个或 2 个奇点；多出来的奇点每 2 个要多画一笔',`${o} ÷ 2 = ${a}`]:['没有奇点，从任意一点出发就能一笔画完','所以最少 1 笔'],done:a}}});
+}
+function fClock(c){
+  const hm=m=>Math.floor(m/60)*100+m%60;
+  return mkCh({...c,fam:'clock',
+    F:[
+     (r,lv)=>{const h1=r.i(...pk(r,c.H,lv)),m1=r.i(...pk(r,c.M,lv)),d=r.i(...pk(r,c.D,lv)),e=h1*60+m1+d;return{q:`小明上午 ${h1} 时 ${m1} 分出发，${Math.floor(e/60)} 时 ${e%60} 分到达。一共经过了多少分钟？`,a:d}},
+     (r,lv)=>{const h=r.i(...pk(r,c.H,lv)),m=r.i(...pk(r,c.M,lv)),d=r.i(...pk(r,c.D,lv));return{q:`现在是 ${h} 时 ${m} 分，${d} 分钟前是几时几分？（用 24 时计时法，写成 9:05 或 905）`,a:hm(h*60+m-d)}},
+     (r,lv)=>{const h=r.i(...pk(r,c.H,lv)),m=r.i(...pk(r,c.M,lv)),d=r.i(...pk(r,c.D,lv));return{q:`现在是 ${h} 时 ${m} 分，再过 ${d} 分钟是几时几分？（用 24 时计时法，写成 9:05 或 905）`,a:hm(h*60+m+d)}}
+    ],
+    ex:it=>{
+      if(it.form===0){const m=it.q.match(/上午 (\d+) 时 (\d+) 分出发，(\d+) 时 (\d+) 分到达/),h1=+m[1],m1=+m[2],h2=+m[3],m2=+m[4],s=h1*60+m1,e=h2*60+m2,a=e-s;return{vid:'ck',steps:[`开始时刻化成分：${h1} × 60 = ${h1*60}`,`${h1*60} + ${m1} = ${s}`,`到达时刻：${h2} × 60 = ${h2*60}`,`${h2*60} + ${m2} = ${e}`,`${e} − ${s} = ${a}`],done:a}}
+      const m=it.q.match(/现在是 (\d+) 时 (\d+) 分，(?:(\d+) 分钟前|再过 (\d+) 分钟)/),h=+m[1],mm=+m[2],pre=!m[4],d=+(m[3]||m[4]),s=h*60+mm,t=pre?s-d:s+d,a=hm(t);
+      return{vid:pre?'ck2':'ck3',steps:['先把现在的时刻化成分',`现在时刻化成分：${h} × 60 = ${h*60}`,`${h*60} + ${mm} = ${s}`,`${s} ${pre?'−':'+'} ${d} = ${t}`,`${t} 分就是 ${Math.floor(t/60)} 时 ${t%60} 分，写作 ${Math.floor(a/100)}:${String(a%100).padStart(2,'0')}`],done:a}
+    }});
+}
+function fRestore(c){
+  return mkCh({...c,fam:'restore',
+    F:[
+     (r,lv)=>{let a=r.i(...pk(r,c.A,lv)),b=r.i(...pk(r,c.B,lv));if(b>=a)b=Math.max(1,a-2);const k=r.i(2,4),x=r.i(...pk(r,c.X,lv));return{q:`一个数加上 ${a}，再减去 ${b}，再乘 ${k}，结果是 ${(x+a-b)*k}。这个数原来是多少？`,a:x}},
+     (r,lv)=>{const a=r.i(...pk(r,c.A,lv)),x=r.i(...pk(r,c.X,lv));return{q:`篮子里有一些苹果，第一天吃了 ${a} 个，第二天吃了剩下的一半，最后还剩 ${x} 个。篮子里原来有多少个苹果？`,a:a+2*x}},
+     (r,lv)=>{const a=r.i(...pk(r,c.A,lv)),x=r.i(...pk(r,c.X,lv));return{q:`小明带了一些钱去买文具，先用去一半，又用去 ${a} 元，最后还剩 ${x} 元。小明原来带了多少元？`,a:(x+a)*2}}
+    ],
+    ex:it=>{
+      if(it.form===0){const m=it.q.match(/加上 (\d+)，再减去 (\d+)，再乘 (\d+)，结果是 (\d+)/),a=+m[1],b=+m[2],k=+m[3],res=+m[4],t=res/k,u=t+b,ans=u-a;return{vid:'rs',steps:[`倒着推，先除以 ${k}：${res} ÷ ${k} = ${t}`,`再加回减去的 ${b}：${t} + ${b} = ${u}`,`再减去加上的 ${a}：${u} − ${a} = ${ans}`],done:ans}}
+      if(it.form===1){const m=it.q.match(/第一天吃了 (\d+) 个.*?还剩 (\d+) 个/),a=+m[1],x=+m[2],t=x*2,ans=t+a;return{vid:'rs2',steps:[`第二天吃之前有：${x} × 2 = ${t}`,`原来有：${t} + ${a} = ${ans}`],done:ans}}
+      const m=it.q.match(/用去一半，又用去 (\d+) 元，最后还剩 (\d+) 元/),a=+m[1],x=+m[2],t=x+a,ans=t*2;return{vid:'rs3',steps:[`用去一半以后还剩：${x} + ${a} = ${t}`,`原来有：${t} × 2 = ${ans}`],done:ans}
+    }});
+}
+function fSumTimes(c){
+  const g=(r,lv)=>{const k=r.i(...pk(r,c.K,lv)),small=r.i(...pk(r,c.L,lv));return [k,small,small*(k+1)]};
+  return mkCh({...c,fam:'sumtimes',
+    F:[
+     (r,lv)=>{const [k,small,S]=g(r,lv);return{q:`两个数的和是 ${S}，大数是小数的 ${k} 倍，较小数是多少？`,a:small}},
+     (r,lv)=>{const [k,small,S]=g(r,lv);return{q:`两个数的和是 ${S}，大数是小数的 ${k} 倍，较大数是多少？`,a:small*k}},
+     (r,lv)=>{const [k,small,S]=g(r,lv);return{q:`小明和小红共有 ${S} 张邮票，小明的张数是小红的 ${k} 倍，小明有多少张？`,a:small*k}}
+    ],
+    ex:it=>{const ns=gN(it.q),S=ns[0],k=ns[1],small=S/(k+1),large=small*k,big=!/较小数/.test(it.q),ans=big?large:small;return{vid:'st',steps:[`把较小数看作 1 份，较大数就是 ${k} 份，一共是 ${k+1} 份`,`每份：${S} ÷ ${k+1} = ${small}`,big?`较大数：${small} × ${k} = ${large}`:`较小数就是 ${small}`],done:ans}}});
+}
+function fSubst(c){
+  return mkCh({...c,fam:'subst',
+    F:[
+     (r,lv)=>{const k=r.i(...pk(r,c.K,lv)),n=r.i(...pk(r,c.N,lv));return{q:`1 头牛的重量等于 ${k} 只羊的重量，${n} 头牛的重量等于多少只羊的重量？`,a:k*n}},
+     (r,lv)=>{const k=r.i(...pk(r,c.K,lv)),m=r.i(...pk(r,c.K,lv));return{q:`1 头牛的重量等于 ${k} 只羊的重量，1 只羊的重量等于 ${m} 只鸡的重量。1 头牛的重量等于多少只鸡的重量？`,a:k*m}},
+     (r,lv)=>{const k=r.i(...pk(r,c.K,lv)),x=r.i(...pk(r,c.X,lv));return{q:`已知 1 个西瓜的重量等于 ${k} 个苹果的重量，${x} 个西瓜的重量等于多少个苹果的重量？`,a:k*x}}
+    ],
+    ex:it=>{
+      if(it.form===1){const m=it.q.match(/等于 (\d+) 只羊.*?等于 (\d+) 只鸡/),k=+m[1],mm=+m[2],a=k*mm;return{vid:'sb2',steps:[`1 头牛换 ${k} 只羊，1 只羊换 ${mm} 只鸡`,`1 头牛 = ${k} × ${mm} = ${a} 只鸡`],done:a}}
+      const m=it.q.match(/等于 (\d+) (?:只羊|个苹果)的重量，(\d+) (?:头牛|个西瓜)/),k=+m[1],n=+m[2],a=k*n;return{vid:'sb',steps:[`1 份能换 ${k} 份`,`${k} × ${n} = ${a}`],done:a}
+    }});
+}
+function fVenn(c){
+  const g=(r,lv)=>{const a=r.i(...pk(r,c.A,lv)),b=r.i(...pk(r,c.B,lv)),cc=r.i(1,Math.min(a,b));return [a,b,cc]};
+  return mkCh({...c,fam:'venn',
+    F:[
+     (r,lv)=>{const [a,b,cc]=g(r,lv);return{q:`三（1）班有 ${a} 人喜欢画画，${b} 人喜欢唱歌，两种都喜欢的有 ${cc} 人，每人至少喜欢一种。这个班一共有多少人？`,a:a+b-cc}},
+     (r,lv)=>{const [a,b,cc]=g(r,lv);return{q:`三（1）班有 ${a} 人喜欢画画，${b} 人喜欢唱歌，两种都喜欢的有 ${cc} 人。喜欢画画但不喜欢唱歌的有多少人？`,a:a-cc}},
+     (r,lv)=>{const [a,b,cc]=g(r,lv),tot=a+b-cc;return{q:`三（1）班有 ${tot} 人，喜欢画画的有 ${a} 人，喜欢唱歌的有 ${b} 人，每人至少喜欢一种。两种都喜欢的有多少人？`,a:cc}}
+    ],
+    ex:it=>{
+      if(it.form===0){const m=it.q.match(/有 (\d+) 人喜欢画画，(\d+) 人喜欢唱歌，两种都喜欢的有 (\d+) 人/),a=+m[1],b=+m[2],cc=+m[3],s=a+b,ans=s-cc;return{vid:'vn',steps:[`两个组的人数相加，两种都喜欢的人被数了两次`,`${a} + ${b} = ${s}`,`${s} − ${cc} = ${ans}`],done:ans}}
+      if(it.form===1){const m=it.q.match(/有 (\d+) 人喜欢画画，.*?两种都喜欢的有 (\d+) 人/),a=+m[1],cc=+m[2],ans=a-cc;return{vid:'vn2',steps:[`从喜欢画画的 ${a} 人里去掉两种都喜欢的 ${cc} 人`,`${a} − ${cc} = ${ans}`],done:ans}}
+      const m=it.q.match(/三（1）班有 (\d+) 人，喜欢画画的有 (\d+) 人，喜欢唱歌的有 (\d+) 人/),tot=+m[1],a=+m[2],b=+m[3],s=a+b,ans=s-tot;return{vid:'vn3',steps:[`喜欢画画和喜欢唱歌的人数相加：${a} + ${b} = ${s}`,`比全班多出来的人就是两种都喜欢的人：${s} − ${tot} = ${ans}`],done:ans}
+    }});
+}
+function fPerim(c){
+  return mkCh({...c,fam:'perim',
+    F:[
+     (r,lv)=>{let a=r.i(...pk(r,c.L,lv)),b=r.i(...pk(r,c.W,lv));if(a<b){const t=a;a=b;b=t}if(a===b)a+=2;return{q:`用两个长 ${a} 厘米、宽 ${b} 厘米的长方形拼成一个大长方形（不重叠），拼成的大长方形的周长最大是多少厘米？`,a:2*(2*a+b)}},
+     (r,lv)=>{const b=r.i(...pk(r,c.W,lv)),a=b+r.i(...pk(r,c.L,lv));return{q:`在一张长 ${a} 厘米、宽 ${b} 厘米的长方形纸片上剪下一个最大的正方形，剩下部分的周长是多少厘米？`,a:2*a}},
+     (r,lv)=>{const s=r.i(...pk(r,c.S,lv))*2;return{q:`一个正方形的边长是 ${s} 厘米，把它切成两个一样的小长方形，每个小长方形的周长是多少厘米？`,a:3*s}}
+    ],
+    ex:it=>{
+      if(it.form===0){const m=it.q.match(/长 (\d+) 厘米、宽 (\d+) 厘米/),a=+m[1],b=+m[2],ans=2*(2*a+b);return{vid:'pm',steps:[`拼成长方形有两种拼法，要让周长最大，就把两条宽拼在一起`,`这时长变成 ${a} × 2 = ${2*a}，宽还是 ${b}`,`周长：(${2*a} + ${b}) × 2 = ${ans}`],done:ans}}
+      if(it.form===1){const m=it.q.match(/长 (\d+) 厘米、宽 (\d+) 厘米/),a=+m[1],b=+m[2],ans=2*a;return{vid:'pm2',steps:[`剪下的最大正方形，边长等于长方形的宽 ${b} 厘米`,`剩下的长方形长 ${a} − ${b} = ${a-b}，宽 ${b}`,`周长：(${a-b} + ${b}) × 2 = ${ans}`],done:ans}}
+      const s=+it.q.match(/边长是 (\d+) 厘米/)[1],ans=3*s;return{vid:'pm3',steps:[`切成两个一样的小长方形，长是 ${s} 厘米，宽是 ${s} ÷ 2 = ${s/2} 厘米`,`周长：(${s} + ${s/2}) × 2 = ${ans}`],done:ans}
+    }});
+}
+function fPuzzle(c){
+  return mkCh({...c,fam:'puzzle',
+    F:[
+     (r,lv)=>{const x=r.i(...pk(r,c.X,lv)),a=r.i(...pk(r,c.A,lv));return{q:`□ + □ + ${a} = ${2*x+a}，□ 里填多少？`,a:x}},
+     (r,lv)=>{const x=r.i(...pk(r,c.X,lv)),k=r.i(...pk(r,c.K,lv));return{q:`△ × ${k} = ${k*x}，△ 里填多少？`,a:x}},
+     (r,lv)=>{const x=r.i(...pk(r,c.X,lv)),d=r.i(...pk(r,c.D,lv));return{q:`△ + △ + △ = ${3*x}，△ + ○ = ${x+d}，○ 是多少？`,a:d}}
+    ],
+    ex:it=>{
+      if(it.form===0){const m=it.q.match(/□ \+ □ \+ (\d+) = (\d+)/),a=+m[1],tot=+m[2],p=tot-a,ans=p/2;return{vid:'pz',steps:[`两个 □ 的和：${tot} − ${a} = ${p}`,`□：${p} ÷ 2 = ${ans}`],done:ans}}
+      if(it.form===1){const m=it.q.match(/△ × (\d+) = (\d+)/),k=+m[1],p=+m[2],ans=p/k;return{vid:'pz2',steps:[`想：几乘 ${k} 等于 ${p}？用除法算`,`${p} ÷ ${k} = ${ans}`],done:ans}}
+      const m=it.q.match(/△ \+ △ \+ △ = (\d+)，△ \+ ○ = (\d+)/),p=+m[1],s=+m[2],x=p/3,ans=s-x;return{vid:'pz3',steps:['先把 △ 求出来，再求 ○',`△：${p} ÷ 3 = ${x}`,`○：${s} − ${x} = ${ans}`],done:ans}
+    }});
+}
+function fAngle(c){
+  const DIV=[2,3,4,5,6,8,9,10,12,15,18,20];
+  return mkCh({...c,fam:'angle',
+    F:[
+     (r,lv)=>{const a=r.i(...pk(r,c.A,lv));return{q:`一个平角减去一个 ${a}° 的角，剩下的角是多少度？`,a:180-a}},
+     (r,lv)=>{const n=DIV[r.i(...pk(r,c.I,lv))];return{q:`一个周角平均分成 ${n} 份，每份是多少度？`,a:360/n}},
+     (r,lv)=>{const a=r.i(...pk(r,c.A,lv)),b=r.i(...pk(r,c.A,lv));return{q:`把 ${a}° 的角和 ${b}° 的角拼在一起（顶点重合、一条边重合），拼成的角是多少度？`,a:a+b}}
+    ],
+    ex:it=>{const n=gN(it.q);
+      if(it.form===0){const a=n[0],ans=180-a;return{vid:'an',steps:['平角是 180 度',`180 − ${a} = ${ans}`],done:ans}}
+      if(it.form===1){const k=n[0],ans=360/k;return{vid:'an2',steps:['周角是 360 度',`360 ÷ ${k} = ${ans}`],done:ans}}
+      const a=n[0],b=n[1],ans=a+b;return{vid:'an3',steps:['两个角拼起来，度数相加',`${a} + ${b} = ${ans}`],done:ans}}});
+}
+function fQuad(c){
+  return mkCh({...c,fam:'quad',
+    F:[
+     (r,lv)=>{const a=r.i(...pk(r,c.L,lv)),b=r.i(...pk(r,c.W,lv));return{q:`一个平行四边形相邻的两条边分别长 ${a} 厘米和 ${b} 厘米，它的周长是多少厘米？`,a:2*(a+b)}},
+     (r,lv)=>{const a=r.i(...pk(r,c.L,lv)),b=r.i(...pk(r,c.W,lv)),d=r.i(...pk(r,c.O,lv));return{q:`一个等腰梯形的上底是 ${a} 厘米，下底是 ${b} 厘米，一条腰长 ${d} 厘米，它的周长是多少厘米？`,a:a+b+2*d}},
+     (r,lv)=>{const a=r.i(...pk(r,c.W,lv)),d=r.i(...pk(r,c.L,lv));return{q:`一个平行四边形的一组对边是 ${a} 厘米，另一组对边比它长 ${d} 厘米，这个平行四边形的周长是多少厘米？`,a:2*(2*a+d)}}
+    ],
+    ex:it=>{
+      if(it.form===0){const m=it.q.match(/分别长 (\d+) 厘米和 (\d+) 厘米/),a=+m[1],b=+m[2],s=a+b,ans=s*2;return{vid:'qd',steps:['平行四边形对边相等，相邻两条边各出现两次',`${a} + ${b} = ${s}`,`${s} × 2 = ${ans}`],done:ans}}
+      if(it.form===1){const m=it.q.match(/上底是 (\d+) 厘米，下底是 (\d+) 厘米，一条腰长 (\d+) 厘米/),a=+m[1],b=+m[2],d=+m[3],p=2*d,s=a+b,ans=s+p;return{vid:'qd2',steps:[`等腰梯形两条腰一样长：${d} × 2 = ${p}`,`上底加下底：${a} + ${b} = ${s}`,`${s} + ${p} = ${ans}`],done:ans}}
+      const m=it.q.match(/一组对边是 (\d+) 厘米，另一组对边比它长 (\d+) 厘米/),a=+m[1],d=+m[2],b=a+d,s=a+b,ans=2*s;return{vid:'qd3',steps:[`另一组对边：${a} + ${d} = ${b}`,`${a} + ${b} = ${s}`,`${s} × 2 = ${ans}`],done:ans}
+    }});
+}
+function fLaw(c){
+  return mkCh({...c,fam:'law',
+    F:[
+     (r,lv)=>{const a=r.i(...pk(r,c.A,lv));return{q:`用简便方法计算：25 × ${a} × 4 = ？`,a:100*a}},
+     (r,lv)=>{const a=r.i(...pk(r,c.A,lv));return{q:`用简便方法计算：${a} × 99 + ${a} = ？`,a:100*a}},
+     (r,lv)=>{const a=r.i(...pk(r,c.A,lv)),b=r.i(...pk(r,c.B,lv)),cc=100-b;return{q:`用简便方法计算：${a} × ${b} + ${a} × ${cc} = ？`,a:100*a}}
+    ],
+    ex:it=>{
+      if(it.form===0){const m=it.q.match(/25 × (\d+) × 4/),a=+m[1],ans=100*a;return{vid:'lw',steps:['先算 25 × 4 = 100',`100 × ${a} = ${ans}`],done:ans}}
+      if(it.form===1){const m=it.q.match(/(\d+) × 99 \+ (\d+)/),a=+m[1],ans=100*a;return{vid:'lw2',steps:[`99 个 ${a} 再加 1 个 ${a}，一共 100 个 ${a}`,`100 × ${a} = ${ans}`],done:ans}}
+      const m=it.q.match(/(\d+) × (\d+) \+ (\d+) × (\d+)/),a=+m[1],b=+m[2],cc=+m[4],ans=a*(b+cc);return{vid:'lw3',steps:[`${b} 个 ${a} 加 ${cc} 个 ${a}`,`${b} + ${cc} = ${b+cc}`,`${a} × ${b+cc} = ${ans}`],done:ans}
+    }});
+}
+function fDecMove(c){
+  return mkCh({...c,fam:'decmove',
+    F:[
+     (r,lv)=>{const x=r.i(...pk(r,c.T,lv));return{q:`${fmt1(x)} × 10 = ？`,a:x}},
+     (r,lv)=>{const n=r.i(...pk(r,c.N,lv))*100;return{q:`${n} ÷ 100 = ？`,a:n/100}},
+     (r,lv)=>{const p=r.i(...pk(r,c.T,lv));return{q:`两个数的积是 ${p}，如果把其中一个数扩大到原来的 10 倍，另一个数不变，积是多少？`,a:p*10}}
+    ],
+    ex:it=>{
+      if(it.form===0){const m=it.q.match(/^([\d.]+) × 10/),x=m[1],a=Math.round(parseFloat(x)*10);return{vid:'dmv',steps:['小数点向右移动一位，就扩大到原来的 10 倍',`${x} × 10 = ${a}`],done:a}}
+      if(it.form===1){const m=it.q.match(/^(\d+) ÷ 100/),n=+m[1],a=n/100;return{vid:'dmv2',steps:['小数点向左移动两位，就缩小到原来的 1/100',`${n} ÷ 100 = ${a}`],done:a}}
+      const p=+it.q.match(/积是 (\d+)/)[1],a=p*10;return{vid:'dmv3',steps:['一个因数乘 10，另一个因数不变，积也乘 10',`${p} × 10 = ${a}`],done:a}
+    }});
+}
+function fMeet(c){
+  return mkCh({...c,fam:'meet',
+    F:[
+     (r,lv)=>{const v1=r.i(...pk(r,c.V,lv)),v2=r.i(...pk(r,c.V,lv)),t=r.i(...pk(r,c.T,lv)),s=(v1+v2)*t;return{q:`甲每小时走 ${v1} 千米，乙每小时走 ${v2} 千米，两人从相距 ${s} 千米的两地同时出发相向而行，几小时后相遇？`,a:t}},
+     (r,lv)=>{const v1=r.i(...pk(r,c.V,lv)),v2=r.i(...pk(r,c.V,lv)),t=r.i(...pk(r,c.T,lv)),s=(v1+v2)*t;return{q:`两人同时从相距 ${s} 千米的两地相向而行，${t} 小时后相遇，甲每小时走 ${v1} 千米，乙每小时走多少千米？`,a:v2}},
+     (r,lv)=>{const v1=r.i(...pk(r,c.V,lv)),v2=r.i(...pk(r,c.V,lv)),t=r.i(...pk(r,c.T,lv));return{q:`甲、乙两人同时从同一地点出发，背向而行，甲每小时走 ${v1} 千米，乙每小时走 ${v2} 千米，${t} 小时后两人相距多少千米？`,a:(v1+v2)*t}}
+    ],
+    ex:it=>{
+      if(it.form===0){const m=it.q.match(/甲每小时走 (\d+) 千米，乙每小时走 (\d+) 千米，两人从相距 (\d+) 千米/),v1=+m[1],v2=+m[2],s=+m[3],sp=v1+v2,a=s/sp;return{vid:'mt',steps:['先求两人的速度和',`两人 1 小时一共走：${v1} + ${v2} = ${sp}`,`${s} ÷ ${sp} = ${a}`],done:a}}
+      if(it.form===1){const m=it.q.match(/相距 (\d+) 千米的两地相向而行，(\d+) 小时后相遇，甲每小时走 (\d+) 千米/),s=+m[1],t=+m[2],v1=+m[3],sp=s/t,a=sp-v1;return{vid:'mt2',steps:[`两人 1 小时一共走：${s} ÷ ${t} = ${sp}`,`${sp} − ${v1} = ${a}`],done:a}}
+      const m=it.q.match(/甲每小时走 (\d+) 千米，乙每小时走 (\d+) 千米，(\d+) 小时后两人相距/),v1=+m[1],v2=+m[2],t=+m[3],sp=v1+v2,a=sp*t;return{vid:'mt3',steps:[`两人 1 小时一共走：${v1} + ${v2} = ${sp}`,`${sp} × ${t} = ${a}`],done:a}
+    }});
+}
+function fTrain(c){
+  /* 速度从「桥长+车长」的因数里挑且至少 2：既能整除，又不会出现每秒 1 米、
+     第一步「桥长加车长」的得数恰好就是答案（第二层提示不白送答案）。 */
+  const pick=(r,lv)=>{const R=pk(r,c.R,lv),V=pk(r,c.V,lv);
+    for(let t=0;t<80;t++){const L=r.i(...R),B=r.i(...R),s=L+B,divs=[];
+      for(let d=Math.max(2,V[0]);d<=Math.min(V[1],s-1);d++)if(s%d===0)divs.push(d);
+      if(divs.length)return [L,B,divs[r.i(0,divs.length-1)]]}
+    return [4,4,2]};
+  return mkCh({...c,fam:'train',
+    F:[
+     (r,lv)=>{const [L,B,v]=pick(r,lv);return{q:`一列长 ${L} 米的火车，以每秒 ${v} 米的速度通过一座长 ${B} 米的桥，需要多少秒？`,a:(L+B)/v}},
+     (r,lv)=>{const [L,B,v]=pick(r,lv);return{q:`一列长 ${L} 米的火车通过一座长 ${B} 米的桥用了 ${(L+B)/v} 秒，火车的速度是每秒多少米？`,a:v}},
+     (r,lv)=>{const R=pk(r,c.R,lv),V=pk(r,c.V,lv),T=pk(r,c.T,lv);let v=r.i(...V),t=r.i(...T),B=r.i(...R);for(let k=0;k<60&&v*t<=B;k++){v=r.i(...V);t=r.i(...T)}if(v*t<=B)v=Math.ceil((B+1)/t);return{q:`一列火车以每秒 ${v} 米的速度通过一座长 ${B} 米的桥用了 ${t} 秒，这列火车长多少米？`,a:v*t-B}}
+    ],
+    ex:it=>{
+      if(it.form===0){const m=it.q.match(/长 (\d+) 米的火车，以每秒 (\d+) 米的速度通过一座长 (\d+) 米的桥/),L=+m[1],v=+m[2],B=+m[3],s=L+B,a=s/v;return{vid:'tr',steps:[`火车过桥走的路程是桥长加车长：${L} + ${B} = ${s}`,`${s} ÷ ${v} = ${a}`],done:a}}
+      if(it.form===1){const m=it.q.match(/长 (\d+) 米的火车通过一座长 (\d+) 米的桥用了 (\d+) 秒/),L=+m[1],B=+m[2],t=+m[3],s=L+B,a=s/t;return{vid:'tr2',steps:[`火车过桥走的路程是桥长加车长：${L} + ${B} = ${s}`,`${s} ÷ ${t} = ${a}`],done:a}}
+      const m=it.q.match(/以每秒 (\d+) 米的速度通过一座长 (\d+) 米的桥用了 (\d+) 秒/),v=+m[1],B=+m[2],t=+m[3],d=v*t,a=d-B;return{vid:'tr3',steps:[`火车 ${t} 秒走的路程：${v} × ${t} = ${d}`,`减去桥长就是车长：${d} − ${B} = ${a}`],done:a}
+    }});
+}
+function fBoat(c){
+  return mkCh({...c,fam:'boat',
+    F:[
+     (r,lv)=>{const s=r.i(...pk(r,c.S,lv)),w=r.i(...pk(r,c.W,lv));return{q:`一艘船在静水中每小时行 ${s} 千米，水流速度是每小时 ${w} 千米，顺水每小时行多少千米？`,a:s+w}},
+     (r,lv)=>{const s=r.i(...pk(r,c.A,lv)),w=r.i(...pk(r,c.W,lv)),a0=s;return{q:`一艘船顺水每小时行 ${a0} 千米，水流速度是每小时 ${w} 千米，逆水每小时行多少千米？`,a:a0-2*w}},
+     (r,lv)=>{const s=r.i(...pk(r,c.A,lv)),w=r.i(...pk(r,c.W,lv));return{q:`一艘船顺水每小时行 ${s+w} 千米，逆水每小时行 ${s-w} 千米，船在静水中每小时行多少千米？`,a:s}}
+    ],
+    ex:it=>{
+      if(it.form===0){const m=it.q.match(/静水中每小时行 (\d+) 千米，水流速度是每小时 (\d+) 千米/),s=+m[1],w=+m[2],a=s+w;return{vid:'bt',steps:['顺水速度 = 船速 + 水速',`${s} + ${w} = ${a}`],done:a}}
+      if(it.form===1){const m=it.q.match(/顺水每小时行 (\d+) 千米，水流速度是每小时 (\d+) 千米/),a0=+m[1],w=+m[2],sh=a0-w,a=sh-w;return{vid:'bt2',steps:[`先求船速：${a0} − ${w} = ${sh}`,`逆水速度 = 船速 − 水速：${sh} − ${w} = ${a}`],done:a}}
+      const m=it.q.match(/顺水每小时行 (\d+) 千米，逆水每小时行 (\d+) 千米/),a1=+m[1],a2=+m[2],s=a1+a2,a=s/2;return{vid:'bt3',steps:['顺水速度 = 船速 + 水速，逆水速度 = 船速 − 水速','两个速度相加，水速一加一减正好抵消',`${a1} + ${a2} = ${s}`,`${s} ÷ 2 = ${a}`],done:a}
+    }});
+}
+function fSquare(c){
+  return mkCh({...c,fam:'square',
+    F:[
+     (r,lv)=>{const n=r.i(...pk(r,c.N,lv));return{q:`一个正方形方阵，每边有 ${n} 人，最外层一共有多少人？`,a:4*n-4}},
+     (r,lv)=>{const k=r.i(...pk(r,c.M,lv)),m=4*k;return{q:`一个正方形方阵最外层一共有 ${m} 人，每边有多少人？`,a:k+1}},
+     (r,lv)=>{const n=r.i(...pk(r,c.N,lv));return{q:`一个正方形方阵，每边有 ${n} 人，这个方阵一共有多少人？`,a:n*n}}
+    ],
+    ex:it=>{
+      if(it.form===0){const n=+it.q.match(/每边有 (\d+) 人，最外层/)[1],a=4*n-4;return{vid:'sq',steps:[`每边 ${n} 人，先乘 4：${n} × 4 = ${4*n}`,'四个角的人被两边都数了一次，要减去 4 个角',`${4*n} − 4 = ${a}`],done:a}}
+      if(it.form===1){const m=+it.q.match(/最外层一共有 (\d+) 人/)[1],a=(m+4)/4;return{vid:'sq2',steps:[`最外层人数加上 4 个重复数的角：${m} + 4 = ${m+4}`,`${m+4} ÷ 4 = ${a}`],done:a}}
+      const n=+it.q.match(/每边有 (\d+) 人，这个方阵/)[1],a=n*n;return{vid:'sq3',steps:[`每边 ${n} 人，一共 ${n} 行、每行 ${n} 人`,`${n} × ${n} = ${a}`],done:a}
+    }});
+}
+function fCountRect(c){
+  const ways=n=>{let a=1,b=1;for(let i=0;i<n;i++){const t=a+b;a=b;b=t}return a};
+  return mkCh({...c,fam:'countrect',
+    F:[
+     (r,lv)=>{const R=r.i(...pk(r,c.R,lv)),C=r.i(...pk(r,c.C,lv));return{q:`由 ${R} 行 ${C} 列同样的小方格拼成的大长方形中，一共有多少个长方形？`,a:R*(R+1)/2*C*(C+1)/2}},
+     (r,lv)=>{const n=r.i(...pk(r,c.N,lv)),p=n+1;return{q:`一个大三角形的底边上有 ${p} 个点（包括两端），从顶点向每个点连线，一共有多少个三角形？`,a:n*p/2}},
+     (r,lv)=>{const n=r.i(...pk(r,c.N,lv));return{q:`一段楼梯有 ${n} 级台阶，每步可以跨 1 级或 2 级，从下走到上面一共有多少种走法？`,a:ways(n)}}
+    ],
+    ex:it=>{
+      if(it.form===0){const m=it.q.match(/由 (\d+) 行 (\d+) 列/),R=+m[1],C=+m[2],a=R*(R+1)/2,cc=C*(C+1)/2,ans=a*cc;return{vid:'cr',steps:[`横着一条边上有 ${R} 个点，可以组成的线段：${R} × ${R+1} ÷ 2 = ${a}`,`竖着一条边上有 ${C} 个点，可以组成的线段：${C} × ${C+1} ÷ 2 = ${cc}`,`一条横线段配一条竖线段就是一个长方形：${a} × ${cc} = ${ans}`],done:ans}}
+      if(it.form===1){const p=+it.q.match(/底边上有 (\d+) 个点/)[1],ans=p*(p-1)/2;return{vid:'cr2',steps:[`每两个底边上的点和顶点组成一个三角形`,`从 ${p} 个点里选 2 个：${p} × ${p-1} ÷ 2 = ${ans}`],done:ans}}
+      const n=+it.q.match(/有 (\d+) 级台阶/)[1],ans=ways(n);return{vid:'cr3',steps:['走到第 1 级只有 1 种走法，走到第 2 级有 2 种走法','以后每一级，都可以从下一级跨 1 级上来，或从下两级跨 2 级上来，把前两级的走法数相加',`一级一级算到第 ${n} 级，一共有 ${ans} 种走法`],done:ans}
+    }});
+}
+function fFracSimp(c){
+  const gcd=(a,b)=>{while(b){const t=a%b;a=b;b=t}return a};
+  const g=(r,lv)=>{const d=r.i(...pk(r,c.D,lv)),n=r.i(1,10),gg=gcd(n,d),nn=n/gg,dd=d/gg,k=r.i(2,5);return [nn*k,dd*k,nn,dd,k]};
+  return mkCh({...c,fam:'fracsimp',
+    F:[
+     (r,lv)=>{const [a,b,nn]=g(r,lv);return{q:`把 ${a}/${b} 约成最简分数，分子是多少？`,a:nn}},
+     (r,lv)=>{const [a,b,nn,dd]=g(r,lv);return{q:`把 ${a}/${b} 约成最简分数，分母是多少？`,a:dd}},
+     (r,lv)=>{const [a,b,nn,dd]=g(r,lv);return{q:`${a}/${b} = （ ）/${dd}，括号里填多少？`,a:nn}}
+    ],
+    ex:it=>{const m=it.q.match(/(\d+)\/(\d+)/),a=+m[1],b=+m[2],k=gcd(a,b),nn=a/k,dd=b/k;
+      if(it.form===0)return{vid:'fs',steps:[`${a} 和 ${b} 的最大公因数是 ${k}`,`分子分母同时除以 ${k}：${a} ÷ ${k} = ${nn}`,`${b} ÷ ${k} = ${dd}`],done:nn};
+      if(it.form===1)return{vid:'fs2',steps:[`${a} 和 ${b} 的最大公因数是 ${k}`,`分子分母同时除以 ${k}：${a} ÷ ${k} = ${nn}`,`${b} ÷ ${k} = ${dd}`],done:dd};
+      return{vid:'fs3',steps:[`分子分母同时除以最大公因数 ${k}`,`${a} ÷ ${k} = ${nn}`],done:nn}}});
+}
+function fPrime(c){
+  const isP=n=>{if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i===0)return false;return true};
+  const spf=n=>{for(let i=2;i*i<=n;i++)if(n%i===0)return i;return n};
+  return mkCh({...c,fam:'prime',
+    F:[
+     (r,lv)=>{const n=r.i(...pk(r,c.N,lv));return{q:`${n} 是质数还是合数？质数填 1，合数填 2。`,a:isP(n)?1:2}},
+     (r,lv)=>{const a=r.i(...pk(r,c.R,lv)),b=a+r.i(...pk(r,c.W,lv));let cnt=0;for(let x=a;x<=b;x++)if(isP(x))cnt++;return{q:`在 ${a} 到 ${b} 之间（包括 ${a} 和 ${b}），一共有多少个质数？`,a:cnt}},
+     (r,lv)=>{let n=0;for(let t=0;t<50;t++){n=r.i(...pk(r,c.N,lv));if(n>=4&&!isP(n))break}return{q:`${n} 最小的质因数是多少？`,a:spf(n)}}
+    ],
+    ex:it=>{
+      if(it.form===0){const n=+it.q.match(/^(\d+)/)[1];if(isP(n))return{vid:'pr',steps:['质数只有 1 和它自己两个因数',`${n} 找不到别的因数，是质数，填 1`],done:1};const p=spf(n);return{vid:'pr2',steps:['合数除了 1 和它自己还有别的因数',`${n} = ${p} × ${n/p}，还有因数 ${p}，是合数，填 2`],done:2}}
+      if(it.form===1){const m=it.q.match(/在 (\d+) 到 (\d+) 之间/),a=+m[1],b=+m[2],ps=[];for(let x=a;x<=b;x++)if(isP(x))ps.push(x);return{vid:'pr3',steps:['质数是只有 1 和它自己两个因数的数',`${a} 到 ${b} 之间的质数：${ps.join('、')}`,`一共 ${ps.length} 个`],done:ps.length}}
+      const n=+it.q.match(/^(\d+)/)[1],p=spf(n);return{vid:'pr4',steps:['从最小的质数 2 开始，一个一个试除',`${n} ÷ ${p} = ${n/p}`,`所以最小的质因数是 ${p}`],done:p}
+    }});
+}
+function fDivRule(c){
+  const ds=n=>String(n).split('').reduce((s,x)=>s+ +x,0);
+  return mkCh({...c,fam:'divrule',
+    F:[
+     (r,lv)=>{const n=r.i(...pk(r,c.N,lv));return{q:`${n} 除以 3 的余数是多少？（先算各位数字和）`,a:n%3}},
+     (r,lv)=>{const n=r.i(...pk(r,c.N,lv)),s=ds(n);return{q:`在 ${n} 的末尾添上一个数字，使得到的数能被 3 整除，添的这个数字最小是几？`,a:(3-s%3)%3}},
+     (r,lv)=>{const n=r.i(...pk(r,c.N,lv));return{q:`${n} 至少减去多少就能被 9 整除？`,a:n%9}}
+    ],
+    ex:it=>{
+      if(it.form===0){const n=+it.q.match(/^(\d+)/)[1],dg=String(n).split(''),s=dg.reduce((x,y)=>x+ +y,0);return{vid:'dr',steps:['先把各位数字相加',`各位数字和：${dg.join(' + ')} = ${s}`,`再看 ${s} 除以 3：商 ${Math.floor(s/3)}，余 ${s%3}`,`所以余数是 ${s%3}`],done:s%3}}
+      if(it.form===1){const n=+it.q.match(/在 (\d+) 的末尾/)[1],dg=String(n).split(''),s=dg.reduce((x,y)=>x+ +y,0),r=s%3,a=(3-r)%3;return{vid:'dr2',steps:['先把各位数字相加',`各位数字和：${dg.join(' + ')} = ${s}`,`${s} 除以 3 余 ${r}`,`还要凑到下一个 3 的倍数，最小添 ${a}`],done:a}}
+      const n=+it.q.match(/^(\d+)/)[1],dg=String(n).split(''),s=dg.reduce((x,y)=>x+ +y,0),r=s%9;return{vid:'dr3',steps:['先把各位数字相加',`各位数字和：${dg.join(' + ')} = ${s}`,`${s} 除以 9 余 ${r}`,`至少减去余数 ${r} 就能被 9 整除`],done:r}
+    }});
+}
+function fMod(c){
+  const gcd=(a,b)=>{while(b){const t=a%b;a=b;b=t}return a};
+  const lcm=(a,b)=>a/gcd(a,b)*b;
+  const g1=(r,lv)=>{for(let t=0;t<80;t++){const a=r.i(...pk(r,c.A,lv)),b=r.i(...pk(r,c.B,lv));if(a===b)continue;const r1=r.i(1,a-1),r2=r.i(1,b-1);for(let n=1;n<=300;n++)if(n%a===r1&&n%b===r2)return [a,r1,b,r2,n]}return [3,1,4,2,10]};
+  return mkCh({...c,fam:'mod',
+    F:[
+     (r,lv)=>{const [a,r1,b,r2,n]=g1(r,lv);return{q:`一个数除以 ${a} 余 ${r1}，除以 ${b} 余 ${r2}，这个数最小是多少？`,a:n}},
+     (r,lv)=>{const N=r.i(...pk(r,c.N,lv)),d=r.i(...pk(r,c.D,lv));return{q:`在 1 到 ${N} 中，能被 ${d} 整除的数有多少个？`,a:Math.floor(N/d)}},
+     (r,lv)=>{const N=r.i(...pk(r,c.N,lv));let a=r.i(...pk(r,c.A,lv)),b=r.i(...pk(r,c.B,lv));if(a===b)b=a+1;return{q:`在 1 到 ${N} 中，能同时被 ${a} 和 ${b} 整除的数有多少个？`,a:Math.floor(N/lcm(a,b))}}
+    ],
+    ex:it=>{
+      if(it.form===0){const m=it.q.match(/除以 (\d+) 余 (\d+)，除以 (\d+) 余 (\d+)/),a=+m[1],r1=+m[2],b=+m[3],r2=+m[4];let n=1;for(;n<=500;n++)if(n%a===r1&&n%b===r2)break;return{vid:'md',steps:[`先按第一个条件找数：除以 ${a} 余 ${r1} 的数从小到大有 ${r1}、${r1+a}、${r1+2*a}……`,`再一个个试，看哪个也满足除以 ${b} 余 ${r2}`,`第一个同时满足的是 ${n}`],done:n}}
+      if(it.form===1){const m=it.q.match(/在 1 到 (\d+) 中，能被 (\d+) 整除/),N=+m[1],d=+m[2],q=Math.floor(N/d);return{vid:'md2',steps:[`能被 ${d} 整除的数就是 ${d} 的倍数`,`${N} 除以 ${d}：商 ${q}，余 ${N%d}`,`商 ${q} 就是个数`],done:q}}
+      const m=it.q.match(/在 1 到 (\d+) 中，能同时被 (\d+) 和 (\d+) 整除/),N=+m[1],a=+m[2],b=+m[3],L=lcm(a,b),q=Math.floor(N/L);return{vid:'md3',steps:[`同时被 ${a} 和 ${b} 整除的数，就是它们最小公倍数 ${L} 的倍数`,`${N} 除以 ${L}：商 ${q}，余 ${N%L}`,`一共有 ${q} 个`],done:q}
+    }});
+}
+function fSurplus(c){
+  const g=(r,lv)=>{for(let t=0;t<60;t++){const n=r.i(...pk(r,c.N,lv)),a=r.i(...pk(r,c.A,lv)),d=r.i(...pk(r,c.D,lv)),M=r.i(...pk(r,c.M,lv)),b=a+d,sh=d*n-M;if(sh>0)return [n,a,b,d,M,sh]}return [4,3,5,2,3,5]};
+  return mkCh({...c,fam:'surplus',
+    F:[
+     (r,lv)=>{const [n,a,b,d,M,sh]=g(r,lv);return{q:`老师给小朋友分糖，每人分 ${a} 块多 ${M} 块，每人分 ${b} 块少 ${sh} 块，有多少个小朋友？`,a:n}},
+     (r,lv)=>{const n=r.i(...pk(r,c.N,lv)),a=r.i(...pk(r,c.A,lv)),d=r.i(...pk(r,c.D,lv)),M=d*n;return{q:`老师给小朋友分糖，每人分 ${a} 块多 ${M} 块，每人分 ${a+d} 块正好分完，有多少个小朋友？`,a:n}},
+     (r,lv)=>{const [n,a,b,d,M,sh]=g(r,lv);return{q:`老师给小朋友分糖，每人分 ${a} 块多 ${M} 块，每人分 ${b} 块少 ${sh} 块，一共有多少块糖？`,a:a*n+M}}
+    ],
+    ex:it=>{
+      if(it.form===1){const m=it.q.match(/每人分 (\d+) 块多 (\d+) 块，每人分 (\d+) 块正好分完/),a=+m[1],M=+m[2],b=+m[3],d=b-a,q=M/d;return{vid:'sp2',steps:['先看每人多分几块',`每人多分：${b} − ${a} = ${d} 块`,`多的 ${M} 块正好分完：${M} ÷ ${d} = ${q}`],done:q}}
+      const m=it.q.match(/每人分 (\d+) 块多 (\d+) 块，每人分 (\d+) 块少 (\d+) 块/),a=+m[1],M=+m[2],b=+m[3],sh=+m[4],tot=M+sh,d=b-a,n=tot/d;const base=a*n;
+      if(it.form===0)return{vid:'sp',steps:['先看两次分法相差多少块',`两次分法一共相差：${M} + ${sh} = ${tot} 块`,`每人相差：${b} − ${a} = ${d} 块`,`${tot} ÷ ${d} = ${n}`],done:n};
+      return{vid:'sp3',steps:[`人数：${tot} ÷ ${d} = ${n}`,`${a} × ${n} = ${base}`,`${base} + ${M} = ${base+M}`],done:base+M}
+    }});
+}
+function fChase(c){
+  const g0=(r,lv)=>{for(let t=0;t<60;t++){const v1=r.i(...pk(r,c.V,lv)),vd=r.i(...pk(r,c.D,lv)),t0=r.i(...pk(r,c.T,lv)),dd=v1*t0;if(dd%vd===0)return [v1,vd,t0,dd/vd]}return [6,2,2,6]};
+  const g1=(r,lv)=>{const v1=r.i(...pk(r,c.V,lv)),vd=r.i(...pk(r,c.D,lv)),t=r.i(...pk(r,c.T,lv));return [v1,v1+vd,vd,t]};
+  return mkCh({...c,fam:'chase',
+    F:[
+     (r,lv)=>{const [v1,vd,t0,t]=g0(r,lv);return{q:`甲每小时走 ${v1} 千米，乙每小时走 ${v1+vd} 千米。两人从同一地点出发，甲先走 ${t0} 小时，乙再出发，几小时后乙追上甲？`,a:t}},
+     (r,lv)=>{const [v1,v2,vd,t]=g1(r,lv),s=vd*t;return{q:`甲在乙前面 ${s} 千米，两人同时同向出发，甲每小时行 ${v1} 千米，乙每小时行 ${v2} 千米，乙几小时追上甲？`,a:t}},
+     (r,lv)=>{const [v1,v2,vd,t]=g1(r,lv),s=vd*t;return{q:`甲在乙前面 ${s} 千米，甲每小时行 ${v1} 千米，乙每小时行 ${v2} 千米，乙追上甲时一共行了多少千米？`,a:v2*t}}
+    ],
+    ex:it=>{
+      if(it.form===0){const m=it.q.match(/甲每小时走 (\d+) 千米，乙每小时走 (\d+) 千米。两人从同一地点出发，甲先走 (\d+) 小时/),v1=+m[1],v2=+m[2],t0=+m[3],vd=v2-v1,d=v1*t0,a=d/vd;return{vid:'ch',steps:[`先求甲先走的路程`,`甲先走的路程：${v1} × ${t0} = ${d}`,`每小时乙比甲多走：${v2} − ${v1} = ${vd}`,`${d} ÷ ${vd} = ${a}`],done:a}}
+      if(it.form===1){const m=it.q.match(/甲在乙前面 (\d+) 千米，两人同时同向出发，甲每小时行 (\d+) 千米，乙每小时行 (\d+) 千米，乙几小时追上/),s=+m[1],v1=+m[2],v2=+m[3],vd=v2-v1,a=s/vd;return{vid:'ch2',steps:['先求两人的速度差',`每小时乙比甲多走：${v2} − ${v1} = ${vd}`,`${s} ÷ ${vd} = ${a}`],done:a}}
+      const m=it.q.match(/甲在乙前面 (\d+) 千米，甲每小时行 (\d+) 千米，乙每小时行 (\d+) 千米，乙追上甲时/),s=+m[1],v1=+m[2],v2=+m[3],vd=v2-v1,t=s/vd,a=v2*t;return{vid:'ch3',steps:[`每小时乙比甲多走：${v2} − ${v1} = ${vd}`,`追及时间：${s} ÷ ${vd} = ${t}`,`乙行的路程：${v2} × ${t} = ${a}`],done:a}
+    }});
+}
+function fStrategy(c){
+  const g=(r,lv)=>{for(let t=0;t<60;t++){const n=r.i(...pk(r,c.N,lv)),k=r.i(...pk(r,c.K,lv)),rem=n%(k+1);if(rem)return [n,k,rem]}return [10,2,1]};
+  return mkCh({...c,fam:'strategy',
+    F:[
+     (r,lv)=>{const [n,k,a]=g(r,lv);return{q:`有 ${n} 根小棒，两人轮流拿，每次可以拿 1~${k} 根，拿到最后一根的人获胜。先拿的人第一次拿几根，才能保证获胜？`,a}},
+     (r,lv)=>{const [n,k,a]=g(r,lv);return{q:`盒子里有 ${n} 颗糖，两人轮流拿，每次可以拿 1~${k} 颗，拿到最后一颗的人获胜。先拿的人第一次拿几颗，才能保证获胜？`,a}},
+     (r,lv)=>{let n=3,rem=0;for(let t=0;t<60&&!rem;t++){n=r.i(...pk(r,c.N,lv));rem=n%3}if(!rem)rem=1,n=10;return{q:`两人轮流报数，每次可以报 1 个或 2 个数，谁报到 ${n} 谁获胜。先报的人第一次应该报几个数？`,a:rem}}
+    ],
+    ex:it=>{
+      if(it.form===2){const n=+it.q.match(/谁报到 (\d+)/)[1],a=n%3;return{vid:'sg3',steps:['关键数：每次两人合起来报 3 个数，谁报到 3 的倍数谁就掌握主动',`${n} 除以 3 余 ${a}`,`先报 ${a} 个数，剩下 ${n} − ${a} = ${n-a} 个，是 3 的倍数`],done:a}}
+      const n=+it.q.match(/(?:有|盒子里有) (\d+) [根颗]/)[1],k=+it.q.match(/每次可以拿 1~(\d+) [根颗]/)[1],a=n%(k+1);return{vid:'sg',steps:[`关键数：每次两人合起来拿 ${k+1} 个，把 ${k+1} 的倍数留给对方`,`${n} 除以 ${k+1}：商 ${Math.floor(n/(k+1))}，余 ${a}`,`先拿 ${a} 个，剩下 ${n} − ${a} = ${n-a} 个，是 ${k+1} 的倍数`],done:a}
+    }});
+}
+function fFracMul(c){
+  const g0=(r,lv)=>{const b=r.i(...pk(r,c.D,lv)),a=r.i(1,b-1),mm=r.i(...pk(r,c.M,lv));return [a,b,b*mm,mm]};
+  const g1=(r,lv)=>{for(let t=0;t<40;t++){const b=r.i(...pk(r,c.D,lv)),a=r.i(3,9),ns=[];for(let n=2;n<=a;n++)if(a%n===0)ns.push(n);if(ns.length)return [a,b,ns[r.i(0,ns.length-1)]]}return [6,5,3]};
+  return mkCh({...c,fam:'fracmul',
+    F:[
+     (r,lv)=>{const [a,b,n,mm]=g0(r,lv);return{q:`计算：${a}/${b} × ${n} = ？`,a:a*mm}},
+     (r,lv)=>{const [a,b,n]=g1(r,lv);return{q:`计算：${a}/${b} ÷ ${n} = （ ）/${b}，分子填多少？`,a:a/n}},
+     (r,lv)=>{const [a,b,n,mm]=g0(r,lv);return{q:`${n} 的 ${a}/${b} 是多少？`,a:a*mm}}
+    ],
+    ex:it=>{
+      if(it.form===0){const m=it.q.match(/(\d+)\/(\d+) × (\d+)/),a=+m[1],b=+m[2],n=+m[3],p=a*n,ans=p/b;return{vid:'fm',steps:[`分数乘整数，分母不变，分子乘整数：${a} × ${n} = ${p}`,`${p} ÷ ${b} = ${ans}`],done:ans}}
+      if(it.form===1){const m=it.q.match(/(\d+)\/(\d+) ÷ (\d+)/),a=+m[1],b=+m[2],n=+m[3],ans=a/n;return{vid:'fm2',steps:['分数除以整数，分母不变，分子除以整数',`${a} ÷ ${n} = ${ans}`],done:ans}}
+      const m=it.q.match(/(\d+) 的 (\d+)\/(\d+)/),whole=+m[1],a=+m[2],b=+m[3],u=whole/b,ans=u*a;return{vid:'fm3',steps:['先求一份是多少',`先平均分成 ${b} 份：${whole} ÷ ${b} = ${u}`,`再取 ${a} 份：${u} × ${a} = ${ans}`],done:ans}
+    }});
+}
+function fProp(c){
+  const g0=(r,lv)=>{let a=r.i(...pk(r,c.A,lv)),b=r.i(...pk(r,c.B,lv)),p=r.i(...pk(r,c.P,lv));if(b===a)b=a+1;return [a,b,p]};
+  const g1=(r,lv)=>{for(let t=0;t<60;t++){const a=r.i(...pk(r,c.A,lv)),d1=r.i(...pk(r,c.D,lv)),b=r.i(...pk(r,c.B,lv)),tot=a*d1;if(b!==a&&tot%b===0)return [a,d1,b,tot/b,tot]}return [4,6,3,8,24]};
+  const g2=(r,lv)=>{const x1=r.i(...pk(r,c.X,lv)),y1=r.i(...pk(r,c.Y,lv)),mm=r.i(...pk(r,c.M,lv));return [x1,y1,mm*x1,mm]};
+  return mkCh({...c,fam:'prop',
+    F:[
+     (r,lv)=>{const [a,b,p]=g0(r,lv);return{q:`买 ${a} 本笔记本用 ${a*p} 元，照这样计算，买 ${b} 本要用多少元？`,a:b*p}},
+     (r,lv)=>{const [a,d1,b]=g1(r,lv);return{q:`一项任务，每天做 ${a} 个，${d1} 天可以做完。如果每天做 ${b} 个，几天可以做完？`,a:a*d1/b}},
+     (r,lv)=>{const [x1,y1,x2,mm]=g2(r,lv);return{q:`已知 y 与 x 成正比例。当 x = ${x1} 时，y = ${y1}；当 x = ${x2} 时，y 是多少？`,a:y1*mm}}
+    ],
+    ex:it=>{
+      if(it.form===0){const m=it.q.match(/买 (\d+) 本笔记本用 (\d+) 元.*?买 (\d+) 本/),a=+m[1],tot=+m[2],b=+m[3],p=tot/a,ans=p*b;return{vid:'pp',steps:['单价不变，总价和数量成正比例',`先求 1 本：${tot} ÷ ${a} = ${p}`,`${p} × ${b} = ${ans}`],done:ans}}
+      if(it.form===1){const m=it.q.match(/每天做 (\d+) 个，(\d+) 天可以做完。如果每天做 (\d+) 个/),a=+m[1],d1=+m[2],b=+m[3],tot=a*d1,ans=tot/b;return{vid:'pp2',steps:['工作总量不变，每天做的个数和天数成反比例',`先求总量：${a} × ${d1} = ${tot}`,`${tot} ÷ ${b} = ${ans}`],done:ans}}
+      const m=it.q.match(/当 x = (\d+) 时，y = (\d+)；当 x = (\d+) 时/),x1=+m[1],y1=+m[2],x2=+m[3],mm=x2/x1,ans=y1*mm;return{vid:'pp3',steps:['成正比例，x 扩大到几倍，y 也扩大到几倍',`${x2} ÷ ${x1} = ${mm}`,`${y1} × ${mm} = ${ans}`],done:ans}
+    }});
+}
+function fPigeon(c){
+  return mkCh({...c,fam:'pigeon',
+    F:[
+     (r,lv)=>{const n=r.i(...pk(r,c.N,lv)),m=r.i(...pk(r,c.M,lv));return{q:`把 ${n} 只鸽子放进 ${m} 个笼子里，总有一个笼子至少放进几只鸽子？`,a:Math.ceil(n/m)}},
+     (r,lv)=>{const k=r.i(...pk(r,c.K,lv));return{q:`盒子里有 ${k} 种颜色的球各若干个，至少摸出多少个球，才能保证摸到 2 个颜色相同的球？`,a:k+1}},
+     (r,lv)=>{const n=r.i(...pk(r,c.A,lv));return{q:`六（1）班有 ${n} 名同学，至少有几名同学的生日在同一个月？`,a:Math.ceil(n/12)}}
+    ],
+    ex:it=>{
+      if(it.form===0){const m=it.q.match(/把 (\d+) 只鸽子放进 (\d+) 个笼子/),n=+m[1],mm=+m[2],q=Math.floor(n/mm),r=n%mm,ans=Math.ceil(n/mm);return{vid:'pg',steps:['把鸽子平均分到笼子里',`${n} 除以 ${mm}：商 ${q}，余 ${r}`,r?`余下的 ${r} 只不管放进哪个笼子，那个笼子都会多 1 只：${q} + 1 = ${ans}`:`正好分完，每个笼子 ${ans} 只`],done:ans}}
+      if(it.form===1){const k=+it.q.match(/有 (\d+) 种颜色/)[1],ans=k+1;return{vid:'pg2',steps:[`最倒霉的情况：每种颜色各摸出 1 个，摸了 ${k} 个还没有相同的`,`再摸 1 个一定和前面某一个同色：${k} + 1 = ${ans}`],done:ans}}
+      const n=+it.q.match(/有 (\d+) 名同学/)[1],q=Math.floor(n/12),r=n%12,ans=Math.ceil(n/12);return{vid:'pg3',steps:['一年有 12 个月，把同学平均分到 12 个月里',`${n} 除以 12：商 ${q}，余 ${r}`,r?`至少 ${q} + 1 = ${ans} 名`:`至少 ${ans} 名`],done:ans}
+    }});
+}
+function fWork(c){
+  const pairs=[],trip=[];
+  for(let a=2;a<=30;a++)for(let b=a;b<=36;b++)if(a*b%(a+b)===0)pairs.push([a,b,a*b/(a+b)]);
+  for(let a=3;a<=36;a++)for(let cc=2;cc<a;cc++)if(a*cc%(a-cc)===0){const b=a*cc/(a-cc);if(b>=2&&b<=60)trip.push([a,cc,b])}
+  const p1=pairs.filter(p=>p[0]+p[1]<=12),p2=pairs.filter(p=>p[0]+p[1]>8&&p[0]+p[1]<=26),p3=pairs.filter(p=>p[0]+p[1]>18);
+  const pick=(r,lv)=>{const arr=lv===1?(p1.length?p1:pairs):lv===2?(p2.length?p2:pairs):(p3.length?p3:pairs);return arr[r.i(0,arr.length-1)]};
+  const t1=trip.filter(p=>p[0]<=8),t2=trip.filter(p=>p[0]>=6&&p[0]<=16),t3=trip.filter(p=>p[0]>=12);
+  const pickT=(r,lv)=>{const arr=lv===1?(t1.length?t1:trip):lv===2?(t2.length?t2:trip):(t3.length?t3:trip);return arr[r.i(0,arr.length-1)]};
+  const g3=(r,lv)=>{for(let t=0;t<80;t++){const pr=pairs[r.i(0,pairs.length-1)],a=pr[0],b=pr[1],x=r.i(1,a-1);if(b*(a-x)%a===0)return [a,b,x,b*(a-x)/a]}return [12,4,3,3]};
+  return mkCh({...c,fam:'work',
+    F:[
+     (r,lv)=>{const p=pick(r,lv);return{q:`一项工程，甲单独做 ${p[0]} 天完成，乙单独做 ${p[1]} 天完成，两人合作几天完成？`,a:p[2]}},
+     (r,lv)=>{const p=pickT(r,lv);return{q:`一项工程，甲单独做 ${p[0]} 天完成，甲、乙合作 ${p[1]} 天完成，乙单独做几天完成？`,a:p[2]}},
+     (r,lv)=>{const [a,b,x,rest]=g3(r,lv);return{q:`一项工程，甲单独做 ${a} 天完成，乙单独做 ${b} 天完成。甲先做 ${x} 天后，剩下的由乙单独做，还要几天完成？`,a:rest}}
+    ],
+    ex:it=>{
+      if(it.form===0){const m=it.q.match(/甲单独做 (\d+) 天完成，乙单独做 (\d+) 天完成，两人合作/),a=+m[1],b=+m[2],ans=a*b/(a+b);return{vid:'wk',steps:[`把工程总量看作 1，甲每天完成 1/${a}，乙每天完成 1/${b}`,`两人合作一天完成 1/${a} 加 1/${b}，正好是 1/${ans}`,`所以两人合作 ${ans} 天完成`],done:ans}}
+      if(it.form===1){const m=it.q.match(/甲单独做 (\d+) 天完成，甲、乙合作 (\d+) 天完成/),a=+m[1],cc=+m[2],b=a*cc/(a-cc);return{vid:'wk2',steps:[`把工程总量看作 1，甲每天完成 1/${a}，两人合作每天完成 1/${cc}`,`乙每天完成 1/${cc} 减去 1/${a}`,`所以乙单独做要 ${b} 天`],done:b}}
+      const m=it.q.match(/甲单独做 (\d+) 天完成，乙单独做 (\d+) 天完成。甲先做 (\d+) 天/),a=+m[1],b=+m[2],x=+m[3],ans=b*(a-x)/a;return{vid:'wk3',steps:['把工程总量看作 1',`甲每天完成 1/${a}，${x} 天完成 ${x}/${a}`,`剩下的由乙单独做，乙每天完成 1/${b}，还要 ${ans} 天`],done:ans}
+    }});
+}
+function fConc(c){
+  const g0=(r,lv)=>{const tot=r.i(0,1)?100:200,s=10*r.i(1,tot/10-1);return [s,tot-s,tot,s*100/tot]};
+  return mkCh({...c,fam:'conc',
+    F:[
+     (r,lv)=>{const [s,w,tot,ans]=g0(r,lv);return{q:`把 ${s} 克盐放进 ${w} 克水里，盐水的浓度是多少？（填百分号前面的数）`,a:ans}},
+     (r,lv)=>{const m=20*r.i(...pk(r,c.M,lv)),p=5*r.i(...pk(r,c.P,lv));return{q:`有 ${m} 克浓度 ${p}% 的盐水，含盐多少克？`,a:m*p/100}},
+     (r,lv)=>{const m=20*r.i(...pk(r,c.M,lv)),p=5*r.i(...pk(r,c.P,lv));return{q:`有 ${m} 克浓度 ${p}% 的盐水，含水多少克？`,a:m*(100-p)/100}}
+    ],
+    ex:it=>{
+      if(it.form===0){const m=it.q.match(/把 (\d+) 克盐放进 (\d+) 克水/),s=+m[1],w=+m[2],tot=s+w,dec=s/tot,ans=s*100/tot;return{vid:'cc',steps:[`盐水质量：${s} + ${w} = ${tot} 克`,`浓度 = 盐 ÷ 盐水：${s} ÷ ${tot} = ${dec}`,`化成百分数是 ${ans}%`],done:ans}}
+      if(it.form===1){const m=it.q.match(/有 (\d+) 克浓度 (\d+)% 的盐水，含盐/),m0=+m[1],p=+m[2],ans=m0*p/100;return{vid:'cc2',steps:['含盐量 = 盐水质量 × 浓度',`${m0} × ${p} ÷ 100 = ${ans}`],done:ans}}
+      const m=it.q.match(/有 (\d+) 克浓度 (\d+)% 的盐水，含水/),m0=+m[1],p=+m[2],salt=m0*p/100,ans=m0-salt;return{vid:'cc3',steps:[`先求盐：${m0} × ${p} ÷ 100 = ${salt}`,`含水：${m0} − ${salt} = ${ans}`],done:ans}
+    }});
+}
+function fCow(c){
+  const combos=[[],[],[]];
+  for(const g0 of [60,120,180,360])for(let r=1;r<=3;r++){
+    const divs=[];for(let t=2;t<=24;t++)if(g0%t===0)divs.push(t);
+    for(let i=0;i<divs.length;i++)for(let j=i+1;j<divs.length;j++)for(let k=j+1;k<divs.length;k++){
+      const t3=divs[i],t2=divs[j],t1=divs[k],n1=g0/t1+r,n2=g0/t2+r,n3=g0/t3+r;
+      if(n3>70||n1<4)continue;
+      const o={g:g0,r,t1,t2,t3,n1,n2,n3};
+      if(t1<=10)combos[0].push(o);if(t1<=18)combos[1].push(o);combos[2].push(o);
+    }
+  }
+  return mkCh({...c,fam:'cow',
+    F:[
+     (r,lv)=>{const o=combos[lv-1][r.i(0,combos[lv-1].length-1)];return{q:`一片草地，草每天匀速生长。这片草可供 ${o.n1} 头牛吃 ${o.t1} 天，或可供 ${o.n2} 头牛吃 ${o.t2} 天。那么可供 ${o.n3} 头牛吃几天？`,a:o.t3}},
+     (r,lv)=>{const o=combos[lv-1][r.i(0,combos[lv-1].length-1)];return{q:`一片草地，草每天匀速生长。这片草可供 ${o.n1} 头牛吃 ${o.t1} 天，或可供 ${o.n2} 头牛吃 ${o.t2} 天。这片草地每天新长出的草，够几头牛吃一天？`,a:o.r}},
+     (r,lv)=>{const o=combos[lv-1][r.i(0,combos[lv-1].length-1)];return{q:`一片草地，草每天匀速生长。这片草可供 ${o.n1} 头牛吃 ${o.t1} 天，或可供 ${o.n2} 头牛吃 ${o.t2} 天。这片草地原来有的草，够几头牛吃一天？`,a:o.g}}
+    ],
+    ex:it=>{
+      const m=it.q.match(/可供 (\d+) 头牛吃 (\d+) 天，或可供 (\d+) 头牛吃 (\d+) 天/),n1=+m[1],t1=+m[2],n2=+m[3],t2=+m[4],A=n1*t1,B=n2*t2,d=A-B,dt=t1-t2,r=d/dt,g=A-r*t1;
+      if(it.form===1)return{vid:'cw2',steps:[`第一次共吃草：${n1} × ${t1} = ${A} 份`,`第二次共吃草：${n2} × ${t2} = ${B} 份`,`两次相差 ${d} 份，是 ${dt} 天新长出来的`,`${d} ÷ ${dt} = ${r} 份，就是 ${r} 头牛吃一天`],done:r};
+      if(it.form===2)return{vid:'cw3',steps:[`第一次共吃草：${n1} × ${t1} = ${A} 份`,`第二次共吃草：${n2} × ${t2} = ${B} 份`,`${A} − ${B} = ${d} 份`,`每天新长：${d} ÷ ${dt} = ${r} 份`,`${r} × ${t1} = ${r*t1} 份`,`原有草：${A} − ${r*t1} = ${g} 份，够 ${g} 头牛吃一天`],done:g};
+      const mg=it.q.match(/可供 (\d+) 头牛吃几天/),n3=+mg[1],ans=g/(n3-r);return{vid:'cw',steps:[`第一次共吃草：${n1} × ${t1} = ${A} 份`,`第二次共吃草：${n2} × ${t2} = ${B} 份`,`两次相差的草是新长出来的：${d} ÷ ${dt} = ${r} 份/天`,`每天新长 ${r} 份，${t1} 天新长：${r} × ${t1} = ${r*t1} 份`,`原有草：${A} − ${r*t1} = ${g} 份`,`${n3} 头牛每天净吃掉 ${n3} − ${r} = ${n3-r} 份，${g} ÷ ${n3-r} = ${ans} 天`],done:ans}
+    }});
+}
+function fTelescope(c){
+  return mkCh({...c,fam:'telescope',
+    F:[
+     (r,lv)=>{const n=r.i(...pk(r,c.N,lv));return{q:`1/(1×2) + 1/(2×3) + 1/(3×4) + … + 1/(${n}×${n+1}) = ？如果结果写成最简分数，分母是多少？`,a:n+1}},
+     (r,lv)=>{const n=r.i(...pk(r,c.N,lv));return{q:`1/(1×2) + 1/(2×3) + 1/(3×4) + … + 1/(${n}×${n+1}) = ？如果结果写成最简分数，分子是多少？`,a:n}},
+     (r,lv)=>{const n=r.i(...pk(r,c.N,lv));return{q:`1/(1×3) + 1/(3×5) + 1/(5×7) + … + 1/(${2*n-1}×${2*n+1}) = ？如果结果写成最简分数，分母是多少？`,a:2*n+1}}
+    ],
+    ex:it=>{
+      const m=it.q.match(/1\/\((\d+)×(\d+)\) = ？/),p=+m[1],q=+m[2];
+      if(it.form===2)return{vid:'ts3',steps:['每相邻两项拆成两个分数相减，差是 2，所以整体要乘 1/2','中间的项一一抵消，只剩第一项和最后一项',`结果是 ${(q-1)/2}/${q}，分母是 ${q}`],done:q};
+      if(it.form===0)return{vid:'ts',steps:['每一项都能拆成两个分数相减：1/(1×2) 拆成 1 减 1/2，1/(2×3) 拆成 1/2 减 1/3，后面也一样','相加时中间一减一加都抵消了',`只剩 1 减去 1/${q}，结果是 ${q-1}/${q}，分母是 ${q}`],done:q};
+      return{vid:'ts2',steps:['每一项都能拆成两个分数相减，中间的项一减一加都抵消了',`只剩 1 减去 1/${q}，结果是 ${q-1}/${q}`,`分子是 ${q-1}`],done:q-1}
+    }});
+}
+function fNewOp(c){
+  return mkCh({...c,fam:'newop',
+    F:[
+     (r,lv)=>{const x=r.i(...pk(r,c.X,lv)),y=r.i(...pk(r,c.Y,lv));return{q:`规定：a ※ b = a × b + a + b。求 ${x} ※ ${y} = ？`,a:x*y+x+y}},
+     (r,lv)=>{const x=r.i(...pk(r,c.X,lv)),y=r.i(...pk(r,c.Y,lv));return{q:`规定：a ★ b = 2 × a + b。求 ${x} ★ ${y} = ？`,a:2*x+y}},
+     (r,lv)=>{let x=r.i(...pk(r,c.X,lv)),y=r.i(...pk(r,c.Y,lv));if(y>=x){const t=y;y=x;x=t+1}return{q:`规定：a ◎ b = (a + b) × (a − b)。求 ${x} ◎ ${y} = ？`,a:(x+y)*(x-y)}}
+    ],
+    ex:it=>{
+      if(it.form===0){const m=it.q.match(/求 (\d+) ※ (\d+)/),x=+m[1],y=+m[2],p=x*y,q=p+x,ans=q+y;return{vid:'no',steps:[`先算乘法：${x} × ${y} = ${p}`,`${p} + ${x} = ${q}`,`${q} + ${y} = ${ans}`],done:ans}}
+      if(it.form===1){const m=it.q.match(/求 (\d+) ★ (\d+)/),x=+m[1],y=+m[2],p=2*x,ans=p+y;return{vid:'no2',steps:[`先算 2 × ${x} = ${p}`,`${p} + ${y} = ${ans}`],done:ans}}
+      const m=it.q.match(/求 (\d+) ◎ (\d+)/),x=+m[1],y=+m[2],sp=x+y,df=x-y,ans=sp*df;return{vid:'no3',steps:['先分别算出括号里的和与差',`${x} + ${y} = ${sp}`,`${x} − ${y} = ${df}`,`${sp} × ${df} = ${ans}`],done:ans}
+    }});
+}
 const P1=[
  fAddSub({n:'10 以内加减法',kp:'合起来用加法，去掉用减法',ic:'➕',w:'把两个数合起来用加法，从总数里去掉用减法',no:['求一共用减法','求还剩用加法','看数字大就用加法'],op:'both',sc:1,A:[[1,5],[1,9],[2,9]],B:[[1,5],[1,9],[2,9]],ok:(a,b,op)=>op==='+'?a+b<=10:a>=b&&a<=10}),
  fAddSub({n:'20 以内进位加法',kp:'满十进一',ic:'➕',w:'个位加起来满十，就向十位进一',no:['个位满十不进位','把进位的 1 忘掉','个位相加直接写十几'],op:'+',A:[[5,9],[6,9],[7,9]],B:[[5,9],[6,9],[7,9]],ok:(a,b)=>a+b>10&&a+b<=20}),
@@ -916,7 +1508,14 @@ const P1=[
  fChain({n:'连加连减',kp:'从左往右按顺序算',ic:'🔗',w:'连加连减从左往右一步一步算',no:['先算后面的减再算加','把三个数一起加','算错顺序结果就变了'],A:[[1,9],[2,15],[5,30]],B:[[1,9],[2,15],[5,30]],C:[[1,5],[2,10],[3,15]],max:100}),
  fUnit({n:'认识人民币',kp:'1 元 = 10 角',ic:'💰',w:'元是大单位，角是小单位，大单位换小单位用乘法',no:['1 元 = 100 角','把元和角直接相加当换算','大单位换小单位用除法'],U:'元',V:'角',f:10,A:[[1,9],[2,9],[2,9]]}),
  fUnit({n:'认识时间（时和分）',kp:'1 时 = 60 分',ic:'⏰',w:'时是大单位，分是小单位，大单位换小单位用乘法',no:['1 时 = 100 分','把时和分直接相加当换算','大单位换小单位用除法'],U:'时',V:'分',f:60,A:[[1,4],[1,8],[2,9]]}),
- fSeq({n:'找规律（数列）',kp:'看相邻两个数相差几',ic:'🔍',w:'相邻两个数相差同样多，就按这个差接着往后写',no:['只看最后一个数乱猜','把差当成前一个数','不加差直接照抄'],S:[[1,9],[2,15],[5,30]],D:[[1,3],[2,4],[3,6]]})
+ fSeq({n:'找规律（数列）',kp:'看相邻两个数相差几',ic:'🔍',w:'相邻两个数相差同样多，就按这个差接着往后写',no:['只看最后一个数乱猜','把差当成前一个数','不加差直接照抄'],S:[[1,9],[2,15],[5,30]],D:[[1,3],[2,4],[3,6]]}),
+ fNumPlace({n:'100 以内数的认识',kp:'十位上的数表示几个十，个位上的数表示几个一',ic:'🔢',tag:'课内',w:'从右往左第一位是个位、第二位是十位；几个十和几个一合起来就是那个数',no:['十位上的数表示几个一','几个十合起来就是几十个一','数位是从左边数起的'],kind:'d2',T:[[11,49],[20,79],[25,98]]}),
+ fShape({n:'认识图形（立体和平面）',kp:'长方体、正方体、长方形、正方形、三角形的特征',ic:'🧊',tag:'课内',w:'数图形先想它的样子，再数面、顶点、棱、边和角',no:['长方体只有 4 个面','三角形有 3 个直角','正方形有 5 条边'],I:[[0,5],[0,5],[0,5]],N:[[2,4],[2,5],[3,6]]}),
+ fCountSeg({n:'数线段和角',kp:'每两个点连一条线段，不重不漏',ic:'📐',tag:'YMO',w:'先固定一个点，和后面的点逐个配，再换下一个点，一对一对地数',no:['只数最长的一条','忘了两个点也能配一条','重复数了同一对'],N:[[3,5],[4,6],[5,8]]}),
+ fInterval({n:'间隔与楼层',kp:'层数比楼层少 1，次数比段数少 1',ic:'🪜',tag:'YMO',w:'从 1 楼到几楼只上了层数减 1 层；锯成几段只要锯段数减 1 次',no:['住几楼就走了几层','锯 4 段要锯 4 次','段数比次数少 1'],F:[[3,8],[4,9],[5,10]],S:[[10,20],[15,30],[20,40]],N:[[4,6],[5,7],[6,9]],M:[[2,5],[3,6],[4,8]],F1:[[2,4],[2,4],[3,4]],U:[[2,6],[3,8],[4,10]]}),
+ fTransfer({n:'移多补少',kp:'给完一样多，两人原来相差 2 个「给的数量」',ic:'🍎',tag:'YMO',w:'甲给乙一些后一样多，说明甲原来比乙多出两个「给的数量」',no:['相差就是一个给的数量','把多出来的都给别人','一样多说明原来也一样多'],A:[[4,12],[10,20],[15,30]],K:[[1,4],[2,6],[3,9]]}),
+ fWrongOp({n:'错中求解',kp:'看错数，先算看多了还是看少了',ic:'🔍',tag:'YMO',w:'把数看大了，结果也跟着大；看小了，结果也跟着小，先算看错的那一部分',no:['直接把错误结果当答案','看错了不影响结果','只改个位上的数'],B:[[10,40],[20,60],[30,90]],X:[[2,9],[3,9],[4,9]],D:[[1,4],[2,6],[3,8]],A:[[20,60],[40,90],[50,99]]}),
+ fSum({n:'等差数列求和',kp:'和 =（首项 + 末项）× 项数 ÷ 2',ic:'➕',tag:'YMO',w:'先看差是不是都一样，再用首项加末项的和乘项数除以 2',no:['把所有数直接相乘','首项加末项再除以 2 就完','项数就是最后一个数'],S:[[1,9],[2,15],[5,30]],D:[[2,5],[2,6],[3,8]],N:[[5,5],[6,6],[7,9]],M:[[10,25],[20,50],[30,80]]})
 ];
 const P2=[
  fChain({n:'100 以内连加连减',kp:'从左往右按顺序算',ic:'🔗',w:'连加连减从左往右一步一步算',no:['先算后面的再算前面的','三个数一起算','顺序错了结果就错'],A:[[10,40],[20,60],[30,70]],B:[[5,30],[10,40],[10,40]],C:[[3,20],[5,30],[10,40]],max:100}),
@@ -928,7 +1527,13 @@ const P2=[
  fUnit({n:'长度单位（米和厘米）',kp:'1 米 = 100 厘米',ic:'📏',w:'米是大单位，厘米是小单位，大单位换小单位用乘法',no:['1 米 = 10 厘米','大单位换小单位用除法','米和厘米直接相加当换算'],U:'米',V:'厘米',f:100,A:[[1,9],[2,9],[2,9]]}),
  fUnit({n:'质量单位（千克和克）',kp:'1 千克 = 1000 克',ic:'⚖',w:'千克是大单位，克是小单位，大单位换小单位用乘法',no:['1 千克 = 100 克','大单位换小单位用除法','千克和克直接相加当换算'],U:'千克',V:'克',f:1000,A:[[1,5],[1,9],[2,9]]}),
  fSeq({n:'找规律（变大变小）',kp:'看相邻两个数相差几',ic:'🔍',w:'相邻两个数相差同样多，就按这个差接着往后写',no:['只看最后一个数乱猜','把差当成前一个数','不加差直接照抄'],S:[[10,40],[20,60],[50,90]],D:[[2,8],[3,9],[4,12]]}),
- fMulDiv({n:'乘除法应用题',kp:'求几个几用乘法，平均分用除法',ic:'📦',w:'求几个几一共多少用乘法，平均分求每份多少用除法',no:['求一共用除法','平均分用乘法','只看数字大小选运算'],op:'both',A:[[2,6],[2,9],[3,9]],B:[[2,5],[2,9],[3,9]]})
+ fMulDiv({n:'乘除法应用题',kp:'求几个几用乘法，平均分用除法',ic:'📦',w:'求几个几一共多少用乘法，平均分求每份多少用除法',no:['求一共用除法','平均分用乘法','只看数字大小选运算'],op:'both',A:[[2,6],[2,9],[3,9]],B:[[2,5],[2,9],[3,9]]}),
+ fNumPlace({n:'万以内数的认识',kp:'千位、百位、十位、个位，满十进一',ic:'🔢',tag:'课内',w:'从右往左是个、十、百、千；各数位上的数表示几个千、几个百、几个十和几个一',no:['千位上的数表示几个百','最接近的整百数看个位','数位从左边数起'],kind:'d4',T:[[2,9],[2,9],[2,9]]}),
+ fSumDiff({n:'和差问题',kp:'大数 =（和 + 差）÷ 2',ic:'🧩',tag:'YMO',w:'和加上差就是大数的两倍，和减去差就是小数的两倍',no:['大数就等于和','大数就等于差','求大数用和乘差'],L:[[3,20],[10,40],[15,80]],D:[[1,10],[2,15],[3,30]]}),
+ fAge({n:'年龄问题',kp:'年龄差永远不变',ic:'👨‍👦',tag:'YMO',w:'两个人一起长大，年龄差永远不变；求几倍用除法',no:['过几年年龄差也变','年龄差会翻倍','求几倍用加法'],B:[[5,9],[6,12],[8,14]],D:[[25,32],[26,34],[28,36]],K:[[2,2],[2,3],[3,4]]}),
+ fPlant({n:'植树问题',kp:'两端都种：棵数 = 间隔数 + 1',ic:'🌳',tag:'YMO',w:'两端都种时棵数比间隔数多 1；圆形首尾相接时盆数等于间隔数',no:['棵数等于间隔数','棵数比间隔数少 1','圆形花坛要多加一盆'],G:[[2,5],[3,8],[4,10]],N:[[4,9],[6,12],[8,16]]}),
+ fEuler({n:'一笔画',kp:'奇点 0 个或 2 个就能一笔画',ic:'✏️',tag:'YMO',w:'数一数奇点的个数：没有奇点或只有两个奇点能一笔画完，每多两个奇点就多一笔',no:['只有一个奇点也能一笔画','每多一个奇点多一笔','有奇点就一定不能一笔画'],O:[[0,2],[1,3],[2,4]]}),
+ fClock({n:'经过时间',kp:'1 时 = 60 分，先化成分钟再加减',ic:'⏱️',tag:'YMO',w:'先把几时几分都化成分钟，再相减或相加，满 60 分就进 1 时',no:['1 时 = 100 分','分钟直接满十进一','经过时间用两个钟面数相减'],H:[[7,10],[7,10],[8,10]],M:[[5,30],[5,30],[10,40]],D:[[15,50],[20,60],[20,70]]})
 ];
 const P4=[
  fMulDiv({n:'三位数乘两位数',kp:'先用两位数个位乘，再用十位乘，最后相加',ic:'✖',w:'先用两位数个位上的数去乘，再用十位上的数去乘，最后把两次的积加起来',no:['十位乘完忘了末位对齐','只乘个位忘了十位','两次的积相减'],op:'×',A:[[100,300],[200,600],[300,900]],B:[[11,30],[20,60],[20,99]]}),
@@ -940,7 +1545,16 @@ const P4=[
  fTriangle({n:'三角形',kp:'内角和 180°，两边之和大于第三边',ic:'📐',w:'三角形三个内角加起来是 180 度，任意两边之和大于第三边',no:['内角和是 360 度','两边之和等于第三边','等腰三角形底角不相等'],A:[[2,7],[3,8],[4,8]],B:[[3,10],[5,15],[8,20]]}),
  fAverage({n:'平均数',kp:'总数 ÷ 份数 = 平均数',ic:'📊',w:'先把几个数合起来求总数，再除以个数，就是平均数',no:['把平均数相加','用最大数减最小数','总数不除以个数'],A:[[10,40],[20,60],[30,90]],M:[[15,30],[20,50],[30,60]]}),
  fMulAdd({n:'乘加乘减混合',kp:'先算乘法，再算加法',ic:'✳',w:'有乘法又有加法，先算乘法再算加法',no:['先算加法再算乘法','从左往右不管顺序','把乘法当加法'],A:[[10,40],[20,60],[30,90]],B:[[2,6],[3,9],[4,12]],C:[[5,40],[10,80],[20,120]]}),
- fSeq({n:'找规律（数列）',kp:'看相邻两个数相差几',ic:'🔍',w:'相邻两个数相差同样多，就按这个差接着算',no:['只看最后一个数乱猜','把差当成前一个数','不加差直接照抄'],S:[[10,50],[20,80],[30,90]],D:[[3,9],[4,12],[6,15]]})
+ fSeq({n:'找规律（数列）',kp:'看相邻两个数相差几',ic:'🔍',w:'相邻两个数相差同样多，就按这个差接着算',no:['只看最后一个数乱猜','把差当成前一个数','不加差直接照抄'],S:[[10,50],[20,80],[30,90]],D:[[3,9],[4,12],[6,15]]}),
+ fAngle({n:'角的度量',kp:'直角 90°，平角 180°，周角 360°',ic:'📐',tag:'课内',w:'先记牢直角、平角、周角的度数，再按题意加一加或减一减',no:['平角是 360 度','周角是 180 度','两个角拼起来要用乘法'],A:[[15,90],[20,120],[25,150]],I:[[0,3],[2,7],[4,11]]}),
+ fQuad({n:'平行四边形和梯形',kp:'对边相等；等腰梯形两条腰相等',ic:'🔷',tag:'课内',w:'平行四边形的对边相等，相邻两条边各出现两次；梯形的周长是四条边相加',no:['平行四边形四条边一样长','平行四边形周长只算相邻两条边','梯形两条腰不一样长'],L:[[3,10],[5,14],[6,18]],W:[[2,8],[3,9],[4,10]],O:[[2,6],[3,8],[4,10]]}),
+ fLaw({n:'运算定律（简便计算）',kp:'先找能凑成 100 的数',ic:'🧮',tag:'课内',w:'先找能凑成整百的两个数，或者把 99 个几看成 100 个几再减 1 个几',no:['25 和 4 不能凑成 100','99 个几再加 1 个几还是 99 个','从左往右硬算最省事'],A:[[3,9],[4,9],[5,12]],B:[[11,40],[21,49],[31,49]]}),
+ fDecMove({n:'小数点移动（积的变化）',kp:'小数点向右移一位，数扩大到 10 倍',ic:'🔢',tag:'课内',w:'小数点向右移一位就乘 10，向左移两位就除以 100；一个因数乘几，积也乘几',no:['小数点向右移一位是缩小','小数点向左移是扩大','一个因数变大，积不变'],T:[[11,49],[15,69],[12,89]],N:[[2,9],[3,9],[4,9]]}),
+ fMeet({n:'相遇问题',kp:'速度和 × 相遇时间 = 路程',ic:'🚶',tag:'YMO',w:'两个人相向走，1 小时合起来走的路程是两个速度相加，再用总路程除以速度和',no:['两人的路程要相减','速度和等于速度差','相遇时间等于路程乘速度和'],V:[[3,9],[4,12],[5,15]],T:[[2,6],[3,8],[4,10]]}),
+ fTrain({n:'火车过桥',kp:'路程 = 桥长 + 车长',ic:'🚄',tag:'YMO',w:'火车从车头上桥到车尾离桥，走的路程是桥长加车长',no:['路程只算桥长','路程只算车长','时间等于路程乘速度'],R:[[4,9],[5,12],[6,15]],V:[[2,6],[3,9],[4,12]],T:[[3,8],[4,10],[5,12]]}),
+ fBoat({n:'流水行船',kp:'顺水 = 船速 + 水速，逆水 = 船速 − 水速',ic:'⛵',tag:'YMO',w:'顺水速度是船速加水速，逆水速度是船速减水速；两个速度相加除以 2 就是船速',no:['顺水速度是船速减水速','逆水速度是船速加水速','顺水速度加逆水速度就是船速'],S:[[5,12],[8,16],[10,20]],W:[[1,3],[2,4],[2,5]],A:[[8,20],[10,24],[12,28]]}),
+ fSquare({n:'方阵问题',kp:'最外层人数 = 每边人数 × 4 − 4',ic:'🟦',tag:'YMO',w:'正方形方阵最外层，四个角的人都被两边数过，所以每边乘 4 再减 4',no:['最外层就是每边乘 4','最外层不用减角上的 4 人','方阵总人数是每边乘 4'],N:[[3,8],[4,10],[5,12]],M:[[2,5],[3,7],[4,8]]}),
+ fCountRect({n:'数图形（图形计数）',kp:'数长方形：横线段数 × 竖线段数',ic:'🔳',tag:'YMO',w:'先横着数能组成多少条线段，再竖着数能组成多少条线段，最后乘起来',no:['小方格个数就是长方形个数','只数横着的线段','数图形用加法'],R:[[1,2],[2,3],[3,4]],C:[[2,3],[2,4],[3,5]],N:[[3,5],[4,6],[5,8]]})
 ];
 const P5=[
  fDecMul({n:'小数乘法',kp:'先按整数乘，再看因数有几位小数',ic:'✖',w:'先按整数乘法算出积，因数有一位小数，积也有一位小数',no:['把小数点丢掉了','小数位数算错','先点小数点再乘'],dec:true,mode:'mul',A:[[2,9],[11,49],[12,99]],B:[[2,5],[2,9],[3,9]]}),
@@ -952,7 +1566,14 @@ const P5=[
  fVolBox({n:'长方体的体积和表面积',kp:'体积 = 长 × 宽 × 高',ic:'🧊',w:'长方体的体积等于长乘宽乘高；表面积是六个面的面积和',no:['体积 = 长 + 宽 + 高','表面积只算一个面','棱长总和乘 6'],R:[[2,6],[2,8],[3,10]]}),
  fFactors({n:'因数和倍数',kp:'一个数最小的因数是 1，最大的因数是它自己',ic:'🔢',w:'一对一对地找因数；两个数公有因数里最大的是最大公因数，公有倍数里最小的是最小公倍数',no:['1 不是任何数的因数','最大公因数等于两个数相乘','最小公倍数就是两个数的积'],N:[[6,24],[8,36],[12,48]],P:[[4,16],[6,24],[8,30]]}),
  fFracCmp({n:'分数比大小（同分母）',kp:'分母相同，分子大的分数大',ic:'🍰',w:'分母相同时，分子大的分数就大',no:['分母大分数就大','分子小分数大','看分子分母差多少'],D:[[5,9],[6,12],[8,15]]}),
- fFracAdd({n:'同分母分数加减法',kp:'分母不变，分子相加减',ic:'🍰',w:'同分母分数相加减，分母不变，只把分子相加减',no:['分母也相加','分子分母都加','分子不变分母加'],D:[[5,9],[6,12],[8,15]]})
+ fFracAdd({n:'同分母分数加减法',kp:'分母不变，分子相加减',ic:'🍰',w:'同分母分数相加减，分母不变，只把分子相加减',no:['分母也相加','分子分母都加','分子不变分母加'],D:[[5,9],[6,12],[8,15]]}),
+ fFracSimp({n:'约分（最简分数）',kp:'分子分母同时除以最大公因数',ic:'🍰',tag:'课内',w:'先找分子和分母的最大公因数，再把分子分母同时除以它',no:['分子分母同时加同一个数','只除分子不除分母','约分后分数变大'],D:[[4,9],[6,12],[8,15]]}),
+ fPrime({n:'质数和合数',kp:'质数只有 1 和它自己两个因数',ic:'🔢',tag:'YMO',w:'质数只有 1 和它自己两个因数；合数还有别的因数，最小的质因数是能整除它的最小质数',no:['1 是质数','2 是合数','质数有 3 个因数'],N:[[2,20],[10,40],[20,60]],R:[[2,10],[5,18],[8,25]],W:[[8,12],[10,14],[12,16]]}),
+ fDivRule({n:'整除特征（3 和 9）',kp:'能被 3 整除：各位数字和是 3 的倍数',ic:'➗',tag:'YMO',w:'先算各位数字和，再看它是不是 3 或 9 的倍数',no:['能被 3 整除看个位','各位数字和是 3 的倍数就能被 9 整除','数字越大越能被 3 整除'],N:[[12,99],[100,499],[500,999]]}),
+ fMod({n:'余数问题',kp:'同余和倍数：从小的数一个个试',ic:'🔁',tag:'YMO',w:'先写出满足一个条件的数，再挑出也满足另一个条件的；能被另一个数整除的数，就是它的倍数',no:['余数可以比除数大','同时被两个数整除，只要被其中一个整除','商就是要找的个数'],A:[[3,6],[3,7],[4,8]],B:[[4,7],[4,8],[5,9]],N:[[40,90],[80,140],[100,200]],D:[[2,8],[3,9],[2,9]]}),
+ fSurplus({n:'盈亏问题',kp:'人数 =（盈 + 亏）÷ 每人相差数',ic:'🍬',tag:'YMO',w:'两次分法相差的总数，除以每人相差的数，就是人数',no:['把盈和亏相减','人数等于盈亏之和','每人相差数不用算'],N:[[3,9],[5,12],[8,15]],D:[[1,3],[2,4],[2,5]],A:[[2,6],[3,8],[4,9]],M:[[2,15],[4,20],[6,25]]}),
+ fChase({n:'追及问题',kp:'追及时间 = 路程差 ÷ 速度差',ic:'🏃',tag:'YMO',w:'追的人每小时比前面的人多走的就是速度差，用相差的路程除以速度差就是追的时间',no:['追及用速度和','速度差等于速度相加','追及时间等于路程乘速度差'],V:[[4,9],[5,12],[6,15]],D:[[1,3],[2,4],[3,5]],T:[[2,6],[3,8],[4,9]]}),
+ fStrategy({n:'报数策略',kp:'把关键数留给对方',ic:'🎯',tag:'YMO',w:'每次能拿 1 到几根，关键是把「两人合起来拿的根数」凑成固定的数，把倍数留给对方',no:['先拿的人一定输','随便拿就能赢','把多的都拿完'],K:[[2,3],[2,4],[3,5]],N:[[10,30],[15,40],[20,50]]})
 ];
 const P6=[
  fFracApply({n:'分数应用题（几分之几）',kp:'求一个数的几分之几用乘法',ic:'🍰',w:'求一个数的几分之几，先把这个数平均分成若干份，再取几份',no:['把分母乘到总数上','只看分子不看分母','用总数除以分子'],D:[[2,6],[3,8],[4,9]],K:[[2,9],[3,12],[5,20]]}),
@@ -964,19 +1585,35 @@ const P6=[
  fVolume3({n:'圆锥的体积',kp:'体积 = 底面积 × 高 ÷ 3',ic:'🍦',w:'圆锥的体积等于和它等底等高的圆柱体积的三分之一',no:['底面积乘高不减 3','底面积乘高再乘 2','半径乘高'],shape:'cone',R:[[2,6],[2,8],[3,9]]}),
  fScale({n:'比例尺',kp:'图上距离 : 实际距离 = 比例尺',ic:'🗺',w:'图上距离比实际距离等于比例尺，图上距离乘比例尺的分母得实际厘米数，再换算成米',no:['实际距离 = 图上距离 ÷ 分母','忘了厘米换米要除以 100','比例尺 1:100 当成 1 比 100 米'],B:[[100,200],[200,500],[500,1000]],KM:[[2,6],[3,9],[5,12]]}),
  fNeg({n:'负数的比较',kp:'负数比大小：离 0 越近的负数越大',ic:'🌡',w:'负数比大小，离零越近的负数反而越大',no:['数字大负数就大','负数没有大小','把负号去掉比大小'],A:[[2,9],[3,15],[5,20]]}),
- fPercent({n:'百分数的应用',kp:'先找单位 1，再看谁占谁的百分之几',ic:'％',w:'求一个数的百分之几用乘法；已知百分之几是多少求整体用除法',no:['单位 1 找错','该乘的时候用除法','百分数相加减'],B:[[20,40],[40,75],[50,80]],K:[[3,10],[2,8],[2,6]]})
+ fPercent({n:'百分数的应用',kp:'先找单位 1，再看谁占谁的百分之几',ic:'％',w:'求一个数的百分之几用乘法；已知百分之几是多少求整体用除法',no:['单位 1 找错','该乘的时候用除法','百分数相加减'],B:[[20,40],[40,75],[50,80]],K:[[3,10],[2,8],[2,6]]}),
+ fFracMul({n:'分数乘除法',kp:'分数乘整数：分子乘整数，分母不变',ic:'✖',tag:'课内',w:'分数乘整数，分子和整数相乘，分母不变；分数除以整数，分子除以整数，分母不变',no:['分子分母都乘整数','分数除以整数，分母除以整数','分数乘法要通分'],D:[[2,6],[3,8],[4,9]],M:[[2,6],[3,8],[4,9]]}),
+ fProp({n:'正比例和反比例',kp:'比值一定成正比例，乘积一定成反比例',ic:'📈',tag:'课内',w:'总价和数量成正比例；总量不变时，每天做的个数和天数成反比例；正比例看比值，反比例看乘积',no:['正比例两个量相加','反比例用除法','成比例的比值会变'],A:[[2,6],[3,8],[4,9]],P:[[3,9],[4,12],[5,15]],B:[[2,6],[3,8],[4,9]],D:[[2,6],[3,9],[4,12]],X:[[2,5],[3,6],[4,8]],Y:[[2,6],[3,8],[4,9]],M:[[2,3],[2,4],[3,4]]}),
+ fPigeon({n:'鸽巢问题（抽屉原理）',kp:'至少数 = 商 + 1（有余数时）',ic:'🕊',tag:'课内',w:'把鸽子平均放进笼子，总有一个笼子不少于「商加一」只；求「至少摸几个才保证」就看最倒霉的情况',no:['至少数就是平均数','余下的可以不管','摸球时一种颜色摸完就保证'],N:[[5,20],[10,30],[15,40]],M:[[2,5],[3,7],[4,8]],K:[[3,5],[4,6],[5,8]],A:[[25,45],[30,50],[35,55]]}),
+ fWork({n:'工程问题',kp:'把工程总量看作 1',ic:'🏗',tag:'YMO',w:'把工程总量看作 1，谁几天做完，每天就完成几分之一，再按合作或先后算',no:['把天数直接相加','工程总量一定要知道是多少','合作时间等于两个单独时间之和']}),
+ fConc({n:'浓度问题',kp:'浓度 = 盐 ÷ 盐水 × 100%',ic:'🧂',tag:'YMO',w:'盐水质量是盐加水；求浓度用盐除以盐水再化成百分数；求盐用盐水乘浓度',no:['浓度 = 盐 ÷ 水','盐水质量不算水','百分数要除以 10'],M:[[1,6],[2,10],[3,12]],P:[[0,4],[1,6],[2,7]]}),
+ fCow({n:'牛吃草问题',kp:'先求每天新长多少草，再求原有草量',ic:'🐄',tag:'YMO',w:'牛吃掉的草等于原有草加新长的草；两次吃的总量相差多少，就是多出的那些天新长出来的',no:['草的总量不变','每天新长的草不用算','牛越多吃的天数越多']}),
+ fTelescope({n:'分数裂项求和',kp:'相邻两个分数拆成差，中间都抵消',ic:'🧩',tag:'YMO',w:'每一项拆成两个分数相减，前后一项的尾巴和下一项的头正好抵消，只剩第一项和最后一项',no:['中间不能抵消','裂项后变成相加','分母直接相加'],N:[[4,8],[5,10],[6,12]]}),
+ fNewOp({n:'定义新运算',kp:'按规定的式子代入数字算',ic:'※',tag:'YMO',w:'照着规定的式子，把两个数代进去，先算乘除后算加减',no:['直接算两个数的和','定义的式子不用管','先算加减再算乘除'],X:[[2,9],[3,10],[4,12]],Y:[[2,9],[3,10],[4,12]]})
 ];
-const GRADE_PACKS={1:P1,2:P2,3:G3,4:P4,5:P5,6:P6};
-function gradeSize(g){const p=GRADE_PACKS[g]||G3;return p.length}
+const P3=[...G3,
+ fRestore({n:'还原问题',kp:'倒着推：加变减、减变加、乘变除',ic:'🔄',tag:'YMO',w:'从结果出发倒着推：原来加的就减回去，减的就加回去，乘的就除回去',no:['倒着推时符号不变','从结果继续往前算','最后一步不用除'],A:[[3,9],[5,12],[8,15]],B:[[1,5],[2,6],[3,9]],X:[[2,9],[3,12],[4,15]]}),
+ fSumTimes({n:'和倍问题',kp:'小数是 1 份，大数是几份',ic:'📦',tag:'YMO',w:'把小数看作一份，大数就是几份，一共是份数加一份，先求一份',no:['把和直接除以倍数','大数就是和的一半','份数就是倍数'],K:[[2,4],[3,5],[4,6]],L:[[3,12],[8,20],[10,30]]}),
+ fSubst({n:'等量代换',kp:'相等的量可以互相替换',ic:'⚖️',tag:'YMO',w:'把一种量换成和它相等的另一种量，再乘一乘',no:['代换时把数量相加','等量不能替换','只换一半'],K:[[2,4],[2,5],[3,6]],N:[[2,5],[3,6],[4,8]],X:[[2,5],[3,6],[4,8]]}),
+ fVenn({n:'重叠问题（容斥）',kp:'两组合起来，减去重复数过的',ic:'🔵',tag:'YMO',w:'两组成员相加时，两种都喜欢的人被数了两次，要减去一次',no:['两组人数直接相加就是全班','两种都喜欢的人不用减','用总人数除以二'],A:[[8,20],[12,30],[15,36]],B:[[8,20],[12,30],[15,36]]}),
+ fPerim({n:'巧求周长',kp:'拼一拼、剪一剪，先找新长方形的长和宽',ic:'📏',tag:'YMO',w:'拼成长方形时，拼在一起的边不算周长；剪去最大正方形，它的边长等于长方形的宽',no:['拼起来的周长就是两个周长相加','剪去正方形，周长也少了正方形的周长','周长等于长乘宽'],L:[[5,9],[8,14],[10,18]],W:[[2,4],[3,6],[4,8]],S:[[3,9],[5,12],[8,16]]}),
+ fPuzzle({n:'算式谜',kp:'把相同的图形看成一个数，倒着求',ic:'❓',tag:'YMO',w:'把相同的图形看成一个数，先用总和减去多出来的部分，再倒着求',no:['图形可以随便填','倒着求时加法的地方还是用加法','不用看相同的图形'],X:[[2,9],[3,12],[3,15]],A:[[1,9],[2,15],[3,20]],K:[[2,5],[3,8],[4,9]],D:[[2,8],[3,10],[4,12]]})
+];
+const GRADE_PACKS={1:P1,2:P2,3:P3,4:P4,5:P5,6:P6};
+function gradeSize(g){const p=GRADE_PACKS[g]||P3;return p.length}
 function applyGrade(g){
   g=[1,2,3,4,5,6].indexOf(+g)>=0?+g:3;
   if(!G3EX)G3EX=EX.slice();
   curGrade=g;
-  const pack=GRADE_PACKS[g]||G3;
+  const pack=GRADE_PACKS[g]||P3;
   CH.length=0;pack.forEach(c=>CH.push(c));
   CH.forEach((c,i)=>{c.ci=i});
   EX.length=0;
-  if(g===3)G3EX.forEach(fn=>EX.push(fn));
+  if(g===3){G3EX.forEach(fn=>EX.push(fn));for(let i=24;i<pack.length;i++)EX.push(pack[i].ex)}
   else pack.forEach(c=>EX.push(c.ex));
 }
 
@@ -1003,7 +1640,7 @@ function EX0(it){const N=nums(it),b=it.lv===3?1000:100;   // 凑整加法
   return{vid:'s',steps:[`先找能凑成整${b===1000?'千':'百'}的两个数：${N[0]} + ${N[2]} = ${b}`,`再加剩下的：${b} + ${N[1]} = ${b+N[1]}`],done:b+N[1]}}
 function EX1(it){const N=nums(it),b=it.lv===3?1000:100;   // 减法巧算
   if(it.form===1)return{vid:'b',steps:[`两次一共要减去：${N[0]} − ${N[2]} = ${N[0]-N[2]}`,`已经减了 ${N[1]}，还要再减：${N[0]-N[2]} − ${N[1]} = ${N[0]-N[2]-N[1]}`],done:N[0]-N[2]-N[1]};
-  const [a,p,q,r,s]=N,st=[`连续减两个数，等于减去它们的和：${p} + ${q} = ${b}`,`${a} − ${b} = ${a-b}`];
+  const [a,p,q,r,s]=N,st=[`连续减两个数，等于减去它们的和：先算 ${p} + ${q}`,`${a} − ${b} = ${a-b}`];
   if(it.lv===2)st.push(`再减剩下的 ${r}：${a-b} − ${r} = ${a-b-r}`);
   if(it.lv===3)st.push(`再凑一次：${r} + ${s} = ${b}`,`${a-b} − ${b} = ${a-b*2}`);
   return{vid:'n'+N.length,steps:st,done:N.length===3?a-b:N.length===4?a-b-r:a-b*2}}
@@ -1300,6 +1937,12 @@ const SPR={
  i22:'................|................|..gggggggggggg..|..gggggggggggg..|..GGGGGGGGGGGG..|................|..ccccccc.......|..ccccccc.......|..CCCCCCC.......|................|................|................|................|................|................|................',
  i23:'................|................|................|.rrr...yyy...bbb|.rrr.k.yyy.k.bbb|.rrr...yyy...bbb|.rRr...yYy...bBb|................|....mmmmmmmmm...|..mmm......mmm..|..mm........mm..|..Mm........mM..|..MM........MM..|...M........M...|................|................',
  i24:'................|....bb......bb..|...bbbb....bbbb.|..bbbbbssbbbbb..|..bbbbssssbbbb..|..bbbssssssbbb..|...bssssssssb...|....ssssssss....|....ssssssss....|....ssssssss....|....ssssssss....|....ssssssss....|....ssssssss....|....ssssssss....|................|................',
+ i25:'................|..tttttttttttt..|..t..........t..|..t.tttttttt.t..|..t..........t..|..t.tttttttt.t..|..t..........t..|..t.ttttttt..t..|..t..........t..|..t........t.t..|..t.......tt.t..|..t......tt..t..|..t.....tt...t..|..tttttttttttt..|................|................',
+ i26:'................|...gggggggg.....|..gggggggggg....|..gg......gg....|..gg..GG..gg....|..gg......gg....|..gggggggggg....|...gggggggg.....|................|.....GGGGG......|....GGGGGGG.....|....GG...GG.....|....GG...GG.....|....GGGGGGG.....|.....GGGGG......|................',
+ i27:'................|.......bb.......|...bbbbbbbbbb...|.bb..........bb.|..b..........b..|..b..........b..|..b..........b..|...b........b...|....b......b....|.....b....b.....|......b..b......|.......bb.......|.......bb.......|.......bb.......|....bbbbbbbb....|...bbbbbbbbbb...',
+ i28:'................|....bbbbbbb.....|..bbbbbbbbbbb...|.bbbbbbbbbbbbb..|.bbbbbllllbbbb..|bbbbbllllllbbbb.|bbbbllllllllbbb.|bbbbllllllllbbb.|bbbbllllllbbb...|bbbbllllllbb....|bbbblllllbb.....|.bbbbllbb.......|..bbbbbb........|...bbbb.........|................|................',
+ i29:'................|................|..tttttttttttt..|..tTTTTTTTTTTt..|..tTtTTTTTTTTt..|..tTTtTTTTTTTt..|..tTtTTTTTTTTt..|..tTTtTTTTTTTt..|..tTtTTTTTTTTt..|..tTTtTTTTTTTt..|..tTtTTTTTTTTt..|..tTTTTTTTTTTt..|..tttttttttttt..|................|................|................',
+ i30:'................|....yyyyyyy.....|...yyyyyyyyy....|..yyyy...yyyy...|..yyy.....yyy...|..yyy....yyy....|.........yyy....|........yyy.....|.......yyy......|.......yyy......|................|.......yyy......|.......yyy......|................|................|................',
  crab:'................|..cc......cc....|.cccc....cccc...|..cCccccccCc....|..cccccccccccc..|.cccccccccccccc.|.ccwkcccccckwcc.|.cccccccccccccc.|.cccccccccccccc.|..CCCCCCCCCCCC..|...CC..CC..CC...|..CC...CC...CC..|................|................|................|................',
  gull:'................|................|....wwww........|...wwwwwwy......|...wWwwwwwyy....|...WWwwwwww.....|..wWWWwwwwww....|..wWWWwwww......|..wWWWwww.......|...wwwwwww......|....wwwwww......|.....wwww.......|......Ww........|......W.........|................|................',
  turtle:'................|..........dd....|....ddddddd.d...|...dDDDDDdddd...|..dDDmmDDDdddd..|..dDmDDmDDddd...|..dDDDDDDddd....|..dDmDDmDDddd...|...dDDDDDdddd...|..ddddddddddd...|.dd..dd..dd.dd..|.d...dd..dd..d..|................|................|................|................',
@@ -1519,7 +2162,7 @@ function renderStats(){
   $('s-learn').textContent=learning;$('s-due').textContent=dueList().length;$('s-streak').textContent=weekDays();
   const sa=$('s-album');if(sa)sa.textContent=albumCount();
   const wbs=$('wb-stat');if(wbs){const a=wbActive().length,f=wbGradeFixed();wbs.textContent=`错题本：还有 ${a} 道要订正${f?`（已订正 ${f} 道）`:''}`}
-  const pn=$('parent-note');if(pn){const g=activeGrade(),extra=g===3?'（课本为主，含 6 个浅奥专题）':'';pn.textContent=`${GR_LABEL[g]} · ${N} 个知识点${extra}。星星只给「不看例题、不要提示、没有答错」的一次全对，一天最多一颗；三个不同日子各拿一颗才算「已掌握」。宝箱：练过的关到了复习日就漂来一个宝箱，每个宝箱只答 1 道题，答对就开；哪天漂来会写在地图每一关上。`}
+  const pn=$('parent-note');if(pn){const g=activeGrade(),extra=g===3?'（课本为主，另含浅奥与 YMO 专题）':'';pn.textContent=`${GR_LABEL[g]} · ${N} 个知识点${extra}。星星只给「不看例题、不要提示、没有答错」的一次全对，一天最多一颗；三个不同日子各拿一颗才算「已掌握」。宝箱：练过的关到了复习日就漂来一个宝箱，每个宝箱只答 1 道题，答对就开；哪天漂来会写在地图每一关上。`}
   const last=(cur().history||[]).slice(-1)[0],tip=$('parent-tip');
   if(tip){const ch=last&&CH[last.ch-1];tip.textContent=ch?(curGrade===3&&ASK[last.ch-1]?`今天玩了「${ch.name}」，可以问他：${ASK[last.ch-1]}`:`今天玩了「${ch.name}」，可以请孩子讲一讲这道题是怎么想的。`):'孩子玩过一关以后，这里每天给你一句可以问他的话。'}
 }
@@ -1755,7 +2398,7 @@ function renderAccounts(){
     <p class="small acc-note">同一台设备上，几个孩子各用一个账号：各自记自己的星星、学会了哪几关、图鉴、同伴和成长，切换不影响别人。当前：<b>${esc(activeName())}</b>（${gradeName(activeGrade())}）。</p>
     ${rows}
     ${ed&&ed.id==='new'?form('new','',3):`<div class="acc-row"><button type="button" class="pbtn ghost sm" data-acc="new">＋ 新建账号</button></div>`}
-    <p class="small">新建账号后会留在这个设置页（不弹新手说明、不跳到第 1 关），点左上「返回地图」开始玩；想先看规则点「怎么玩（规则）」。四年级及以上默认「进阶」，其余默认「入门」，上面难度里随时能改。题库按 1–6 年级分开（一年级到六年级各一套知识点和关卡，三年级 24 关）；每个年级的进度分开记，改年级不会串。</p></div>`;
+    <p class="small">新建账号后会留在这个设置页（不弹新手说明、不跳到第 1 关），点左上「返回地图」开始玩；想先看规则点「怎么玩（规则）」。四年级及以上默认「进阶」，其余默认「入门」，上面难度里随时能改。题库按 1–6 年级分开（一年级到六年级各一套知识点和关卡，三年级 30 关）；每个年级除课本单元外还有 YMO 常见专题；每个年级的进度分开记，改年级不会串。</p></div>`;
 }
 function saveAccountForm(){
   const ed=state.accEdit,name=(($('acc-name')||{}).value)||'',grade=(($('acc-grade')||{}).value)||3;
