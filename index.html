@@ -334,7 +334,7 @@ html[data-theme="dark"] #pad{background:#0b1824}
     <div id="account-box" class="accbox"></div>
     <div class="wbstat" id="wb-stat"></div>
     <div class="tip" id="parent-tip"></div>
-    <p class="small" id="parent-note">三年级 30 个知识点（课本为主，另含浅奥与 YMO 专题）。星星只给「不看例题、不要提示、没有答错」的一次全对，一天最多一颗；三个不同日子各拿一颗才算「已掌握」。宝箱：练过的关到了复习日就漂来一个宝箱，每个宝箱只答 1 道题，答对就开；哪天漂来会写在地图每一关上。</p>
+    <p class="small" id="parent-note">三年级 46 个知识点（课本为主，另含浅奥与 YMO 专题）。星星只给「不看例题、不要提示、没有答错」的一次全对，一天最多一颗；三个不同日子各拿一颗才算「已掌握」。宝箱：练过的关到了复习日就漂来一个宝箱，每个宝箱只答 1 道题，答对就开；哪天漂来会写在地图每一关上。</p>
   </section>
 
     <div class="mapbar">
@@ -1498,6 +1498,200 @@ function fNewOp(c){
       const m=it.q.match(/求 (\d+) ◎ (\d+)/),x=+m[1],y=+m[2],sp=x+y,df=x-y,ans=sp*df;return{vid:'no3',steps:['先分别算出括号里的和与差',`${x} + ${y} = ${sp}`,`${x} − ${y} = ${df}`,`${sp} × ${df} = ${ans}`],done:ans}
     }});
 }
+/* ===== 2026-12-28 WB 第七批：按 107 道 YMO 真题逐题校准补 P0 四类（速算、递推、盈亏差倍、数阵图形计数） =====
+   8 章全部在题目定义区、走同一台发动机；讲解第一句只给思路不写最终得数。 */
+function fQuickCalc(c){
+  return mkCh({...c,fam:'quickcalc',
+    F:[
+     (r,lv)=>{const k=r.i(...pk(r,c.K,lv)),d=r.i(...pk(r,c.D,lv));return{q:`计算：${2*k} × 5 + ${4*k} × 25 + ${8*k} × 125 + ${d} = ？`,a:1110*k+d}},
+     (r,lv)=>{const s=r.i(...pk(r,c.S,lv));return{q:`两位数乘 11，十位与个位之和不满 10 时，积的中间数字是 ${s}。这样的两位数有多少个？`,a:s}},
+     (r,lv)=>{const ns=r.i(...pk(r,c.K,lv)),a=r.i(1,ns),b=r.i(1,ns),d=r.i(1,ns),x=a*10+5,y=b*10+5,z=d*10+5;return{q:`计算：${x} × ${x} + ${y} × ${y} + ${z} × ${z} = ？`,a:x*x+y*y+z*z}}
+    ],
+    ex:it=>{
+      if(it.form===0){const m=it.q.match(/(\d+) × 5 \+ (\d+) × 25 \+ (\d+) × 125 \+ (\d+)/),k=+m[1]/2,d=+m[4],p1=10*k,p2=100*k,p3=1000*k,ans=p1+p2+p3+d;return{vid:'qc',steps:['先记住三个凑整：2 × 5 = 10，4 × 25 = 100，8 × 125 = 1000',`${2*k} × 5 = ${p1}，${4*k} × 25 = ${p2}，${8*k} × 125 = ${p3}`,`${p1} + ${p2} + ${p3} + ${d} = ${ans}`],done:ans}}
+      if(it.form===1){const s=+it.q.match(/中间数字是 (\d+)/)[1];return{vid:'qc2',steps:[`两位数乘 11，积的中间数字就是十位与个位之和`,`十位可以取 1 到 ${s}，个位跟着确定`,`所以一共有 ${s} 个`],done:s}}
+      const v=it.q.match(/(\d+) × \1/g).map(x=>+x.split(' ')[0]),sq=v.map(x=>x*x),ans=sq[0]+sq[1]+sq[2];return{vid:'qc3',steps:['个位都是 5 的数相乘：十位乘它加 1，后面接 25',`${v[0]} × ${v[0]} = ${sq[0]}，${v[1]} × ${v[1]} = ${sq[1]}，${v[2]} × ${v[2]} = ${sq[2]}`,`${sq[0]} + ${sq[1]} + ${sq[2]} = ${ans}`],done:ans}
+    }});
+}
+function fArithSeq(c){
+  return mkCh({...c,fam:'arithseq',
+    F:[
+     (r,lv)=>{const s=r.i(...pk(r,c.S,lv)),d=r.i(...pk(r,c.D,lv)),n=r.i(...pk(r,c.N,lv)),last=s+(n-1)*d;return{q:`等差数列 ${s}、${s+d}、…、${last} 一共有 ${n} 个数，它们的和是多少？`,a:n*(s+last)/2}},
+     (r,lv)=>{const n=r.i(...pk(r,c.G,lv))*4;return{q:`计算：${n} + ${n-1} − ${n-2} − ${n-3} + … + 4 + 3 − 2 − 1 = ？`,a:n}},
+     (r,lv)=>{const n=r.i(...pk(r,c.M,lv));return{q:`计算：1 + 2 + … + ${n} + … + 2 + 1 = ？`,a:n*n}}
+    ],
+    ex:it=>{
+      if(it.form===0){const m=it.q.match(/等差数列 (\d+)、(\d+)、…、(\d+) 一共有 (\d+)/),s=+m[1],last=+m[3],n=+m[4],t=s+last,ans=n*t/2;return{vid:'as',steps:['等差数列求和：首项加末项，乘项数再除以 2',`首项加末项：${s} + ${last} = ${t}`,`${t} × ${n} ÷ 2 = ${ans}`],done:ans}}
+      if(it.form===1){const n=+it.q.match(/^计算：(\d+)/)[1],g=n/4,u=n-3;return{vid:'as2',steps:['每 4 个数分成一组：加、加、减、减',`一组的值：${n} + ${n-1} − ${n-2} − ${u} = 4`,`${n} ÷ 4 = ${g} 组`,`${g} × 4 = ${n}`],done:n}}
+      const n=+it.q.match(/… \+ (\d+) \+ …/)[1],s=n*(n+1)/2,t=2*s,ans=t-n;return{vid:'as3',steps:[`从 1 加到 ${n}，再从 ${n-1} 加回 1`,`1 加到 ${n} 的和是 ${s}`,`${s} × 2 = ${t}`,`${t} − ${n} = ${ans}`],done:ans}
+    }});
+}
+function fRecurSeq(c){
+  const sq=(r,lv)=>{const k=r.i(...pk(r,c.K,lv)),a=k*k,b=(k+1)*(k+1),d=(k+2)*(k+2),e=(k+3)*(k+3),ans=(k+4)*(k+4);return[`找规律：${a}、${b}、${d}、${e}、（ ）里填多少？`,ans,k+4]};
+  return mkCh({...c,fam:'recurseq',
+    F:[
+     (r,lv)=>{const [q,a]=sq(r,lv);return{q,a}},
+     (r,lv)=>{const a=r.i(...pk(r,c.A,lv)),b=2*a-1,d=2*b-1,e=2*d-1;return{q:`找规律：${a}、${b}、${d}、${e}、（ ）里填多少？`,a:2*e-1}},
+     (r,lv)=>{const x=r.i(...pk(r,c.X,lv)),y=r.i(...pk(r,c.Y,lv)),c1=x+y,c2=y+c1;return{q:`找规律：${x}、${y}、${c1}、${c2}、（ ）里填多少？`,a:c1+c2}}
+    ],
+    ex:it=>{
+      if(it.form===0){const ns=it.q.match(/\d+/g).map(Number),t=Math.round(Math.sqrt(ns[0])),ans=(t+4)*(t+4);return{vid:'rs',steps:['这些数依次是 1×1、2×2、3×3……的平方',`括号前是 ${t+3} × ${t+3}，下一个是 ${t+4} × ${t+4}`,`${t+4} × ${t+4} = ${ans}`],done:ans}}
+      if(it.form===1){const ns=it.q.match(/\d+/g).map(Number),last=ns[3],two=last*2,ans=two-1;return{vid:'rs2',steps:['相邻两个数的差依次翻倍，也可以看成前一个数乘 2 再减 1',`用最后一个数再算一次：${last} × 2 = ${two}`,`${two} − 1 = ${ans}`],done:ans}}
+      const ns=it.q.match(/\d+/g).map(Number),p=ns[2],q=ns[3],ans=p+q;return{vid:'rs3',steps:['从第 3 个数起，每个数都是前两个数的和',`最后两个数是 ${p} 和 ${q}`,`${p} + ${q} = ${ans}`],done:ans}
+    }});
+}
+function fDiffTimes(c){
+  return mkCh({...c,fam:'difftimes',
+    F:[
+     (r,lv)=>{const k=r.i(...pk(r,c.K,lv)),s=r.i(...pk(r,c.S,lv)),d=(k-1)*s;return{q:`小明比小红多 ${d} 张卡片，小明的张数是小红的 ${k} 倍，小红有多少张？`,a:s}},
+     (r,lv)=>{const k=r.i(...pk(r,c.K,lv)),s=r.i(...pk(r,c.S,lv)),d=(k-1)*s;return{q:`小明比小红多 ${d} 张卡片，小明的张数是小红的 ${k} 倍，小明有多少张？`,a:s*k}},
+     (r,lv)=>{const k=r.i(...pk(r,c.K,lv)),s=r.i(...pk(r,c.S,lv)),d=(k-1)*s;return{q:`故事书比绘画书多 ${d} 本，故事书是绘画书的 ${k} 倍，故事书有多少本？`,a:s*k}}
+    ],
+    ex:it=>{
+      const m=it.q.match(/多 (\d+) [张本]/),k=+it.q.match(/的 (\d+) 倍/)[1],d=+m[1],s=d/(k-1),big=s*k,ans=/小红有多少张/.test(it.q)?s:big;
+      return{vid:'dt',steps:[`把小数看作 1 份，大数是 ${k} 份，相差 ${k-1} 份`,`先算 1 份：${d} ÷ ${k-1}`,/小红有多少张/.test(it.q)?`小红：${s} 张`:`大数：${s} × ${k} = ${big}`],done:ans};
+    }});
+}
+function fProfitLoss(c){
+  return mkCh({...c,fam:'profitloss',
+    F:[
+     (r,lv)=>{const a=r.i(...pk(r,c.A,lv)),df=r.i(2,5),b=a+df,p=r.i(...pk(r,c.P,lv)),n=r.i(1,Math.min(...pk(r,c.M,lv),df*p-1)),m=df*p-n;return{q:`老师分糖：每人分 ${a} 块多 ${m} 块，每人分 ${b} 块少 ${n} 块，有多少个小朋友？`,a:p}},
+     (r,lv)=>{const a=r.i(...pk(r,c.A,lv)),df=r.i(2,5),b=a+df,p=r.i(...pk(r,c.P,lv)),n=r.i(1,Math.min(...pk(r,c.M,lv),df*p-1)),m=df*p-n,tot=a*p+m;return{q:`老师分糖：每人分 ${a} 块多 ${m} 块，每人分 ${b} 块少 ${n} 块，一共有多少块糖？`,a:tot}},
+     (r,lv)=>{const A=r.i(...pk(r,c.B,lv)),B=r.i(...pk(r,c.B,lv)),x=r.i(...pk(r,c.X,lv)),y=r.i(...pk(r,c.Y,lv)),qa=Math.floor(A/x),qb=Math.floor(B/y);return{q:`有 ${A} 个苹果和 ${B} 个梨，每个果篮放 ${x} 个苹果和 ${y} 个梨，最多装几篮？`,a:Math.min(qa,qb)}}
+    ],
+    ex:it=>{
+      if(it.form===2){const m=it.q.match(/有 (\d+) 个苹果和 (\d+) 个梨，每个果篮放 (\d+) 个苹果和 (\d+) 个梨/),A=+m[1],B=+m[2],x=+m[3],y=+m[4],qa=Math.floor(A/x),qb=Math.floor(B/y),ans=Math.min(qa,qb);return{vid:'pl3',steps:['分别看苹果和梨各够装几篮，取较小的那个',`苹果够装：${A} ÷ ${x}`,`梨够装：${B} ÷ ${y}`,`比较 ${qa} 和 ${qb}，较少的决定篮数`,`最多装 ${ans} 篮`],done:ans}}
+      const m=it.q.match(/每人分 (\d+) 块多 (\d+) 块，每人分 (\d+) 块/),a=+m[1],mm=+m[2],b=+m[3],W=it.q.match(/少 (\d+) 块/),n=W?+W[1]:0,tot=mm+n,df=b-a,p=tot/df,ans=/一共有多少块糖/.test(it.q)?a*p+mm:p;
+      const st=['两种分法相差的总数，是「多出来的」加上「少的」',`总数相差：${mm} + ${n} = ${tot}`,`每人相差：${b} − ${a} = ${df}`];
+      if(ans===p)st.push(`人数：${tot} ÷ ${df} = ${p}`);
+      else{st.push(`先求人数：${tot} ÷ ${df} = ${p}`);st.push(`糖数：${a} × ${p} = ${a*p}`,`再加多出的 ${mm}：${a*p} + ${mm} = ${ans}`)}
+      return{vid:'pl',steps:st,done:ans};
+    }});
+}
+function fDualEq(c){
+  return mkCh({...c,fam:'dualeq',
+    F:[
+     (r,lv)=>{const a=r.i(...pk(r,c.A,lv)),b=r.i(...pk(r,c.B,lv)),t=r.i(...pk(r,c.T,lv));return{q:`□ + □ = ${2*a}，△ + □ = ${a+b}，△ + ○ = ${b+t}，○ 是多少？`,a:t}},
+     (r,lv)=>{const p=r.i(...pk(r,c.P,lv)),q=r.i(...pk(r,c.Q,lv)),k=r.i(...pk(r,c.K,lv)),t=r.i(...pk(r,c.T,lv)),S=(p+q+k)*t;return{q:`○ + □ + △ = ${S}，□ ÷ ${p} = ○ ÷ ${q} = △ ÷ ${k}，□ 是多少？`,a:p*t}},
+     (r,lv)=>{const f=r.i(...pk(r,c.F,lv)),d=r.i(...pk(r,c.D,lv)),a=f-d,t=f+d,S=3*f;return{q:`三个盘子共有 ${S} 个苹果，第二盘比第一盘多 ${d} 个，第三盘比第二盘多 ${d} 个，第一盘有多少个？`,a:a}}
+    ],
+    ex:it=>{
+      if(it.form===0){const m=it.q.match(/□ \+ □ = (\d+)，△ \+ □ = (\d+)，△ \+ ○ = (\d+)/),s1=+m[1],s2=+m[2],s3=+m[3],a=s1/2,b=s2-a,ans=s3-b;return{vid:'de',steps:['先由第一个式子求出 □，再依次求 △ 和 ○',`先算 □：${s1} ÷ 2`,`再算 △：${s2} − ${a}`,`○：${s3} − ${b} = ${ans}`],done:ans}}
+      if(it.form===1){const m=it.q.match(/○ \+ □ \+ △ = (\d+)，□ ÷ (\d+) = ○ ÷ (\d+) = △ ÷ (\d+)/),S=+m[1],p=+m[2],q=+m[3],k=+m[4],u=S/(p+q+k),ans=p*u;return{vid:'de2',steps:['把连等的商看作 1 份，三个数分别是几份',`总份数：${p} + ${q} + ${k}`,`1 份：${S} ÷ ${p+q+k}`,`□：${p} × ${u} = ${ans}`],done:ans}}
+      const m=it.q.match(/共有 (\d+) 个苹果，第二盘比第一盘多 (\d+)/),S=+m[1],d=+m[2],extra=3*d,t=S-extra,ans=t/3;return{vid:'de3',steps:['以第一盘为 1 份，第二盘多 1 个差、第三盘多 2 个差',`三盘一共多出的：${d} + ${d} + ${d}`,`从总数里减掉：${S} − ${extra}`,`平均分成 3 份：${t} ÷ 3 = ${ans}`],done:ans}
+    }});
+}
+function fArrayMagic(c){
+  return mkCh({...c,fam:'arraymagic',
+    F:[
+     (r,lv)=>{const cs=lv===1?[1]:lv===2?[1,4]:[1,4,7],center=cs[r.i(0,cs.length-1)],S=(28+2*center)/3;return{q:`把 1~7 填入图中，使每条线上三个数的和都是 ${S}，正中间填多少？`,a:center}},
+     (r,lv)=>{const mid=r.i(...pk(r,c.M,lv)),M=3*mid;return{q:`把 9 个连续自然数填入三阶幻方，幻和是 ${M}，这 9 个数中最大的是多少？`,a:mid+4}},
+     (r,lv)=>{const n=r.i(...pk(r,c.N,lv));return{q:`把 1~9 填入三阶幻方（幻和 15），与 ${n} 关于中心相对的格子填多少？`,a:10-n}}
+    ],
+    ex:it=>{
+      if(it.form===0){const S=+it.q.match(/和都是 (\d+)/)[1],sum=28,t3=3*S,dif=t3-sum,ans=dif/2;return{vid:'am',steps:['三条线加起来，中心数被数了 3 次，其余 6 个数各数 1 次',`1 到 7 的和是 ${sum}`,`三条线的和一共：${S} × 3 = ${t3}`,`多算的 2 倍中心：${t3} − ${sum} = ${dif}`,`中心：${dif} ÷ 2 = ${ans}`],done:ans}}
+      if(it.form===1){const M=+it.q.match(/幻和是 (\d+)/)[1],mid=M/3,ans=mid+4;return{vid:'am2',steps:['三阶幻方的幻和等于中间数的 3 倍',`中间数：${M} ÷ 3 = ${mid}`,`9 个连续数里，最大数比中间数大 4`,`${mid} + 4 = ${ans}`],done:ans}}
+      const n=+it.q.match(/与 (\d+) 关于中心/)[1],ans=10-n;return{vid:'am3',steps:['三阶幻方里，关于中心对称的两个数之和都等于 10',`对称两数之和：15 ÷ 3 × 2 = 10`,`另一个数：10 − ${n} = ${ans}`],done:ans}
+    }});
+}
+function fShapeCount(c){
+  return mkCh({...c,fam:'shapecount',
+    F:[
+     (r,lv)=>{const R=r.i(...pk(r,c.R,lv)),C=r.i(...pk(r,c.C,lv));return{q:`由 ${R} 行 ${C} 列同样的小方格拼成的大长方形中，一共有多少个长方形？`,a:R*(R+1)/2*C*(C+1)/2}},
+     (r,lv)=>{const n=r.i(...pk(r,c.N,lv));return{q:`一条直线上有 ${n} 个点，每两个点之间连一条线段，一共有多少条线段？`,a:n*(n-1)/2}},
+     (r,lv)=>{const n=r.i(...pk(r,c.P,lv)),q=(n-2)*(n-2);return{q:`一个正方体表面涂满颜色，切成每边 ${n} 份的小正方体，只有一个面涂色的小正方体有多少个？`,a:6*q}}
+    ],
+    ex:it=>{
+      if(it.form===0){const m=it.q.match(/由 (\d+) 行 (\d+) 列/),R=+m[1],C=+m[2],a=R*(R+1)/2,cc=C*(C+1)/2,ans=a*cc;return{vid:'sc',steps:['横着数线段，竖着数线段，再乘起来',`横向：${R} × ${R+1} ÷ 2 = ${a}`,`竖向：${C} × ${C+1} ÷ 2 = ${cc}`,`${a} × ${cc} = ${ans}`],done:ans}}
+      if(it.form===1){const n=+it.q.match(/有 (\d+) 个点/)[1],ans=n*(n-1)/2;return{vid:'sc2',steps:['每两个点配成一条线段，不重不漏',`第 1 个点能和后面 ${n-1} 个点配`,`${n} × ${n-1} ÷ 2 = ${ans}`],done:ans}}
+      const n=+it.q.match(/每边 (\d+) 份/)[1],q=(n-2)*(n-2),ans=6*q;return{vid:'sc3',steps:['只有一个面涂色的，都在每个大面的中间，不在棱和角上',`每个面中间是 (${n} − 2) × (${n} − 2) 个`,`${n} − 2 = ${n-2}`,`${n-2} × ${n-2} = ${q}`,`${q} × 6 = ${ans}`],done:ans}
+    }});
+}
+/* ===== 2026-12-28 WB 第八批：按 107 道 YMO 真题补 P1/P2 与跨年级下沉 =====
+   P1：位值与竖式谜、逻辑推理与真假话、重叠扣减与统筹；
+   P2：周期求和与乘方尾数、角度与剪角、跨年星期推算；
+   下沉 G6 的鸽巢问题与定义新运算（复用家族、改用三年级数字范围）。
+   全部在题目定义区，走同一台发动机；讲解第一句只给思路，不写最终得数。 */
+function fPlacePuzzle(c){
+  return mkCh({...c,fam:'placepuz',
+    F:[
+     (r,lv)=>{const a=r.i(...pk(r,c.A,lv)),k=r.i(...pk(r,c.K,lv)),b=a+k;return{q:`一个两位数，十位数字是 ${a}，个位数字是 ${b}。把十位与个位交换，新数比原数大多少？`,a:9*k}},
+     (r,lv)=>{const n=r.i(...pk(r,c.N,lv));return{q:`ABC + ABC + ABC = ${3*n}，三位数 ABC 是多少？`,a:n}},
+     (r,lv)=>{const a=r.i(...pk(r,c.A,lv)),k=r.i(...pk(r,c.K,lv)),b=a+k,s=a+b,d=9*k;return{q:`一个两位数，十位与个位数字之和是 ${s}，把十位与个位交换后比原数大 ${d}，原数是多少？`,a:10*a+b}}
+    ],
+    ex:it=>{
+      if(it.form===0){const m=it.q.match(/十位数字是 (\d+)，个位数字是 (\d+)/),a=+m[1],b=+m[2],nw=10*b+a,old=10*a+b,ans=nw-old;return{vid:'pz',steps:['交换后十位变个位、个位变十位，先分别写出两个两位数',`新数是 ${nw}`,`原数是 ${old}`,`相差：${nw} − ${old} = ${ans}`],done:ans}}
+      if(it.form===1){const s=+it.q.match(/= (\d+)，三位数/)[1],ans=s/3;return{vid:'pz2',steps:['三个相同的三位数相加，就是这个三位数的 3 倍',`${s} ÷ 3 = ${ans}`],done:ans}}
+      const m=it.q.match(/数字之和是 (\d+)，.*?大 (\d+)，/),s=+m[1],d=+m[2],k=d/9,a=(s-k)/2,b=a+k,ans=10*a+b;
+      return{vid:'pz3',steps:['交换后比原数大的数是数位差的 9 倍，先求两个数位之差',`两个数字的差：${d} ÷ 9 = ${k}`,`十位数字：(${s} − ${k}) ÷ 2 = ${a}`,`个位数字：${a} + ${k} = ${b}`,`原数是 ${ans}`],done:ans};
+    }});
+}
+function fLogicTruth(c){
+  return mkCh({...c,fam:'logictruth',
+    F:[
+     (r,lv)=>{const n=r.i(...pk(r,c.N,lv));return{q:`${n} 支队伍打淘汰赛，每场淘汰 1 支，决出冠军一共要打多少场？`,a:n-1}},
+     (r,lv)=>{const n=r.i(...pk(r,c.N,lv));return{q:`${n} 个小朋友两两握手一次，一共握了多少次？`,a:n*(n-1)/2}},
+     (r,lv)=>{const k=r.i(...pk(r,c.K,lv)),n=Math.pow(3,k);return{q:`有 ${n} 盒外形一样的零件，其中一盒较轻，用没有砝码的天平至少称几次一定能找出它？`,a:k}}
+    ],
+    ex:it=>{
+      if(it.form===0){const n=+it.q.match(/^(\d+) 支队伍/)[1],ans=n-1;return{vid:'lt',steps:['淘汰赛每场淘汰一支队伍，最后只留下冠军',`要淘汰的队伍：${n} − 1 = ${ans}`],done:ans}}
+      if(it.form===1){const n=+it.q.match(/^(\d+) 个小朋友/)[1],ans=n*(n-1)/2;return{vid:'lt2',steps:['每两人握一次，先数每人握几次，再除掉重复数的一次',`每人要和其余 ${n-1} 个人握`,`${n} × ${n-1} ÷ 2 = ${ans}`],done:ans}}
+      const n=+it.q.match(/有 (\d+) 盒/)[1],k=Math.round(Math.log(n)/Math.log(3)),ans=k;return{vid:'lt3',steps:['天平每称一次都能把范围分成 3 份，先想称几次能覆盖所有盒子',`称 1 次最多分辨 3 盒`,`3 × 3 × 3 …… 这样乘 ${k} 次是 ${n} 盒`,`所以至少称 ${ans} 次`],done:ans}
+    }});
+}
+function fOverlapSchedule(c){
+  return mkCh({...c,fam:'overlap',
+    F:[
+     (r,lv)=>{const n=r.i(...pk(r,c.N,lv)),L=r.i(...pk(r,c.L,lv)),o=r.i(...pk(r,c.O,lv));return{q:`${n} 根铁环连成一串，每根长 ${L} 厘米，相邻两个接头各重叠 ${o} 厘米，连好后一共长多少厘米？`,a:n*L-(n-1)*o}},
+     (r,lv)=>{const L=r.i(...pk(r,c.L,lv)),o=r.i(...pk(r,c.O,lv)),T=2*L-o;return{q:`两块木板各长 ${L} 厘米，钉在一起后总长 ${T} 厘米，重叠部分长多少厘米？`,a:o}},
+     (r,lv)=>{const a=r.i(...pk(r,c.A,lv)),b=r.i(...pk(r,c.B,lv)),d=r.i(...pk(r,c.D,lv)),e=r.i(...pk(r,c.E,lv)),w=a+b+e;return{q:`小明起床要穿衣 ${a} 分钟、洗漱 ${b} 分钟、热牛奶 ${w} 分钟（热奶时可以同时穿衣洗漱）、吃早餐 ${d} 分钟，最少要多少分钟？`,a:w+d}}
+    ],
+    ex:it=>{
+      if(it.form===0){const m=it.q.match(/(\d+) 根铁环连成一串，每根长 (\d+) 厘米，相邻两个接头各重叠 (\d+) 厘米/),n=+m[1],L=+m[2],o=+m[3],raw=n*L,j=n-1,ov=j*o,ans=raw-ov;return{vid:'ov',steps:['先算不重叠时的总长，再减掉每个接头重叠的部分',`不重叠：${n} × ${L} = ${raw}`,`接头有 ${j} 个`,`重叠共：${j} × ${o} = ${ov}`,`连好后：${raw} − ${ov} = ${ans}`],done:ans}}
+      if(it.form===1){const m=it.q.match(/各长 (\d+) 厘米，钉在一起后总长 (\d+) 厘米/),L=+m[1],T=+m[2],raw=2*L,ans=raw-T;return{vid:'ov2',steps:['两块板不重叠时是两块长度相加，钉起来少掉的就是重叠部分',`不重叠：${L} + ${L} = ${raw}`,`重叠：${raw} − ${T} = ${ans}`],done:ans}}
+      const m=it.q.match(/穿衣 (\d+) 分钟、洗漱 (\d+) 分钟、热牛奶 (\d+) 分钟.*?吃早餐 (\d+) 分钟/),a=+m[1],b=+m[2],w=+m[3],d=+m[4],ab=a+b,ans=w+d;return{vid:'ov3',steps:['能同时做的事排在热牛奶的等待时间里，最后再加上吃早餐',`穿衣加洗漱：${a} + ${b} = ${ab}`,`热牛奶的 ${w} 分钟里能做完这些`,`再吃早餐 ${d} 分钟`,`${w} + ${d} = ${ans}`],done:ans}
+    }});
+}
+function fCycleSum(c){
+  return mkCh({...c,fam:'cyclesum',
+    F:[
+     (r,lv)=>{const a=r.i(...pk(r,c.A,lv)),b=r.i(...pk(r,c.B,lv)),d=r.i(...pk(r,c.C,lv)),q=r.i(...pk(r,c.Q,lv)),rem=r.i(0,2),n=3*q+rem;return{q:`按 ${a}、${b}、${d}、${a}、${b}、${d}……的规律排下去，前 ${n} 个数的和是多少？`,a:q*(a+b+d)+[0,a,a+b][rem]}},
+     (r,lv)=>{const a=r.i(...pk(r,c.A,lv)),b=r.i(...pk(r,c.B,lv)),d=r.i(...pk(r,c.C,lv)),n=r.i(...pk(r,c.N,lv));return{q:`按 ${a}、${b}、${d}、${a}、${b}、${d}……的规律排下去，第 ${n} 个数是多少？`,a:[a,b,d][(n-1)%3]}},
+     (r,lv)=>{const b=r.i(...pk(r,c.T,lv)),e=r.i(...pk(r,c.E,lv)),pos=e%4||4,ans=Math.pow(b,pos)%10;return{q:`${b} 的 ${e} 次方的个位数字是几？`,a:ans}}
+    ],
+    ex:it=>{
+      if(it.form===0){const m=it.q.match(/按 (\d+)、(\d+)、(\d+)、\d+、\d+、\d+……的规律排下去，前 (\d+) 个数的和/),a=+m[1],b=+m[2],d=+m[3],n=+m[4],s=a+b+d,q=Math.floor(n/3),rem=n%3,part=[0,a,a+b][rem],whole=q*s,ans=whole+part;return{vid:'cs',steps:['先看一组有几个数、和是多少，再看剩下几个',`一组 3 个数：${a} + ${b} + ${d} = ${s}`,`完整组数：${n} ÷ 3，商 ${q}，余 ${rem}`,`完整的组一共：${q} × ${s} = ${whole}`,`余下的数合起来是 ${part}`,`总和：${whole} + ${part} = ${ans}`],done:ans}}
+      if(it.form===1){const m=it.q.match(/按 (\d+)、(\d+)、(\d+)、\d+、\d+、\d+……的规律排下去，第 (\d+) 个数/),a=+m[1],b=+m[2],d=+m[3],n=+m[4],rem=(n-1)%3,ans=[a,b,d][rem];return{vid:'cs2',steps:['周期是 3 个数，看这个位置落在第几组的第几个',`${n} ÷ 3，商 ${Math.floor(n/3)}，余 ${n%3}`,`落在一组里的第 ${rem+1} 个`,`那个数是 ${ans}`],done:ans}}
+      const m=it.q.match(/^(\d+) 的 (\d+) 次方/),b=+m[1],e=+m[2],q=Math.floor(e/4),r=e%4,pos=r||4,ans=Math.pow(b,pos)%10;return{vid:'cs3',steps:['个位数字每 4 个一循环，只看指数除以 4 的余数',`${e} ÷ 4，商 ${q}，余 ${r}`,`看 ${b} 的 ${pos} 次方的个位`,`个位数字是 ${ans}`],done:ans}
+    }});
+}
+function fAngleCut(c){
+  return mkCh({...c,fam:'anglecut',
+    F:[
+     (r,lv)=>{const A=r.i(...pk(r,c.A,lv)),B=r.i(...pk(r,c.B,lv));return{q:`三角形一个角是 ${A} 度，另一个角是 ${B} 度，第三个角是多少度？`,a:180-A-B}},
+     (r,lv)=>{const n=r.i(...pk(r,c.N,lv));return{q:`一个 ${n} 边形剪去一个角，剪线不经过任何顶点，新图形有多少个角？`,a:n+1}},
+     (r,lv)=>{const x=r.i(...pk(r,c.X,lv)),k=r.i(...pk(r,c.K,lv)),S=x*(k+1);return{q:`三角形剪去一个角后，∠1 + ∠2 = ${S} 度，∠2 是 ∠1 的 ${k} 倍，∠1 是多少度？`,a:x}}
+    ],
+    ex:it=>{
+      if(it.form===0){const m=it.q.match(/一个角是 (\d+) 度，另一个角是 (\d+) 度/),A=+m[1],B=+m[2],t=A+B,ans=180-t;return{vid:'ac',steps:['三角形三个内角加起来是 180 度',`两个角一共：${A} + ${B} = ${t}`,`180 − ${t} = ${ans}`],done:ans}}
+      if(it.form===1){const n=+it.q.match(/一个 (\d+) 边形/)[1],ans=n+1;return{vid:'ac2',steps:['剪线不经过顶点时，一个角被剪成两个角，边数多一条',`原来有 ${n} 个角`,`多出 1 个角`,`${n} + 1 = ${ans}`],done:ans}}
+      const m=it.q.match(/∠1 \+ ∠2 = (\d+) 度，∠2 是 ∠1 的 (\d+) 倍/),S=+m[1],k=+m[2],p=k+1,ans=S/p;return{vid:'ac3',steps:['把 ∠1 看作 1 份，∠2 是几份，两个角一共是几份',`总份数：1 + ${k} = ${p}`,`1 份：${S} ÷ ${p} = ${ans}`],done:ans}
+    }});
+}
+function fWeekAcross(c){
+  return mkCh({...c,fam:'weekacross',
+    F:[
+     (r,lv)=>{const w=r.i(...pk(r,c.W,lv)),d=r.i(...pk(r,c.D,lv));return{q:`某年 1 月 1 日是星期 ${w}（星期日按 7 记），再过 ${d} 天是星期几？（用 1~7 表示）`,a:(w-1+d)%7+1}},
+     (r,lv)=>{const w=r.i(...pk(r,c.W,lv)),n=r.i(...pk(r,c.N,lv));return{q:`某年 1 月 1 日是星期 ${w}（星期日按 7 记），这一年的第 ${n} 天是星期几？（用 1~7 表示）`,a:(w-1+n-1)%7+1}},
+     (r,lv)=>{const w=r.i(...pk(r,c.W,lv));return{q:`平年有 365 天。如果今年 1 月 1 日是星期 ${w}（星期日按 7 记），明年 1 月 1 日是星期几？（用 1~7 表示）`,a:w%7+1}}
+    ],
+    ex:it=>{
+      const w=+it.q.match(/是星期 (\d+)/)[1];
+      if(it.form===0){const d=+it.q.match(/再过 (\d+) 天/)[1],q=Math.floor(d/7),r=d%7,ans=(w-1+d)%7+1;return{vid:'wk',steps:['星期每 7 天重复一次，先算过了几周零几天',`${d} ÷ 7，商 ${q}，余 ${r}`,`从星期 ${w} 往后数 ${r} 天`,`是星期 ${ans}`],done:ans}}
+      if(it.form===1){const n=+it.q.match(/第 (\d+) 天/)[1],t=n-1,q=Math.floor(t/7),r=t%7,ans=(w-1+t)%7+1;return{vid:'wk2',steps:['第 n 天就是从 1 月 1 日往后数 n − 1 天',`往后数：${n} − 1 = ${t}`,`${t} ÷ 7，商 ${q}，余 ${r}`,`从星期 ${w} 往后数 ${r} 天`,`是星期 ${ans}`],done:ans}}
+      const ans=w%7+1;return{vid:'wk3',steps:['平年 365 天是 52 周多 1 天，跨一年星期只往后挪一天','365 ÷ 7，商 52，余 1',`星期 ${w} 往后挪 1 天`,`是星期 ${ans}`],done:ans}
+    }});
+}
 const P1=[
  fAddSub({n:'10 以内加减法',kp:'合起来用加法，去掉用减法',ic:'➕',w:'把两个数合起来用加法，从总数里去掉用减法',no:['求一共用减法','求还剩用加法','看数字大就用加法'],op:'both',sc:1,A:[[1,5],[1,9],[2,9]],B:[[1,5],[1,9],[2,9]],ok:(a,b,op)=>op==='+'?a+b<=10:a>=b&&a<=10}),
  fAddSub({n:'20 以内进位加法',kp:'满十进一',ic:'➕',w:'个位加起来满十，就向十位进一',no:['个位满十不进位','把进位的 1 忘掉','个位相加直接写十几'],op:'+',A:[[5,9],[6,9],[7,9]],B:[[5,9],[6,9],[7,9]],ok:(a,b)=>a+b>10&&a+b<=20}),
@@ -1601,7 +1795,24 @@ const P3=[...G3,
  fSubst({n:'等量代换',kp:'相等的量可以互相替换',ic:'⚖️',tag:'YMO',w:'把一种量换成和它相等的另一种量，再乘一乘',no:['代换时把数量相加','等量不能替换','只换一半'],K:[[2,4],[2,5],[3,6]],N:[[2,5],[3,6],[4,8]],X:[[2,5],[3,6],[4,8]]}),
  fVenn({n:'重叠问题（容斥）',kp:'两组合起来，减去重复数过的',ic:'🔵',tag:'YMO',w:'两组成员相加时，两种都喜欢的人被数了两次，要减去一次',no:['两组人数直接相加就是全班','两种都喜欢的人不用减','用总人数除以二'],A:[[8,20],[12,30],[15,36]],B:[[8,20],[12,30],[15,36]]}),
  fPerim({n:'巧求周长',kp:'拼一拼、剪一剪，先找新长方形的长和宽',ic:'📏',tag:'YMO',w:'拼成长方形时，拼在一起的边不算周长；剪去最大正方形，它的边长等于长方形的宽',no:['拼起来的周长就是两个周长相加','剪去正方形，周长也少了正方形的周长','周长等于长乘宽'],L:[[5,9],[8,14],[10,18]],W:[[2,4],[3,6],[4,8]],S:[[3,9],[5,12],[8,16]]}),
- fPuzzle({n:'算式谜',kp:'把相同的图形看成一个数，倒着求',ic:'❓',tag:'YMO',w:'把相同的图形看成一个数，先用总和减去多出来的部分，再倒着求',no:['图形可以随便填','倒着求时加法的地方还是用加法','不用看相同的图形'],X:[[2,9],[3,12],[3,15]],A:[[1,9],[2,15],[3,20]],K:[[2,5],[3,8],[4,9]],D:[[2,8],[3,10],[4,12]]})
+ fPuzzle({n:'算式谜',kp:'把相同的图形看成一个数，倒着求',ic:'❓',tag:'YMO',w:'把相同的图形看成一个数，先用总和减去多出来的部分，再倒着求',no:['图形可以随便填','倒着求时加法的地方还是用加法','不用看相同的图形'],X:[[2,9],[3,12],[3,15]],A:[[1,9],[2,15],[3,20]],K:[[2,5],[3,8],[4,9]],D:[[2,8],[3,10],[4,12]]}),
+ fQuickCalc({n:'速算与凑整',kp:'2×5=10、4×25=100、8×125=1000；乘 11 与尾 5 平方',ic:'⚡',tag:'YMO',w:'先凑成整十整百整千再算；两位数乘 11 看十位与个位之和；个位是 5 的平方用十位乘它加 1 再接 25',no:['从左往右硬算不凑整','乘 11 时把十位个位直接并排','尾 5 平方忘记接 25'],K:[[1,2],[1,3],[2,4]],D:[[100,300],[200,700],[500,999]],S:[[1,4],[2,7],[3,9]]}),
+ fArithSeq({n:'等差数列与分组求和',kp:'（首项+末项）×项数÷2；每 4 个数一组',ic:'📊',tag:'YMO',w:'等差数列首项加末项乘项数除以 2；加减交替每四个一组，先算一组再乘组数；对称数列先算一半再加回来',no:['项数当成最后一个数','分组时忘记加减符号','对称数列把中间数算了两次'],S:[[1,20],[5,40],[10,60]],D:[[2,5],[2,8],[3,10]],N:[[3,5],[4,7],[5,9]],G:[[2,3],[3,6],[5,15]],M:[[5,8],[8,14],[12,20]]}),
+ fRecurSeq({n:'递推与平方规律',kp:'平方数列、差倍增、前两项相加得下一项',ic:'🔁',tag:'YMO',w:'先看是不是平方数，再看相邻两数的差是不是翻倍，最后试前两个数相加',no:['只按等差去猜','差倍增时只加一次差','斐波那契型只加最后两个数'],K:[[1,2],[1,3],[2,4]],A:[[2,5],[3,8],[4,12]],X:[[1,5],[2,8],[3,12]],Y:[[1,5],[2,8],[3,12]]}),
+ fDiffTimes({n:'差倍问题',kp:'小数 = 差 ÷（倍数 − 1）',ic:'📚',tag:'YMO',w:'把小数看作 1 份，大数是几份，相差的就是几减一份，先求一份',no:['用差直接除以倍数','把大数当成 1 份','求出一份就当大数'],K:[[2,4],[2,5],[3,6]],S:[[2,8],[4,15],[6,25]]}),
+ fProfitLoss({n:'盈亏问题',kp:'人数 =（盈 + 亏）÷ 每人相差数',ic:'🍬',tag:'YMO',w:'两次分法相差的总数，除以每人相差的数，就是人数；双约束要分别算再取较小的',no:['把盈和亏相减','人数等于盈亏之和','双约束时取较大的'],A:[[2,6],[3,8],[4,10]],P:[[3,6],[4,10],[6,15]],M:[[1,4],[2,6],[3,8]],B:[[12,30],[20,50],[30,80]],X:[[2,4],[3,6],[4,8]],Y:[[2,4],[3,6],[4,8]]}),
+ fDualEq({n:'双约束与等式代换',kp:'顺着连等式逐个求，或把连等商看作 1 份',ic:'🧩',tag:'YMO',w:'三式代换先从已知最多的式子入手；连等比份数把共同的商看作 1 份；三盘等差中位数就是平均数',no:['几个式子混着乱代','把份数当成具体数','三盘题不加差直接从总数除 3'],A:[[2,6],[3,9],[4,12]],B:[[2,7],[3,10],[4,14]],T:[[1,6],[2,9],[3,12]],P:[[2,4],[2,5],[3,6]],Q:[[2,4],[2,5],[3,6]],K:[[2,4],[2,5],[3,6]],F:[[10,18],[12,25],[15,35]],D:[[1,3],[1,4],[2,5]]}),
+ fArrayMagic({n:'数阵与幻方',kp:'三条线重复数中心；幻和 = 中间数 × 3',ic:'✨',tag:'YMO',w:'数阵图里中心数被重复数了几次就多算几倍；三阶幻方幻和是中间数的 3 倍，对称两数之和等于 10',no:['把中心数只算一次','幻和当成中间数加 3','对称两格相加当成幻和'],C:[[1,1],[1,4],[1,4,7]],M:[[4,10],[6,15],[8,25]],N:[[1,9],[1,9],[1,9]]}),
+ fShapeCount({n:'图形计数',kp:'线段数 × 线段数；涂色看面心',ic:'🔳',tag:'YMO',w:'数长方形先横竖数线段再相乘；数线段按点数两两配对；正方体一面涂色在每个面的中间',no:['小方格数就是长方形数','数线段时重复数','把棱上的小块也算一面涂色'],R:[[1,2],[2,3],[3,4]],C:[[2,3],[2,4],[3,5]],N:[[3,5],[4,6],[5,8]],P:[[3,4],[4,6],[5,8]]}),
+ /* 第八批：P1 三类＋P2 三类＋下沉两法，依据 Resurt/WB_YMO真题逐题对照.csv 107 题 */
+ fPlacePuzzle({n:'位值与竖式谜',kp:'十位乘 10 加个位；交换后的差是数位差的 9 倍',ic:'🔢',tag:'YMO',w:'两位数写成十位乘 10 加个位；三个相同三位数相加就是这个数的 3 倍；交换后大多少先除以 9 求数位差',no:['交换十位个位差不变','把数字和当成数位差','ABC 连加除以 2'],A:[[1,3],[1,4],[2,5]],K:[[1,3],[1,4],[2,4]],N:[[100,150],[150,250],[250,300]]}),
+ fLogicTruth({n:'逻辑推理与真假话',kp:'淘汰赛减 1；两两配对除以 2；天平三分',ic:'🕵',tag:'YMO',w:'淘汰赛每场淘汰一支队伍；两两握手先数每人握几次再除以 2；天平每称一次把范围分成 3 份',no:['淘汰赛场次就是队伍数','两两配对不用除以 2','天平一次只能分 2 份'],N:[[4,8],[8,15],[15,30]],K:[[1,2],[2,3],[3,4]]}),
+ fOverlapSchedule({n:'重叠扣减与统筹',kp:'总长减重叠；能同时做的事排进等待时间',ic:'🧷',tag:'YMO',w:'连起来的总长先按不重叠算再减掉每个接头；统筹把能同时做的事排进等待时间，最后加不能并行的',no:['把重叠的长度加上','接头数和环数一样多','所有事的时间都相加'],N:[[2,4],[3,6],[4,8]],L:[[8,15],[12,25],[20,40]],O:[[1,3],[2,5],[3,8]],A:[[2,5],[3,8],[4,10]],B:[[2,5],[3,8],[4,10]],D:[[3,6],[5,10],[8,15]],E:[[0,2],[1,4],[2,6]]}),
+ fCycleSum({n:'周期求和与乘方尾数',kp:'完整组数×一组和＋余下；个位 4 个一循环',ic:'🔄',tag:'YMO',w:'周期求和先算完整几组、一组和多少，再加余下的；指定位置看除以周期的余数；乘方个位只看指数除以 4',no:['把周期里的数直接相加','求位置不用看余数','乘方个位看底数就行'],A:[[1,4],[2,6],[3,9]],B:[[2,5],[3,8],[4,9]],C:[[3,6],[4,9],[5,9]],Q:[[2,5],[5,10],[10,20]],N:[[4,12],[10,30],[20,60]],T:[[2,3],[2,5],[3,9]],E:[[5,12],[10,30],[20,60]]}),
+ fAngleCut({n:'角度与剪角',kp:'三角形内角和 180；剪去一个角多一个角',ic:'📐',tag:'YMO',w:'三角形三个内角加起来 180 度；剪线不过顶点时一个角变两个角；两个角按份数分',no:['内角和当成 360 度','剪角后角数不变','把份数直接当角度'],A:[[30,60],[40,80],[50,90]],B:[[20,50],[30,60],[20,70]],N:[[3,5],[4,6],[5,8]],X:[[10,20],[15,30],[20,40]],K:[[2,3],[2,4],[3,5]]}),
+ fWeekAcross({n:'跨年星期推算',kp:'每 7 天一循环；平年多 1 天',ic:'📅',tag:'YMO',w:'星期每 7 天重复一次，先算过了几周零几天；第 n 天只往后数 n − 1 天；平年 365 天跨一年只挪一天',no:['直接把天数当星期','第 n 天数 n 天','跨一年星期不变'],W:[[1,6],[1,7],[1,7]],D:[[8,30],[30,100],[100,400]],N:[[2,30],[30,150],[150,365]]}),
+ fPigeon({n:'鸽巢与最不利原则',kp:'至少数 = 商 + 1；最倒霉情况再加 1',ic:'🕊',tag:'YMO',w:'平均放完还有余下的，总有一个容器里多 1 个；保证同色就看最倒霉的情况再摸一个',no:['至少数就是平均数','余下的可以不管','摸球时一种颜色摸完就保证'],N:[[5,15],[10,30],[15,45]],M:[[2,4],[3,6],[4,8]],K:[[2,4],[3,6],[4,8]],A:[[13,24],[25,40],[40,60]]}),
+ fNewOp({n:'定义新运算（三年级）',kp:'按规定的式子代入数字算',ic:'※',tag:'YMO',w:'照着规定的式子，把两个数代进去，先算乘除后算加减',no:['直接算两个数的和','定义的式子不用管','先算加减再算乘除'],X:[[2,6],[3,9],[4,12]],Y:[[2,6],[3,9],[4,12]]})
 ];
 const GRADE_PACKS={1:P1,2:P2,3:P3,4:P4,5:P5,6:P6};
 function gradeSize(g){const p=GRADE_PACKS[g]||P3;return p.length}
@@ -1943,6 +2154,22 @@ const SPR={
  i28:'................|....bbbbbbb.....|..bbbbbbbbbbb...|.bbbbbbbbbbbbb..|.bbbbbllllbbbb..|bbbbbllllllbbbb.|bbbbllllllllbbb.|bbbbllllllllbbb.|bbbbllllllbbb...|bbbbllllllbb....|bbbblllllbb.....|.bbbbllbb.......|..bbbbbb........|...bbbb.........|................|................',
  i29:'................|................|..tttttttttttt..|..tTTTTTTTTTTt..|..tTtTTTTTTTTt..|..tTTtTTTTTTTt..|..tTtTTTTTTTTt..|..tTTtTTTTTTTt..|..tTtTTTTTTTTt..|..tTTtTTTTTTTt..|..tTtTTTTTTTTt..|..tTTTTTTTTTTt..|..tttttttttttt..|................|................|................',
  i30:'................|....yyyyyyy.....|...yyyyyyyyy....|..yyyy...yyyy...|..yyy.....yyy...|..yyy....yyy....|.........yyy....|........yyy.....|.......yyy......|.......yyy......|................|.......yyy......|.......yyy......|................|................|................',
+ i31:'................|.......yyy......|......yyyyy.....|.....yyyyy......|....yyyyy.......|...yyyyyyyyyyy..|.......yyyyy....|......yyyyy.....|.....yyyyy......|....yyyyy.......|...yyyy.........|................|................|................|................|................',
+ i32:'................|............bb..|............bb..|.........bb.bb..|.........bb.bb..|......bb.bb.bb..|......bb.bb.bb..|...bb.bb.bb.bb..|...bb.bb.bb.bb..|...bb.bb.bb.bb..|.bb.bb.bb.bb.bb.|.bb.bb.bb.bb.bb.|.bb.bb.bb.bb.bb.|.bb.bb.bb.bb.bb.|................|................',
+ i33:'................|..mmmm..mmmmmm..|..mmmm..mmmmmm..|..mmmm..mmmmmm..|..mmmm..mmmmmm..|..mmmm..mmmmmm..|..mmmm..mmmmmm..|................|..mmmmmmmmmmmm..|..mmmmmmmmmmmm..|..mmmmmmmmmmmm..|..mmmmmmmmmmmm..|..mmmmmmmmmmmm..|..mmmmmmmmmmmm..|................|................',
+ i34:'................|................|..cccccccccccc..|..cccccccccccc..|..cccccccccccc..|................|..cccc..........|..cccc..........|..cccc..........|................|..gggggggggg....|..gggggggggg....|................|................|................|................',
+ i35:'................|......rrrr......|.....rRRRRr.....|......rrrr......|.....rrrrrr.....|...rrrrrrrrrr...|..rrrrrrrrrrrr..|..rrrwwrrwwrrr..|..rrrwwrrwwrrr..|..rrrrrrrrrrrr..|..rrrrrrrrrrrr..|..rrrRRRRRRrrr..|...rrrrrrrrrr...|....rrrrrrrr....|................|................',
+ i36:'................|..llllll..llll..|..llllll..llll..|..llllll..llll..|..llllll..llll..|..llllll........|................|..llll..llllll..|..llll..llllll..|..llll..llllll..|..llll..llllll..|........llllll..|................|................|................|................',
+ i37:'................|..tttttttttttt..|..tTtTtTtTtTtT..|..tTtTtTtTtTtT..|..tttttttttttt..|..tTtTtTtTtTtT..|..tTtTtTtTtTtT..|..tttttttttttt..|..tTtTtTtTtTtT..|..tTtTtTtTtTtT..|..tttttttttttt..|................|................|................|................|................',
+ i38:'................|....gggggggg....|....gGGGGGGg....|....gGggggGg....|....gGgGGgGg....|....gGgGGgGg....|....gGggggGg....|....gGGGGGGg....|....gggggggg....|................|................|................|................|................|................|................',
+ i39:'................|.bbbbb..bbbbb...|.bBBBb..bBBBb...|.bBBBb..bBBBb...|.bBBBb..bBBBb...|.bbbbb..bbbbb...|................|................|.bbbbb..bbbbb...|.bBBBb..bBBBb...|.bBBBb..bBBBb...|.bBBBb..bBBBb...|.bbbbb..bbbbb...|................|................|................',
+ i40:'................|................|..rrrrrkrrrrrr..|..rrrrrkrrrrrr..|.......k........|.......k........|..yyyyykyyyyyy..|..yyyyykyyyyyy..|.......k........|.......k........|..tttttktttttt..|..tttttktttttt..|................|................|................|................',
+ i41:'................|................|................|.ccCccccccccCcc.|...C........C...|...C.gggggg.C...|...C.gggggg.C...|...C.gggggg.C...|...C........C...|.ccCccccccccCcc.|................|................|................|................|................|................',
+ i42:'................|................|.mmmmmmktttttt..|.mmmmmmktttttt..|.mmmmmmktttttt..|.mmmmmmktttttt..|.mmmmmmktttttt..|.......k........|.......k........|.yyyyyykmmmmmm..|.yyyyyykmmmmmm..|.yyyyyykmmmmmm..|.yyyyyykmmmmmm..|.yyyyyykmmmmmm..|................|................',
+ i43:'................|................|..llllll........|..llllll........|..lllll.........|..lllll.........|..llll..........|..llll..........|..lll...........|..lll...........|..ll............|..ll............|..l.............|..LLLLLLLLLLLLL.|................|................',
+ i44:'................|................|.bbbbbbbbbbbbbb.|.bbbbbbbbbbbbbb.|.b............b.|.b............b.|.b.r..r..r..r.b.|.b............b.|.b............b.|.b.r..r..r..r.b.|.b............b.|.b............b.|.b.r..r..r..r.b.|.b............b.|................|................',
+ i45:'................|............ddd.|............ddd.|..pppp.pppp.ddd.|..pPPp.pPPp.ddd.|..pPPp.pPPp.ddd.|..pppp.pppp.ddd.|............ddd.|............ddd.|..pppp.pppp.ddd.|..pPPp.pPPp.ddd.|..pPPp.pPPp.ddd.|..pppp.pppp.ddd.|............ddd.|............ddd.|................',
+ i46:'................|.oooooo..cccccc.|.oOOOOo..cCCCCc.|.oOOOOo..cCCCCc.|.oOOOOo..cCCCCc.|.oOOOOo..cCCCCc.|.oooooo..cccccc.|.......kk.......|.......kk.......|.yyyyyy..mmmmmm.|.yYYYYy..mMMMMm.|.yYYYYy..mMMMMm.|.yYYYYy..mMMMMm.|.yYYYYy..mMMMMm.|.yyyyyy..mmmmmm.|................',
  crab:'................|..cc......cc....|.cccc....cccc...|..cCccccccCc....|..cccccccccccc..|.cccccccccccccc.|.ccwkcccccckwcc.|.cccccccccccccc.|.cccccccccccccc.|..CCCCCCCCCCCC..|...CC..CC..CC...|..CC...CC...CC..|................|................|................|................',
  gull:'................|................|....wwww........|...wwwwwwy......|...wWwwwwwyy....|...WWwwwwww.....|..wWWWwwwwww....|..wWWWwwww......|..wWWWwww.......|...wwwwwww......|....wwwwww......|.....wwww.......|......Ww........|......W.........|................|................',
  turtle:'................|..........dd....|....ddddddd.d...|...dDDDDDdddd...|..dDDmmDDDdddd..|..dDmDDmDDddd...|..dDDDDDDddd....|..dDmDDmDDddd...|...dDDDDDdddd...|..ddddddddddd...|.dd..dd..dd.dd..|.d...dd..dd..d..|................|................|................|................',
@@ -2398,7 +2625,7 @@ function renderAccounts(){
     <p class="small acc-note">同一台设备上，几个孩子各用一个账号：各自记自己的星星、学会了哪几关、图鉴、同伴和成长，切换不影响别人。当前：<b>${esc(activeName())}</b>（${gradeName(activeGrade())}）。</p>
     ${rows}
     ${ed&&ed.id==='new'?form('new','',3):`<div class="acc-row"><button type="button" class="pbtn ghost sm" data-acc="new">＋ 新建账号</button></div>`}
-    <p class="small">新建账号后会留在这个设置页（不弹新手说明、不跳到第 1 关），点左上「返回地图」开始玩；想先看规则点「怎么玩（规则）」。四年级及以上默认「进阶」，其余默认「入门」，上面难度里随时能改。题库按 1–6 年级分开（一年级到六年级各一套知识点和关卡，三年级 30 关）；每个年级除课本单元外还有 YMO 常见专题；每个年级的进度分开记，改年级不会串。</p></div>`;
+    <p class="small">新建账号后会留在这个设置页（不弹新手说明、不跳到第 1 关），点左上「返回地图」开始玩；想先看规则点「怎么玩（规则）」。四年级及以上默认「进阶」，其余默认「入门」，上面难度里随时能改。题库按 1–6 年级分开（一年级到六年级各一套知识点和关卡，三年级 46 关）；每个年级除课本单元外还有 YMO 常见专题；每个年级的进度分开记，改年级不会串。</p></div>`;
 }
 function saveAccountForm(){
   const ed=state.accEdit,name=(($('acc-name')||{}).value)||'',grade=(($('acc-grade')||{}).value)||3;
